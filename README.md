@@ -1,3 +1,7 @@
+> **Linux fork.** Runs on Linux against Hookshot: `./zelda-notes` then open http://127.0.0.1:8080. Saves are auto-detected in
+> `~/.local/share/hookshot/save` (override from the UI). The server listens on localhost only; set `ZN_HOST=0.0.0.0` for
+> phone/LAN access. The live RAM tracker is Windows-only, so on Linux the map follows your save files (no live position).
+
 # 🗡️ Zelda Notes — Purah Pad Companion OS
 
 [![Release](https://img.shields.io/github/v/release/LFR-SnowBall/zelda-notes?color=00e5ff&style=for-the-badge)](https://github.com/LFR-SnowBall/zelda-notes/releases/latest)

@@ -12,11 +12,19 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from live_tracker import get_tracker
+if sys.platform == "win32":
+    from live_tracker import get_tracker
+else:
+    from live_tracker_linux import get_tracker
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
-LOCAL_APP = os.environ.get("LOCALAPPDATA", os.path.expanduser("~\\AppData\\Local"))
-DEFAULT_NX2NAVI_SAVE = os.path.join(LOCAL_APP, "Programs", "NX2navi", "game", "profile", "save")
+if sys.platform == "win32":
+    LOCAL_APP = os.environ.get("LOCALAPPDATA", os.path.expanduser("~\\AppData\\Local"))
+    DEFAULT_NX2NAVI_SAVE = os.path.join(LOCAL_APP, "Programs", "NX2navi", "game", "profile", "save")
+else:
+    # Hookshot (Linux) keeps its saves under the XDG data dir
+    DEFAULT_NX2NAVI_SAVE = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
+                                        "hookshot", "save")
 CONFIG_FILE = os.path.join(BASE_DIR, "user_config.json")
 
 def get_lan_ip():
@@ -1050,7 +1058,7 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
 
 
 def run(port=8080):
-    server_address = ("0.0.0.0", port)
+    server_address = (os.environ.get("ZN_HOST", "127.0.0.1"), port)
     httpd = ThreadingHTTPServer(server_address, ZeldaNotesHandler)
     hostname = socket.gethostname()
     local_ip = "127.0.0.1"

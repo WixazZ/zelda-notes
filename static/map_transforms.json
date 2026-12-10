@@ -117,10 +117,10 @@
           92,
           98
         ],
-        "scale_x": 1.15,
-        "offset_x": 49.1,
-        "scale_z": 0.475,
-        "offset_z": 96
+        "scale_x": 0.886,
+        "offset_x": 48.5,
+        "scale_z": 0.41,
+        "offset_z": 89
       },
       "2F": {
         "y_range": [

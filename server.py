@@ -421,16 +421,43 @@ def detect_place_by_3d(x, y, z):
     return None
 
 
-def detect_floor_id(place_id, y):
+def _floor_projection(f_data, x, z):
+    return (f_data.get("scale_x", 1.0) * x + f_data.get("offset_x", 0.0),
+            f_data.get("scale_z", 1.0) * z + f_data.get("offset_z", 0.0))
+
+
+def _y_gap(f_data, y):
+    yr = f_data.get("y_range")
+    if not (yr and len(yr) == 2):
+        return 1e9
+    return 0.0 if yr[0] <= y <= yr[1] else min(abs(y - yr[0]), abs(y - yr[1]))
+
+
+def detect_floor_id(place_id, y, x=None, z=None):
+    """The floor Link is on: by height first; when his position then falls off that floor's picture (a floor's height
+    range is only a guess near the stairs and ramps), the nearest floor in height whose picture holds him."""
     mt = get_map_transforms()
     if not mt or place_id not in mt:
         return None
     floors = mt[place_id].get("floors", {})
+    by_height = None
     for f_id, f_data in floors.items():
         yr = f_data.get("y_range")
-        if yr and len(yr) == 2:
-            if yr[0] <= y <= yr[1]:
-                return f_id
+        if yr and len(yr) == 2 and yr[0] <= y <= yr[1]:
+            by_height = f_id
+            break
+    if by_height and x is not None and z is not None:
+        px, pz = _floor_projection(floors[by_height], x, z)
+        if not (-1.0 <= px <= 101.0 and -1.0 <= pz <= 101.0):
+            inside = []
+            for f_id, f_data in floors.items():
+                qx, qz = _floor_projection(f_data, x, z)
+                if f_id != by_height and -1.0 <= qx <= 101.0 and -1.0 <= qz <= 101.0:
+                    inside.append((_y_gap(f_data, y), f_id))
+            if inside and min(inside)[0] <= 12.0:
+                return min(inside)[1]
+    if by_height:
+        return by_height
     if "1F" in floors:
         return "1F"
     if "principal" in floors:
@@ -450,21 +477,7 @@ def project_dungeon_coords(place_id, x, y, z):
     pl_data = mt[place_id]
     floors = pl_data.get("floors", {})
 
-    calib = None
-    for f_id, f_data in floors.items():
-        yr = f_data.get("y_range")
-        if yr and len(yr) == 2:
-            if yr[0] <= y <= yr[1]:
-                calib = f_data
-                break
-
-    if not calib:
-        for fallback_k in ["default", "1F", "principal"]:
-            if fallback_k in floors:
-                calib = floors[fallback_k]
-                break
-        if not calib and floors:
-            calib = list(floors.values())[0]
+    calib = floors.get(detect_floor_id(place_id, y, x, z))
 
     if not calib:
         return 51.8, 51.5
@@ -572,7 +585,7 @@ def parse_caption(caption_path):
 
     # In-dungeon floor and coordinate detection
     if raw_coords and "x" in raw_coords and "z" in raw_coords:
-        det_f = detect_floor_id(p_id, raw_coords.get("y", 0))
+        det_f = detect_floor_id(p_id, raw_coords.get("y", 0), raw_coords.get("x"), raw_coords.get("z"))
         if det_f and det_f != "default":
             d_floor = det_f
         dx, dy = project_dungeon_coords(p_id, raw_coords["x"], raw_coords.get("y", 0), raw_coords["z"])
@@ -872,7 +885,7 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
                     hp["coords_3d"] = {"x": lx, "y": ly, "z": lz}
                     p_id = resolve_active_place(lx, ly, lz, scene_name=sc_name, cap_place=cap.get("place_id", ""))
                     hp["place_id"] = p_id
-                    det_fl = detect_floor_id(p_id, ly)
+                    det_fl = detect_floor_id(p_id, ly, lx, lz)
                     if det_fl:
                         hp["dungeon_floor"] = det_fl
                     dx, dy = project_dungeon_coords(p_id, lx, ly, lz)
@@ -930,7 +943,7 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
         sc_name = res.get("scene_name", "")
         
         active_place = resolve_active_place(x, y, z, scene_name=sc_name, client_place=client_place)
-        detected_floor = detect_floor_id(active_place, y)
+        detected_floor = detect_floor_id(active_place, y, x, z)
         dx, dy = project_dungeon_coords(active_place, x, y, z)
 
         # 1. Canonical Live Age Detection

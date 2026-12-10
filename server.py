@@ -361,7 +361,7 @@ def parse_progress(progress_path, game_key):
     except Exception as e:
         print("exact_collected:", e)
     if exact is not None:
-        collected_item_ids = exact
+        collected_item_ids = sorted(set(exact) | {i for i in collected_item_ids if i in ("jabu-heart-01", "dodongos-heart-01")})
     return {
         "items": matched + other_items[:20],
         "total_unique_flags": len(found_keys),

@@ -15,7 +15,13 @@ import time
 from savefile_gamedata import GameData
 
 INDEX = os.environ.get("ZN_MARKER_INDEX") or os.path.expanduser("~/.local/share/zelda-notes-pc/maps/index.json")
-KINDS = {"skulltula": "gs", "heart_piece": "heart", "heart_container": "heart"}
+KINDS = {"skulltula": "gs", "heart_piece": "heart", "heart_container": "container"}   # (this app's cat for a container: "container")
+
+# Collectibles whose reward is a named item flag in the save (the Great Fairies that give a spell)
+ITEM_FLAGS = {
+    "fuente-fairy-01": "IsGet.Item_FaroreWind",    # Farore's Wind
+    "coloso-fairy-01": "IsGet.Item_NayruLove",     # Nayru's Love
+}
 _cache = {"mtime": None, "index": None}
 
 
@@ -35,7 +41,8 @@ def collected_ids(progress_path, location_mapping, places, transforms):
     ix = _index()
     if ix is None or not progress_path or not os.path.exists(progress_path):
         return None
-    keys = GameData.load(progress_path).keys64()
+    save = GameData.load(progress_path)
+    keys = save.keys64()
 
     def place_of(map_id):
         s = map_id.lower().replace("_", "")
@@ -56,7 +63,7 @@ def collected_ids(progress_path, location_mapping, places, transforms):
             if not kind:
                 continue
             h = int(mk["id"])
-            if (h ^ 2) in keys or (kind == "heart" and h in keys):
+            if (h ^ 2) in keys or (kind in ("heart", "container") and h in keys):
                 pos = (round(mk["x"], 1), round(mk["z"], 1))
                 got.setdefault((pid, kind), set()).add(pos)
 
@@ -83,4 +90,7 @@ def collected_ids(progress_path, location_mapping, places, transforms):
             used_p.add(pi)
             used_i.add(ii)
             out.append(items[ii]["id"])
+    for item_id, flag in ITEM_FLAGS.items():
+        if save.get(flag, False):
+            out.append(item_id)
     return sorted(set(out))

@@ -712,7 +712,8 @@ body {
 /* Live Link Hero Beacon (100% Concentric & Centered) */
 .hero-beacon {
   position: absolute;
-  transform: translate(-50%, -50%);
+  /* anchor on the centre of the eye (first child, 24px high), not on the whole column with arrow and card */
+  transform: translate(-50%, -12px);
   pointer-events: none;
   z-index: 100;
   display: flex;
@@ -793,7 +794,7 @@ body {
 }
 
 @keyframes spotlight-pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  0%, 100% { transform: translate(-50%, -12px) scale(1); opacity: 0.6; }
   50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
 }
 
@@ -855,7 +856,7 @@ body {
 
 @keyframes locate-flash {
   0%, 100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 10px var(--accent-cyan)); }
-  50% { transform: translate(-50%, -50%) scale(1.45); filter: drop-shadow(0 0 35px #ffd700) brightness(1.6); }
+  50% { transform: translate(-50%, -12px) scale(1.45); filter: drop-shadow(0 0 35px #ffd700) brightness(1.6); }
 }
 
 .beacon-center-eye {

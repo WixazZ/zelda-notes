@@ -62,81 +62,81 @@ try:
     OOT_TRANSLATIONS = {k: {"name": v["name"], "category": v["category"], "icon": v.get("icon", "box")} for k, v in ITEMS_CATALOG.items()}
     # Add legacy / alias keys for backward compatibility
     OOT_TRANSLATIONS.update({
-        "Item_BombBag_Small": {"name": "Saco de Bombas", "category": "bag", "icon": "bomb"},
-        "Item_BombBag_Medium": {"name": "Saco de Bombas Grande", "category": "bag", "icon": "bomb"},
-        "Item_BulletBag_Small": {"name": "Bolsa de Semillas", "category": "bag", "icon": "slingshot"},
-        "Item_BulletBag_Medium": {"name": "Bolsa de Semillas Grande", "category": "bag", "icon": "slingshot"},
-        "Item_StickBag_Small": {"name": "Palos Deku", "category": "item", "icon": "stick"},
-        "Item_NutBag_Small": {"name": "Nueces Deku", "category": "item", "icon": "nut"},
-        "Item_Wallet_Medium": {"name": "Billetera de Adulto (200)", "category": "bag", "icon": "rupee"},
-        "Item_Wallet_Large": {"name": "Billetera Gigante (500)", "category": "bag", "icon": "rupee"},
-        "Item_Token_Gold": {"name": "Sello Skulltula Dorada", "category": "collectible", "icon": "skulltula"},
-        "Item_Stone_Fire": {"name": "Rubí Goron (Fuego)", "category": "stone", "icon": "gem-red"},
-        "Item_Stone_Kokiri": {"name": "Esmeralda Kokiri (Bosque)", "category": "stone", "icon": "gem-green"},
-        "Get_StoneOfWater": {"name": "Zafiro Zora (Agua)", "category": "stone", "icon": "gem-blue"},
-        "Item_Medallion_Light": {"name": "Medallón de la Luz", "category": "medallion", "icon": "medallion-light"},
-        "Item_Medallion_Forest": {"name": "Medallón del Bosque", "category": "medallion", "icon": "medallion-forest"},
-        "Item_Medallion_Fire": {"name": "Medallón del Fuego", "category": "medallion", "icon": "medallion-fire"},
-        "Item_Medallion_Water": {"name": "Medallón del Agua", "category": "medallion", "icon": "medallion-water"},
-        "Item_Medallion_Shadow": {"name": "Medallón de las Sombras", "category": "medallion", "icon": "medallion-shadow"},
-        "Item_Medallion_Spirit": {"name": "Medallón del Espíritu", "category": "medallion", "icon": "medallion-spirit"}
+        "Item_BombBag_Small": {"name": "Sac de bombes", "category": "bag", "icon": "bomb"},
+        "Item_BombBag_Medium": {"name": "Grand sac de bombes", "category": "bag", "icon": "bomb"},
+        "Item_BulletBag_Small": {"name": "Sac de graines", "category": "bag", "icon": "slingshot"},
+        "Item_BulletBag_Medium": {"name": "Grand sac de graines", "category": "bag", "icon": "slingshot"},
+        "Item_StickBag_Small": {"name": "Bâtons Mojo", "category": "item", "icon": "stick"},
+        "Item_NutBag_Small": {"name": "Noix Mojo", "category": "item", "icon": "nut"},
+        "Item_Wallet_Medium": {"name": "Bourse d'adulte (200)", "category": "bag", "icon": "rupee"},
+        "Item_Wallet_Large": {"name": "Bourse de géant (500)", "category": "bag", "icon": "rupee"},
+        "Item_Token_Gold": {"name": "Skulltula d'or", "category": "collectible", "icon": "skulltula"},
+        "Item_Stone_Fire": {"name": "Rubis Goron (Feu)", "category": "stone", "icon": "gem-red"},
+        "Item_Stone_Kokiri": {"name": "Émeraude Kokiri (Forêt)", "category": "stone", "icon": "gem-green"},
+        "Get_StoneOfWater": {"name": "Saphir Zora (Eau)", "category": "stone", "icon": "gem-blue"},
+        "Item_Medallion_Light": {"name": "Médaillon de la Lumière", "category": "medallion", "icon": "medallion-light"},
+        "Item_Medallion_Forest": {"name": "Médaillon de la Forêt", "category": "medallion", "icon": "medallion-forest"},
+        "Item_Medallion_Fire": {"name": "Médaillon du Feu", "category": "medallion", "icon": "medallion-fire"},
+        "Item_Medallion_Water": {"name": "Médaillon de l'Eau", "category": "medallion", "icon": "medallion-water"},
+        "Item_Medallion_Shadow": {"name": "Médaillon de l'Ombre", "category": "medallion", "icon": "medallion-shadow"},
+        "Item_Medallion_Spirit": {"name": "Médaillon de l'Esprit", "category": "medallion", "icon": "medallion-spirit"}
     })
 except Exception:
     OOT_TRANSLATIONS = {
-        "Weapon_Sword_Kokiri": {"name": "Espada Kokiri", "category": "weapon", "icon": "sword"},
-        "Weapon_Sword_Master": {"name": "Espada Maestra", "category": "weapon", "icon": "sword-gold"},
-        "Weapon_Sword_Biggoron": {"name": "Espada Biggoron", "category": "weapon", "icon": "sword-heavy"},
-        "Weapon_Shield_Deku": {"name": "Escudo Deku", "category": "shield", "icon": "shield-wood"},
-        "Weapon_Shield_Hylian": {"name": "Escudo Hyliano", "category": "shield", "icon": "shield"},
-        "Weapon_Shield_Mirror": {"name": "Escudo Espejo", "category": "shield", "icon": "shield"},
-        "Item_Ocarina_Fairy": {"name": "Ocarina del Hada", "category": "key", "icon": "ocarina"},
-        "Item_Ocarina_Time": {"name": "Ocarina del Tiempo", "category": "key", "icon": "ocarina-gold"},
-        "Item_Hookshot": {"name": "Hookshot (Gancho)", "category": "tool", "icon": "hook"},
-        "Item_Longshot": {"name": "Longshot (Supergancho)", "category": "tool", "icon": "hook"},
-        "Item_Boomerang": {"name": "Bumerán", "category": "tool", "icon": "boomerang"},
-        "Item_Bow": {"name": "Arco de las Hadas", "category": "bow", "icon": "bow"},
-        "Item_Lens": {"name": "Lente de la Verdad", "category": "tool", "icon": "eye"},
-        "Item_Hammer": {"name": "Martillo Megatón", "category": "tool", "icon": "hammer"},
-        "Item_Boots_Iron": {"name": "Botas de Hierro", "category": "boots", "icon": "boots"},
-        "Item_Boots_Hover": {"name": "Botas Flotantes", "category": "boots", "icon": "boots"},
-        "Item_Tunic_Goron": {"name": "Túnica Goron", "category": "armor", "icon": "tunic-red"},
-        "Item_Tunic_Zora": {"name": "Túnica Zora", "category": "armor", "icon": "tunic-blue"}
+        "Weapon_Sword_Kokiri": {"name": "Épée Kokiri", "category": "weapon", "icon": "sword"},
+        "Weapon_Sword_Master": {"name": "Épée de Légende", "category": "weapon", "icon": "sword-gold"},
+        "Weapon_Sword_Biggoron": {"name": "Épée de Biggoron", "category": "weapon", "icon": "sword-heavy"},
+        "Weapon_Shield_Deku": {"name": "Bouclier Mojo", "category": "shield", "icon": "shield-wood"},
+        "Weapon_Shield_Hylian": {"name": "Bouclier Hylia", "category": "shield", "icon": "shield"},
+        "Weapon_Shield_Mirror": {"name": "Bouclier Miroir", "category": "shield", "icon": "shield"},
+        "Item_Ocarina_Fairy": {"name": "Ocarina des fées", "category": "key", "icon": "ocarina"},
+        "Item_Ocarina_Time": {"name": "Ocarina du temps", "category": "key", "icon": "ocarina-gold"},
+        "Item_Hookshot": {"name": "Grappin (Hookshot)", "category": "tool", "icon": "hook"},
+        "Item_Longshot": {"name": "Super Grappin (Longshot)", "category": "tool", "icon": "hook"},
+        "Item_Boomerang": {"name": "Boomerang", "category": "tool", "icon": "boomerang"},
+        "Item_Bow": {"name": "Arc des fées", "category": "bow", "icon": "bow"},
+        "Item_Lens": {"name": "Lentille de vérité", "category": "tool", "icon": "eye"},
+        "Item_Hammer": {"name": "Marteau Mégaton", "category": "tool", "icon": "hammer"},
+        "Item_Boots_Iron": {"name": "Bottes de fer", "category": "boots", "icon": "boots"},
+        "Item_Boots_Hover": {"name": "Bottes des airs", "category": "boots", "icon": "boots"},
+        "Item_Tunic_Goron": {"name": "Tunique Goron", "category": "armor", "icon": "tunic-red"},
+        "Item_Tunic_Zora": {"name": "Tunique Zora", "category": "armor", "icon": "tunic-blue"}
     }
 
 LOCATION_MAPPING = {
-    "insidejabujabubelly": ("jabu", "Tripa de Jabu-Jabu", 76.7, 45.1, "Zora", "1F", 49.1, 94.6),
-    "jabujabu": ("jabu", "Tripa de Jabu-Jabu", 76.7, 45.1, "Zora", "1F", 49.1, 94.6),
-    "zorafountain": ("fuente", "Fuente Zora", 80.3, 52.2, "Zora", "nino", 51.8, 51.5),
-    "zorasdomain": ("dominio", "Región de los Zora", 68.6, 47.5, "Zora", "principal", 50.0, 50.0),
-    "zorariver": ("rio", "Río Zora", 58.0, 52.4, "Zora", "principal", 50.0, 50.0),
-    "kokiriforest": ("kokiri", "Bosque Kokiri", 59.1, 67.4, "Bosques", "principal", 55.0, 60.0),
-    "dekutree": ("deku", "Gran Árbol Deku", 68.3, 76.6, "Bosques", "PB", 50.0, 50.0),
-    "lostwoods": ("perdido", "Bosque Perdido", 69.5, 63.9, "Bosques", None, 50.0, 50.0),
-    "sacredforestmeadow": ("prado", "Santuario del Bosque", 77.7, 67.5, "Bosques", "principal", 50.0, 50.0),
-    "deathmountain": ("sendero", "Montaña de la Muerte", 57.7, 30.1, "Montaña", "principal", 50.0, 50.0),
-    "deathmountaintrail": ("sendero", "Montaña de la Muerte", 57.7, 30.1, "Montaña", "principal", 50.0, 50.0),
-    "deathmountaincrater": ("crater", "Cráter de la Montaña", 65.6, 12.4, "Montaña", "principal", 50.0, 50.0),
-    "goroncity": ("goron", "Ciudad Goron", 70.0, 30.1, "Montaña", "principal", 50.0, 50.0),
-    "dodongoscavern": ("dodongos", "Cueva de los Dodongos", 52.5, 22.1, "Montaña", "PB", 50.0, 50.0),
-    "kakarikovillage": ("kakariko", "Aldea Kakariko", 58.1, 44.3, "Kakariko", "nino", 50.0, 50.0),
-    "graveyard": ("cementerio", "Cementerio de Kakariko", 74.0, 38.7, "Kakariko", "nino", 50.0, 50.0),
-    "bottomofthewell": ("pozo", "Fondo del Pozo", 66.1, 37.4, "Kakariko", "S1", 50.0, 50.0),
-    "hyrulefield": ("llanura", "Llanura de Hyrule", 44.8, 62.7, "Centro", "principal", 50.0, 50.0),
-    "lonlonranch": ("lonlon", "Rancho Lon Lon", 38.2, 57.3, "Centro", "principal", 50.0, 50.0),
-    "market": ("ciudadela", "Ciudadela de Hyrule", 43.3, 38.5, "Castillo", "nino", 50.0, 50.0),
-    "templeoftime": ("ciudadela", "Templo del Tiempo", 43.3, 38.5, "Castillo", "nino", 50.0, 50.0),
-    "hyrulecastle": ("castillo", "Castillo de Hyrule", 42.6, 31.3, "Castillo", "nino", 50.0, 50.0),
-    "lakehylia": ("lago", "Lago Hylia", 42.7, 77.1, "Lago", "principal", 50.0, 50.0),
-    "watertemple": ("agua", "Templo del Agua", 40.5, 91.0, "Lago", "PB", 50.0, 50.0),
-    "gerudovalley": ("valle", "Valle Gerudo", 22.3, 56.2, "Oeste", "principal", 50.0, 50.0),
-    "gerudofortress": ("fortaleza", "Fortaleza Gerudo", 20.7, 40.8, "Oeste", "principal", 50.0, 50.0),
-    "hauntedwasteland": ("desierto", "Desierto Encantado", 15.5, 34.7, "Oeste", None, 50.0, 50.0),
-    "colossus": ("coloso", "Coloso del Desierto", 23.1, 28.7, "Oeste", "principal", 50.0, 50.0),
-    "spirittemple": ("espiritu", "Templo del Espíritu", 15.6, 24.0, "Oeste", "PB", 50.0, 50.0),
-    "foresttemple": ("bosque", "Templo del Bosque", 86.6, 60.4, "Bosques", "PB", 50.0, 50.0),
-    "firetemple": ("fuego", "Templo del Fuego", 62.5, 19.5, "Montaña", "PB", 50.0, 50.0),
-    "shadowtemple": ("sombra", "Templo de las Sombras", 80.1, 31.8, "Kakariko", "S1", 50.0, 50.0),
-    "icecavern": ("hielo", "Caverna de Hielo", 86.4, 45.4, "Zora", "principal", 50.0, 50.0)
+    "insidejabujabubelly": ("jabu", "Ventre de Jabu-Jabu", 76.7, 45.1, "Zora", "1F", 49.1, 94.6),
+    "jabujabu": ("jabu", "Ventre de Jabu-Jabu", 76.7, 45.1, "Zora", "1F", 49.1, 94.6),
+    "zorafountain": ("fuente", "Fontaine Zora", 80.3, 52.2, "Zora", "nino", 51.8, 51.5),
+    "zorasdomain": ("dominio", "Domaine Zora", 68.6, 47.5, "Zora", "principal", 50.0, 50.0),
+    "zorariver": ("rio", "Rivière Zora", 58.0, 52.4, "Zora", "principal", 50.0, 50.0),
+    "kokiriforest": ("kokiri", "Forêt Kokiri", 59.1, 67.4, "Bosques", "principal", 55.0, 60.0),
+    "dekutree": ("deku", "Arbre Mojo", 68.3, 76.6, "Bosques", "PB", 50.0, 50.0),
+    "lostwoods": ("perdido", "Forêt Perdue", 69.5, 63.9, "Bosques", None, 50.0, 50.0),
+    "sacredforestmeadow": ("prado", "Bois Sacré", 77.7, 67.5, "Bosques", "principal", 50.0, 50.0),
+    "deathmountain": ("sendero", "Mont du Péril", 57.7, 30.1, "Montaña", "principal", 50.0, 50.0),
+    "deathmountaintrail": ("sendero", "Mont du Péril", 57.7, 30.1, "Montaña", "principal", 50.0, 50.0),
+    "deathmountaincrater": ("crater", "Cratère du Mont du Péril", 65.6, 12.4, "Montaña", "principal", 50.0, 50.0),
+    "goroncity": ("goron", "Cité Goron", 70.0, 30.1, "Montaña", "principal", 50.0, 50.0),
+    "dodongoscavern": ("dodongos", "Caverne Dodongo", 52.5, 22.1, "Montaña", "PB", 50.0, 50.0),
+    "kakarikovillage": ("kakariko", "Village Cocorico", 58.1, 44.3, "Kakariko", "nino", 50.0, 50.0),
+    "graveyard": ("cementerio", "Cimetière de Cocorico", 74.0, 38.7, "Kakariko", "nino", 50.0, 50.0),
+    "bottomofthewell": ("pozo", "Fond du Puits", 66.1, 37.4, "Kakariko", "S1", 50.0, 50.0),
+    "hyrulefield": ("llanura", "Plaine d'Hyrule", 44.8, 62.7, "Centro", "principal", 50.0, 50.0),
+    "lonlonranch": ("lonlon", "Ranch Lon Lon", 38.2, 57.3, "Centro", "principal", 50.0, 50.0),
+    "market": ("ciudadela", "Cité d'Hyrule", 43.3, 38.5, "Castillo", "nino", 50.0, 50.0),
+    "templeoftime": ("ciudadela", "Temple du Temps", 43.3, 38.5, "Castillo", "nino", 50.0, 50.0),
+    "hyrulecastle": ("castillo", "Château d'Hyrule", 42.6, 31.3, "Castillo", "nino", 50.0, 50.0),
+    "lakehylia": ("lago", "Lac Hylia", 42.7, 77.1, "Lago", "principal", 50.0, 50.0),
+    "watertemple": ("agua", "Temple de l'Eau", 40.5, 91.0, "Lago", "PB", 50.0, 50.0),
+    "gerudovalley": ("valle", "Vallée Gerudo", 22.3, 56.2, "Oeste", "principal", 50.0, 50.0),
+    "gerudofortress": ("fortaleza", "Forteresse Gerudo", 20.7, 40.8, "Oeste", "principal", 50.0, 50.0),
+    "hauntedwasteland": ("desierto", "Désert Hanté", 15.5, 34.7, "Oeste", None, 50.0, 50.0),
+    "colossus": ("coloso", "Colosse du désert", 23.1, 28.7, "Oeste", "principal", 50.0, 50.0),
+    "spirittemple": ("espiritu", "Temple de l'Esprit", 15.6, 24.0, "Oeste", "PB", 50.0, 50.0),
+    "foresttemple": ("bosque", "Temple de la Forêt", 86.6, 60.4, "Bosques", "PB", 50.0, 50.0),
+    "firetemple": ("fuego", "Temple du Feu", 62.5, 19.5, "Montaña", "PB", 50.0, 50.0),
+    "shadowtemple": ("sombra", "Temple de l'Ombre", 80.1, 31.8, "Kakariko", "S1", 50.0, 50.0),
+    "icecavern": ("hielo", "Antre de glace", 86.4, 45.4, "Zora", "principal", 50.0, 50.0)
 }
 
 PLACES_DATA_PATH = os.path.join(STATIC_DIR, "places_data.json")
@@ -453,7 +453,7 @@ def project_dungeon_coords(place_id, x, y, z):
 
 def parse_caption(caption_path):
     default_res = {
-        "location": "Fuente Zora",
+        "location": "Fontaine Zora",
         "place_id": "fuente",
         "x": 80.3,
         "y": 52.2,
@@ -488,7 +488,7 @@ def parse_caption(caption_path):
         raw_coords = None
         
     p_id = "fuente"
-    loc_name = "Fuente Zora"
+    loc_name = "Fontaine Zora"
     px = 80.3
     py = 52.2
     reg_name = "Zora"
@@ -531,7 +531,7 @@ def parse_caption(caption_path):
     elif p_id in ["deku", "jabu", "pozo"]:
         hero_age = "child"
         
-    hero_age_label = "Link Adulto" if hero_age == "adult" else "Link Niño"
+    hero_age_label = "Link Adulte" if hero_age == "adult" else "Link Enfant"
 
     if d_floor in ["adulto", "nino"] or p_id in ["fuente", "kakariko", "ciudadela", "cementerio", "castillo"]:
         d_floor = "adulto" if hero_age == "adult" else "nino"
@@ -635,7 +635,7 @@ def calculate_map_state(game_key, save_info, cap, prog):
             "intro": p["intro"],
             "totals": p.get("totals", {"gs": 0, "hearts": 0, "fairies": 0, "total": 0}),
             "discovered": is_disc,
-            "status": "Descubierta" if is_disc else "Niebla de Guerra (Inexplorada)"
+            "status": "Découverte" if is_disc else "Brouillard de guerre (inexplorée)"
         })
         
     disc_pct = int((total_disc / max(1, len(current_places))) * 100)
@@ -656,7 +656,7 @@ def calculate_map_state(game_key, save_info, cap, prog):
             "coords_display": coords_label,
             "coords_3d": c3d,
             "hero_age": cap.get("hero_age", "child"),
-            "hero_age_label": cap.get("hero_age_label", "Link Niño")
+            "hero_age_label": cap.get("hero_age_label", "Link Enfant")
         },
         "discovered_regions": list(discovered_regions),
         "places": places_output,
@@ -824,7 +824,7 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
                 "active_game": game,
                 "game_title": "Ocarina of Time Remake (NX2navi)",
                 "status": "NO_SAVE_FOUND",
-                "message": "Aún no hay archivos de guardado generados para este juego.",
+                "message": "Aucun fichier de sauvegarde n'a encore été généré pour ce jeu.",
                 "network": lan_data
             }
         else:
@@ -864,7 +864,7 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
                 "last_saved_timestamp": save_info["mtime"],
                 "location": cap["location"],
                 "hero_age": cap.get("hero_age", "child"),
-                "hero_age_label": cap.get("hero_age_label", "Link Niño"),
+                "hero_age_label": cap.get("hero_age_label", "Link Enfant"),
                 "has_thumbnail": cap["has_thumb"],
                 "thumbnail_url": f"/api/thumbnail?game={game}&t={int(save_info['mtime'])}",
                 "inventory": prog["items"],

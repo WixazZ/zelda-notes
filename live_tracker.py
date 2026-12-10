@@ -1,4 +1,5 @@
 import ctypes
+import sys
 from ctypes import wintypes
 import struct
 import time
@@ -8,7 +9,7 @@ PROCESS_QUERY_INFORMATION = 0x0400
 PROCESS_VM_READ = 0x0010
 TH32CS_SNAPPROCESS = 0x00000002
 
-kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+kernel32 = ctypes.WinDLL('kernel32', use_last_error=True) if sys.platform == 'win32' else None   # Linux: see live_tracker_linux.py
 
 class PROCESSENTRY32W(ctypes.Structure):
     _fields_ = [
@@ -43,7 +44,7 @@ class MEMORY_BASIC_INFORMATION64(ctypes.Structure):
 OOT_CANONICAL_TIME_EVENTS = [
     {
         "id": "natural_dawn",
-        "name": "Amanecer Natural (Canto del Gallo)",
+        "name": "Aube naturelle (Chant du coq)",
         "raw_min": 0x3F00,
         "raw_max": 0x4100,
         "canonical_hex": 0x4000,
@@ -51,14 +52,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 0,
         "phase": "dawn",
         "icon": "🐓",
-        "label": "Amanecer (Canto del Gallo)",
+        "label": "Aube (Chant du coq)",
         "ambient_color": "linear-gradient(135deg, rgba(255, 145, 50, 0.35) 0%, rgba(255, 100, 120, 0.25) 50%, rgba(40, 20, 70, 0.40) 100%)",
         "filter": "sepia(0.35) saturate(1.35) hue-rotate(-15deg) brightness(1.02)",
-        "lore": "El gallo Cucco canta y el sol se eleva sobre las montañas de Hyrule."
+        "lore": "Le coq chante et le soleil se lève sur les montagnes d'Hyrule."
     },
     {
         "id": "suns_song_dawn",
-        "name": "Canción del Sol (Amanecer)",
+        "name": "Chant du soleil (Aube)",
         "raw_min": 0x47A0,
         "raw_max": 0x4880,
         "canonical_hex": 0x4800,
@@ -66,14 +67,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 45,
         "phase": "dawn",
         "icon": "🌅",
-        "label": "Amanecer (Canción del Sol)",
+        "label": "Aube (Chant du soleil)",
         "ambient_color": "linear-gradient(135deg, rgba(255, 130, 45, 0.30) 0%, rgba(255, 75, 110, 0.22) 50%, rgba(35, 15, 65, 0.38) 100%)",
         "filter": "sepia(0.35) saturate(1.35) hue-rotate(-15deg) brightness(1.02)",
-        "lore": "Invocación del sol con la melodía sagrada."
+        "lore": "Invocation du soleil par la mélodie sacrée."
     },
     {
         "id": "market_gate_open",
-        "name": "Apertura de la Ciudadela",
+        "name": "Ouverture de la Cité",
         "raw_min": 0x4980,
         "raw_max": 0x4B00,
         "canonical_hex": 0x4A00,
@@ -81,14 +82,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 0,
         "phase": "day",
         "icon": "🏰",
-        "label": "Apertura de la Ciudadela",
+        "label": "Ouverture de la Cité",
         "ambient_color": "rgba(255, 240, 180, 0.08)",
         "filter": "none",
-        "lore": "Baja el puente levadizo de la Ciudadela y el mercado cobra vida."
+        "lore": "Le pont-levis de la Cité s'abaisse et le marché s'anime."
     },
     {
         "id": "natural_noon",
-        "name": "Pleno Mediodía (Cénit Solar)",
+        "name": "Plein midi (Zénith solaire)",
         "raw_min": 0x7E00,
         "raw_max": 0x8200,
         "canonical_hex": 0x8000,
@@ -96,14 +97,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 0,
         "phase": "day",
         "icon": "☀️",
-        "label": "Pleno Mediodía",
+        "label": "Plein midi",
         "ambient_color": "transparent",
         "filter": "none",
-        "lore": "El sol alcanza su punto más alto sobre la Pradera de Hyrule."
+        "lore": "Le soleil atteint son zénith au-dessus de la Plaine d'Hyrule."
     },
     {
         "id": "natural_dusk",
-        "name": "Atardecer (Aullido del Lobo)",
+        "name": "Crépuscule (Hurlement du loup)",
         "raw_min": 0xBE00,
         "raw_max": 0xC100,
         "canonical_hex": 0xC000,
@@ -111,14 +112,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 0,
         "phase": "dusk",
         "icon": "🐺",
-        "label": "Atardecer (Aullido del Lobo)",
+        "label": "Crépuscule (Hurlement du loup)",
         "ambient_color": "linear-gradient(135deg, rgba(255, 110, 30, 0.32) 0%, rgba(180, 40, 80, 0.25) 50%, rgba(15, 10, 40, 0.45) 100%)",
         "filter": "sepia(0.35) saturate(1.35) hue-rotate(-25deg)",
-        "lore": "Se escucha el aullido del lobo en la distancia mientras el sol se oculta tras el Valle Gerudo."
+        "lore": "Le hurlement d'un loup résonne au loin tandis que le soleil se couche derrière la Vallée Gerudo."
     },
     {
         "id": "market_gate_close",
-        "name": "Cierre del Puente / Stalchildren",
+        "name": "Fermeture du pont / Stalchildren",
         "raw_min": 0xC400,
         "raw_max": 0xC700,
         "canonical_hex": 0xC555,
@@ -126,14 +127,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 30,
         "phase": "dusk",
         "icon": "💀",
-        "label": "Cierre del Puente / Stalchildren",
+        "label": "Fermeture du pont / Stalchildren",
         "ambient_color": "linear-gradient(135deg, rgba(180, 50, 40, 0.35) 0%, rgba(50, 20, 60, 0.45) 60%, rgba(10, 5, 20, 0.70) 100%)",
         "filter": "sepia(0.3) saturate(1.2) hue-rotate(-30deg)",
-        "lore": "Sube el puente levadizo de la Ciudadela y los esqueletos Stalchildren emergen del suelo."
+        "lore": "Le pont-levis de la Cité se relève et les squelettes Stalchildren surgissent du sol."
     },
     {
         "id": "suns_song_night",
-        "name": "Canción del Sol (Noche Cerrada)",
+        "name": "Chant du soleil (Nuit noire)",
         "raw_min": 0xD000,
         "raw_max": 0xE200,
         "canonical_hex": 0xD940,
@@ -141,14 +142,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 22,
         "phase": "night",
         "icon": "🌙",
-        "label": "Noche (Canción del Sol)",
+        "label": "Nuit (Chant du soleil)",
         "ambient_color": "radial-gradient(circle at 50% 35%, rgba(15, 30, 80, 0.45) 0%, rgba(5, 10, 25, 0.7) 65%, rgba(2, 3, 10, 0.88) 100%)",
         "filter": "hue-rotate(190deg) saturate(1.15) brightness(0.78) contrast(1.15)",
-        "lore": "Invocación nocturna con la melodía sagrada; paraliza a los ReDeads y momias Gibdos."
+        "lore": "Invocation nocturne par la mélodie sacrée ; elle paralyse les Remorts et les Gibdos."
     },
     {
         "id": "dampe_tour",
-        "name": "Tour de Excavación de Dampé",
+        "name": "Tour de fouille de Igor",
         "raw_min": 0xDFC0,
         "raw_max": 0xE200,
         "canonical_hex": 0xE000,
@@ -156,14 +157,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 0,
         "phase": "night",
         "icon": "⚰️",
-        "label": "Tour de Dampé (Cementerio)",
+        "label": "Tour d'Igor (Cimetière)",
         "ambient_color": "radial-gradient(circle at 50% 35%, rgba(30, 15, 60, 0.50) 0%, rgba(10, 5, 25, 0.75) 65%, rgba(2, 1, 10, 0.90) 100%)",
         "filter": "hue-rotate(210deg) saturate(1.1) brightness(0.72) contrast(1.2)",
-        "lore": "Dampé el sepulturero sale a cavar tumbas en el cementerio de Kakariko buscando tesoros."
+        "lore": "Igor le fossoyeur sort creuser des tombes dans le cimetière de Cocorico à la recherche de trésors."
     },
     {
         "id": "natural_midnight",
-        "name": "Medianoche Espectral (Hora de los Poes)",
+        "name": "Minuit spectral (Heure des Poes)",
         "raw_min": 0xFF50,
         "raw_max": 0xFFFF,
         "canonical_hex": 0x0000,
@@ -171,14 +172,14 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 0,
         "phase": "night",
         "icon": "👻",
-        "label": "Medianoche (Hora Espectral)",
+        "label": "Minuit (Heure spectrale)",
         "ambient_color": "radial-gradient(circle at 50% 35%, rgba(10, 25, 70, 0.55) 0%, rgba(3, 8, 20, 0.80) 65%, rgba(1, 2, 8, 0.95) 100%)",
         "filter": "hue-rotate(195deg) saturate(1.2) brightness(0.70) contrast(1.25)",
-        "lore": "Las ánimas Poes flotan sobre las lápidas y las Skulltulas doradas emiten su sonido característico."
+        "lore": "Les âmes des Poes flottent au-dessus des pierres tombales et les Skulltulas d'or émettent leur bruit caractéristique."
     },
     {
         "id": "deep_night",
-        "name": "Madrugada Silenciosa",
+        "name": "Petit matin silencieux",
         "raw_min": 0x2A00,
         "raw_max": 0x2C00,
         "canonical_hex": 0x2AAA,
@@ -186,10 +187,10 @@ OOT_CANONICAL_TIME_EVENTS = [
         "default_minute": 0,
         "phase": "night",
         "icon": "🌌",
-        "label": "Madrugada Silenciosa",
+        "label": "Petit matin silencieux",
         "ambient_color": "radial-gradient(circle at 50% 35%, rgba(18, 20, 50, 0.50) 0%, rgba(5, 8, 20, 0.75) 65%, rgba(2, 3, 10, 0.90) 100%)",
         "filter": "hue-rotate(190deg) saturate(1.15) brightness(0.75) contrast(1.15)",
-        "lore": "La noche más oscura antes de la primera luz del alba en Hyrule."
+        "lore": "La nuit la plus noire avant les premières lueurs de l'aube sur Hyrule."
     }
 ]
 
@@ -199,7 +200,7 @@ OOT_DAY_PHASES = [
         "hour_min": 5,
         "hour_max": 7,
         "icon": "🌅",
-        "label": "Amanecer (Alba)",
+        "label": "Aube (Point du jour)",
         "ambient_color": "linear-gradient(135deg, rgba(255, 130, 45, 0.30) 0%, rgba(255, 75, 110, 0.22) 50%, rgba(35, 15, 65, 0.38) 100%)",
         "filter": "sepia(0.35) saturate(1.35) hue-rotate(-15deg) brightness(1.02)"
     },
@@ -208,7 +209,7 @@ OOT_DAY_PHASES = [
         "hour_min": 7,
         "hour_max": 11,
         "icon": "☀️",
-        "label": "Día (Mañana)",
+        "label": "Jour (Matin)",
         "ambient_color": "rgba(255, 240, 180, 0.08)",
         "filter": "none"
     },
@@ -217,7 +218,7 @@ OOT_DAY_PHASES = [
         "hour_min": 11,
         "hour_max": 17,
         "icon": "☀️",
-        "label": "Pleno Día",
+        "label": "Plein jour",
         "ambient_color": "transparent",
         "filter": "none"
     },
@@ -226,7 +227,7 @@ OOT_DAY_PHASES = [
         "hour_min": 17,
         "hour_max": 20,
         "icon": "🌆",
-        "label": "Atardecer (Puesta de sol)",
+        "label": "Crépuscule (Coucher de soleil)",
         "ambient_color": "linear-gradient(135deg, rgba(255, 110, 30, 0.28) 0%, rgba(180, 40, 80, 0.2) 50%, rgba(15, 10, 40, 0.4) 100%)",
         "filter": "sepia(0.35) saturate(1.35) hue-rotate(-25deg)"
     },
@@ -235,7 +236,7 @@ OOT_DAY_PHASES = [
         "hour_min": 20,
         "hour_max": 24,
         "icon": "🌙",
-        "label": "Noche (Oscuridad)",
+        "label": "Nuit (Obscurité)",
         "ambient_color": "radial-gradient(circle at 50% 35%, rgba(15, 30, 80, 0.45) 0%, rgba(5, 10, 25, 0.7) 65%, rgba(2, 3, 10, 0.88) 100%)",
         "filter": "hue-rotate(190deg) saturate(1.15) brightness(0.78) contrast(1.15)"
     },
@@ -244,7 +245,7 @@ OOT_DAY_PHASES = [
         "hour_min": 0,
         "hour_max": 5,
         "icon": "🌙",
-        "label": "Madrugada (Noche)",
+        "label": "Petit matin (Nuit)",
         "ambient_color": "radial-gradient(circle at 50% 35%, rgba(15, 30, 80, 0.45) 0%, rgba(5, 10, 25, 0.7) 65%, rgba(2, 3, 10, 0.88) 100%)",
         "filter": "hue-rotate(190deg) saturate(1.15) brightness(0.78) contrast(1.15)"
     }
@@ -409,7 +410,7 @@ class LiveTracker:
         # 3. Determinar fase solar y estilos
         phase = "day"
         icon = "☀️"
-        label = "Día"
+        label = "Jour"
         ambient_color = "transparent"
         filter_css = "none"
 

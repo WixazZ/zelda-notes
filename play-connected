@@ -1,0 +1,8 @@
+#!/bin/sh
+# Starts Hookshot with its control bridge on (HOS_CONTROL) and read-only guest memory (HOS_CONTROL_MEM=ro), which
+# the live tracker needs. Zelda Notes then picks the game up by itself. Usage: ./play-connected [game folder]
+GAME=${1:-$HOME/Games/Hookshot}
+SOCK=${ZN_SOCKET:-${XDG_RUNTIME_DIR:-/tmp/zelda-notes-$(id -u)}/zelda-notes/control.sock}
+mkdir -p "$(dirname "$SOCK")" && chmod 700 "$(dirname "$SOCK")"
+cd "$GAME" || exit 1
+HOS_CONTROL="$SOCK" HOS_CONTROL_MEM=ro exec ./bin/hookshot

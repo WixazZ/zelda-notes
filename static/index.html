@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -22,18 +22,18 @@
       </div>
 
       <div class="header-actions-group">
-        <button class="header-config-btn" onclick="openLanModal()" title="Abrir en celular o tablet (Misma red Wi-Fi)">
-          <span>📱</span> Móvil
+        <button class="header-config-btn" onclick="openLanModal()" title="Ouvrir sur mobile ou tablette (même réseau Wi-Fi)">
+          <span>📱</span> Mobile
         </button>
-        <button class="header-refresh-btn" id="manual-refresh-btn" onclick="manualReloadData()" title="Recargar telemetría y mapa en vivo (R)">
-          <span class="refresh-icon">🔄</span> Recargar
+        <button class="header-refresh-btn" id="manual-refresh-btn" onclick="manualReloadData()" title="Recharger la télémétrie et la carte en direct (R)">
+          <span class="refresh-icon">🔄</span> Recharger
         </button>
-        <button class="header-config-btn" onclick="openConfigModal()" title="Configuración de guardado">
-          <span>⚙️</span> Partida
+        <button class="header-config-btn" onclick="openConfigModal()" title="Configuration de la sauvegarde">
+          <span>⚙️</span> Partie
         </button>
         <div class="status-pill">
           <span class="pulse-dot"></span>
-          <span id="sync-text">SINCRONIZADO</span>
+          <span id="sync-text">SYNCHRONISÉ</span>
         </div>
       </div>
     </header>
@@ -41,7 +41,7 @@
     <!-- Hero Card: Current Location & Live Screenshot -->
     <section class="hero-status-card">
       <div class="screenshot-container">
-        <img id="live-screenshot" src="" alt="Captura en tiempo real" class="live-thumb">
+        <img id="live-screenshot" src="" alt="Capture en temps réel" class="live-thumb">
         <div class="scanlines"></div>
         <div class="hud-reticle"></div>
         <div class="screenshot-badge">
@@ -51,19 +51,19 @@
 
       <div class="hero-info">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-          <div class="location-tag">UBICACIÓN ACTUAL EN JUEGO</div>
-          <span class="hero-age-pill" id="hero-age-badge">🧒 LINK NIÑO</span>
+          <div class="location-tag">POSITION ACTUELLE EN JEU</div>
+          <span class="hero-age-pill" id="hero-age-badge">🧒 LINK ENFANT</span>
         </div>
-        <h1 id="current-location" class="location-name">Cargando partida...</h1>
+        <h1 id="current-location" class="location-name">Chargement de la partie...</h1>
         
         <div class="meta-row">
           <div class="meta-item">
-            <span class="meta-label">Último Guardado:</span>
+            <span class="meta-label">Dernière sauvegarde :</span>
             <span id="last-saved-time" class="meta-val">--</span>
           </div>
           <div class="meta-item">
-            <span class="meta-label">Ubicación GPS:</span>
-            <span id="hero-gps-live" class="meta-val" style="color:#00ffff; font-weight:700;">● Radar Activo</span>
+            <span class="meta-label">Position GPS :</span>
+            <span id="hero-gps-live" class="meta-val" style="color:#00ffff; font-weight:700;">● Radar actif</span>
           </div>
         </div>
       </div>
@@ -71,20 +71,20 @@
 
     <!-- Section Tabs -->
     <div class="section-tabs">
-      <button class="sec-tab active" id="tab-btn-map" onclick="switchSection('map')">🗺️ Mapa & Mazmorras</button>
-      <button class="sec-tab" id="tab-btn-inventory" onclick="switchSection('inventory')">🎒 Equipamiento & Objetos</button>
+      <button class="sec-tab active" id="tab-btn-map" onclick="switchSection('map')">🗺️ Carte & Donjons</button>
+      <button class="sec-tab" id="tab-btn-inventory" onclick="switchSection('inventory')">🎒 Équipement & Objets</button>
     </div>
 
     <!-- Map & Dungeon Tab Content (Default Active) -->
     <main id="tab-map" class="tab-panel active">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title" id="map-header-title">PLANO DE LA ZONA</h2>
-          <div class="panel-sub" id="map-header-sub">Cartografía por Plantas & Coleccionables Nintendúo</div>
+          <h2 class="panel-title" id="map-header-title">PLAN DE LA ZONE</h2>
+          <div class="panel-sub" id="map-header-sub">Cartographie par étages & objets à collectionner</div>
         </div>
         <div class="discovery-badge">
           <span id="discovery-pct">0%</span>
-          <span class="sub-label">EXPLORADO</span>
+          <span class="sub-label">EXPLORÉ</span>
         </div>
       </div>
 
@@ -92,11 +92,11 @@
       <div class="map-mode-bar">
         <button id="btn-mode-dungeon" class="mode-btn active" onclick="setMapMode('dungeon')">
           <span id="dungeon-btn-icon">🏰</span>
-          <span id="dungeon-btn-label">Fuente Zora</span>
+          <span id="dungeon-btn-label">Fontaine Zora</span>
         </button>
         <button id="btn-mode-overworld" class="mode-btn" onclick="setMapMode('overworld')">
           <span>🗺️</span>
-          <span>Reino de Hyrule (General)</span>
+          <span>Royaume d'Hyrule (général)</span>
         </button>
       </div>
 
@@ -104,28 +104,28 @@
       <section class="regional-telemetry-card" id="regional-telemetry-card">
         <div class="telemetry-header">
           <div class="zone-badge-wrap">
-            <span class="hud-tag">BITÁCORA REGIONAL</span>
-            <h3 class="zone-heading" id="hud-zone-name">FUENTE ZORA</h3>
+            <span class="hud-tag">JOURNAL RÉGIONAL</span>
+            <h3 class="zone-heading" id="hud-zone-name">FONTAINE ZORA</h3>
           </div>
           <div class="telemetry-badges">
-            <div class="tele-badge gs" title="Skulltulas Doradas en esta zona">
+            <div class="tele-badge gs" title="Skulltulas d'or dans cette zone">
               <span class="badge-icon">🕷️</span>
               <div class="badge-text-col">
                 <span class="badge-label">SKULLTULAS</span>
                 <strong class="badge-val" id="hud-gs-count">0 / 3</strong>
               </div>
             </div>
-            <div class="tele-badge heart" title="Fragmentos de Corazón en esta zona">
+            <div class="tele-badge heart" title="Quarts de cœur dans cette zone">
               <span class="badge-icon">❤️</span>
               <div class="badge-text-col">
-                <span class="badge-label">CORAZONES</span>
+                <span class="badge-label">CŒURS</span>
                 <strong class="badge-val" id="hud-hearts-count">0 / 2</strong>
               </div>
             </div>
-            <div class="tele-badge secret" title="Secretos y Hadas en esta zona">
+            <div class="tele-badge secret" title="Secrets et Fées dans cette zone">
               <span class="badge-icon">✨</span>
               <div class="badge-text-col">
-                <span class="badge-label">SECRETOS</span>
+                <span class="badge-label">SECRETS</span>
                 <strong class="badge-val" id="hud-secrets-count">0 / 1</strong>
               </div>
             </div>
@@ -136,16 +136,16 @@
         <div class="telemetry-controls">
           <button id="toggle-pins-btn" class="tele-btn" onclick="toggleMapPins()">
             <span id="toggle-pins-icon">🙈</span>
-            <span id="toggle-pins-label">Ocultar Pines en el Plano</span>
+            <span id="toggle-pins-label">Masquer les repères sur le plan</span>
           </button>
           <button class="tele-btn secondary" onclick="locateLink()">
-            <span>🎯</span> Centrar y Resaltar a Link
+            <span>🎯</span> Centrer et surligner Link
           </button>
-          <button class="tele-btn theater" onclick="toggleTheaterMode()" title="Expandir mapa a pantalla completa en esta ventana (Tecla F)">
-            <span>⛶</span> Enfocar en Grande
+          <button class="tele-btn theater" onclick="toggleTheaterMode()" title="Agrandir la carte en plein écran dans cette fenêtre (touche F)">
+            <span>⛶</span> Agrandir
           </button>
-          <button class="tele-btn popout" onclick="openMapPopout()" title="Abrir mapa en una ventana flotante independiente">
-            <span>↗</span> Ventana Flotante
+          <button class="tele-btn popout" onclick="openMapPopout()" title="Ouvrir la carte dans une fenêtre flottante indépendante">
+            <span>↗</span> Fenêtre flottante
           </button>
         </div>
       </section>
@@ -173,42 +173,42 @@
         <div class="dungeon-canvas-wrapper" id="dungeon-wrapper">
           <!-- Quick action overlay buttons -->
           <div class="map-quick-actions">
-            <button class="quick-act-btn" onclick="toggleTheaterMode()" title="Expandir mapa a pantalla completa en esta ventana (F)">
-              <span>⛶</span> Enfocar en Grande
+            <button class="quick-act-btn" onclick="toggleTheaterMode()" title="Agrandir la carte en plein écran dans cette fenêtre (F)">
+              <span>⛶</span> Agrandir
             </button>
-            <button class="quick-act-btn" onclick="openMapPopout()" title="Abrir en ventana flotante independiente">
-              <span>↗</span> Ventana Aparte
+            <button class="quick-act-btn" onclick="openMapPopout()" title="Ouvrir dans une fenêtre flottante indépendante">
+              <span>↗</span> Fenêtre séparée
             </button>
           </div>
 
           <!-- Theater Mode Fullscreen HUD Header (Visible only in theater mode) -->
           <div class="theater-header-bar" id="theater-dungeon-header">
             <div class="theater-zone-meta">
-              <span class="theater-badge">RADAR ENFOCADO</span>
-              <strong class="theater-zone-title" id="theater-dungeon-title">FUENTE ZORA</strong>
-              <span class="theater-floor-pill" id="theater-dungeon-floor">LINK NIÑO</span>
+              <span class="theater-badge">RADAR AGRANDI</span>
+              <strong class="theater-zone-title" id="theater-dungeon-title">FONTAINE ZORA</strong>
+              <span class="theater-floor-pill" id="theater-dungeon-floor">LINK ENFANT</span>
             </div>
 
             <!-- Theater Live Telemetry Counts -->
             <div class="theater-telemetry-group">
-              <div class="theater-tele-pill gs" title="Skulltulas Doradas en esta zona">
+              <div class="theater-tele-pill gs" title="Skulltulas d'or dans cette zone">
                 <span class="t-pill-icon">🕷️</span>
                 <div class="t-pill-info">
                   <span class="t-pill-lbl">SKULLTULAS</span>
                   <strong class="t-pill-val" id="theater-gs-count">0 / 0</strong>
                 </div>
               </div>
-              <div class="theater-tele-pill heart" title="Piezas de Corazón en esta zona">
+              <div class="theater-tele-pill heart" title="Quarts de cœur dans cette zone">
                 <span class="t-pill-icon">❤️</span>
                 <div class="t-pill-info">
-                  <span class="t-pill-lbl">CORAZONES</span>
+                  <span class="t-pill-lbl">CŒURS</span>
                   <strong class="t-pill-val" id="theater-hearts-count">0 / 0</strong>
                 </div>
               </div>
-              <div class="theater-tele-pill secret" title="Grandes Hadas y Secretos en esta zona">
+              <div class="theater-tele-pill secret" title="Grandes Fées et secrets dans cette zone">
                 <span class="t-pill-icon">✨</span>
                 <div class="t-pill-info">
-                  <span class="t-pill-lbl">SECRETOS</span>
+                  <span class="t-pill-lbl">SECRETS</span>
                   <strong class="t-pill-val" id="theater-secrets-count">0 / 0</strong>
                 </div>
               </div>
@@ -216,20 +216,20 @@
 
             <div class="theater-tabs-mount" id="theater-floor-tabs"></div>
             <div class="theater-actions">
-              <button class="theater-btn refresh-btn" onclick="manualReloadData()" title="Recargar telemetría y mapa (R)">
-                <span class="refresh-icon">🔄</span> Recargar
+              <button class="theater-btn refresh-btn" onclick="manualReloadData()" title="Recharger la télémétrie et la carte (R)">
+                <span class="refresh-icon">🔄</span> Recharger
               </button>
-              <button class="theater-btn locate-hero-btn" onclick="locateLink()" title="Regresar inmediatamente al lugar donde se encuentra Link">
-                <span>👑</span> Regresar a Link
+              <button class="theater-btn locate-hero-btn" onclick="locateLink()" title="Retourner immédiatement à l'endroit où se trouve Link">
+                <span>👑</span> Retourner à Link
               </button>
-              <button class="theater-btn" onclick="toggleMapPins()" title="Alternar visibilidad de pines">
-                <span id="theater-pins-icon">🙈</span> <span id="theater-pins-label">Ocultar Pines</span>
+              <button class="theater-btn" onclick="toggleMapPins()" title="Afficher/masquer les repères">
+                <span id="theater-pins-icon">🙈</span> <span id="theater-pins-label">Masquer les repères</span>
               </button>
-              <button class="theater-btn" onclick="openMapPopout()" title="Abrir en ventana flotante aparte">
-                <span>↗</span> Ventana Aparte
+              <button class="theater-btn" onclick="openMapPopout()" title="Ouvrir dans une fenêtre flottante séparée">
+                <span>↗</span> Fenêtre séparée
               </button>
-              <button class="theater-btn close-btn" onclick="toggleTheaterMode()" title="Salir de pantalla completa (Esc)">
-                <span>✕</span> Salir (Esc)
+              <button class="theater-btn close-btn" onclick="toggleTheaterMode()" title="Quitter le plein écran (Esc)">
+                <span>✕</span> Quitter (Esc)
               </button>
             </div>
           </div>
@@ -237,22 +237,22 @@
           <div class="dungeon-canvas" id="dungeon-canvas">
             <!-- Floating Zoom Controls -->
             <div class="map-zoom-controls" id="dungeon-zoom-controls">
-              <button class="zoom-btn" onclick="zoomInMap()" title="Acercar plano (+ / Rueda arriba)">
+              <button class="zoom-btn" onclick="zoomInMap()" title="Zoom avant sur le plan (+ / molette haut)">
                 <span>➕</span>
               </button>
-              <button class="zoom-btn zoom-level-btn" onclick="resetZoomMap()" title="Restablecer tamaño (100%)">
+              <button class="zoom-btn zoom-level-btn" onclick="resetZoomMap()" title="Rétablir la taille (100 %)">
                 <span id="dungeon-zoom-pct">100%</span>
               </button>
-              <button class="zoom-btn" onclick="zoomOutMap()" title="Alejar plano (- / Rueda abajo)">
+              <button class="zoom-btn" onclick="zoomOutMap()" title="Zoom arrière sur le plan (- / molette bas)">
                 <span>➖</span>
               </button>
-              <button class="zoom-btn reset-btn" onclick="resetZoomMap()" title="Restablecer encuadre original">
+              <button class="zoom-btn reset-btn" onclick="resetZoomMap()" title="Rétablir le cadrage d'origine">
                 <span>🔄</span>
               </button>
             </div>
 
             <div class="dungeon-map-stage" id="dungeon-map-stage">
-              <img id="dungeon-floor-svg" src="" alt="Plano de la Mazmorra" class="dungeon-svg-image" draggable="false">
+              <img id="dungeon-floor-svg" src="" alt="Plan du donjon" class="dungeon-svg-image" draggable="false">
               
               <!-- Items / Collectibles Layer pinned to rooms -->
               <div id="dungeon-items-layer" class="dungeon-items-layer"></div>
@@ -269,8 +269,8 @@
                 </div>
                 <div class="beacon-arrow">▼</div>
                 <div class="beacon-hud-card">
-                  <span class="hero-title">👑 TÚ ESTÁS AQUÍ</span>
-                  <strong id="dungeon-beacon-zone" class="hero-zone">Fuente Zora</strong>
+                  <span class="hero-title">👑 TU ES ICI</span>
+                  <strong id="dungeon-beacon-zone" class="hero-zone">Fontaine Zora</strong>
                 </div>
               </div>
             </div>
@@ -279,34 +279,34 @@
           <!-- Floor HUD Footer -->
           <div class="map-footer-hud">
             <div class="hud-col">
-              <span class="hud-label">ZONA:</span>
-              <span id="dungeon-hud-place" class="hud-value">FUENTE ZORA</span>
+              <span class="hud-label">ZONE :</span>
+              <span id="dungeon-hud-place" class="hud-value">FONTAINE ZORA</span>
             </div>
-            <div id="hud-target-proximity" class="hud-target-proximity-pill" style="display:none;" title="Coleccionable detectado en el radio de Link"></div>
+            <div id="hud-target-proximity" class="hud-target-proximity-pill" style="display:none;" title="Objet à collectionner détecté dans le rayon de Link"></div>
             <div class="hud-col right">
-              <span class="hud-label">PLANTA ACTIVA:</span>
-              <span id="dungeon-hud-floor" class="hud-value">LINK NIÑO</span>
+              <span class="hud-label">ÉTAGE ACTIF :</span>
+              <span id="dungeon-hud-floor" class="hud-value">LINK ENFANT</span>
             </div>
           </div>
 
           <!-- Floating Button to Return to Link Location at any time -->
-          <button class="floating-locate-fab" onclick="locateLink()" title="Regresar inmediatamente al lugar donde se encuentra Link en el juego">
-            <span class="fab-icon">👑</span> Regresar a Link
+          <button class="floating-locate-fab" onclick="locateLink()" title="Retourner immédiatement à l'endroit où se trouve Link dans le jeu">
+            <span class="fab-icon">👑</span> Retourner à Link
           </button>
         </div>
 
-        <!-- Section: Adentrarse en Planos de esta Región -->
+        <!-- Section : Plans de cette région -->
         <section class="region-plans-section" id="region-plans-section">
           <div class="region-plans-header">
             <div class="plans-title-wrap">
               <span class="plans-header-icon" id="region-plans-icon">💧</span>
               <div>
-                <h3 class="plans-header-title" id="region-plans-title">PLANOS DE LA REGIÓN: REINO DE LOS ZORA</h3>
-                <span class="plans-header-sub">Selecciona un plano para adentrarte directamente en sus estancias</span>
+                <h3 class="plans-header-title" id="region-plans-title">PLANS DE LA RÉGION : ROYAUME DES ZORA</h3>
+                <span class="plans-header-sub">Sélectionne un plan pour entrer directement dans ses salles</span>
               </div>
             </div>
             <button class="back-to-hyrule-btn" onclick="setMapMode('overworld')">
-              <span>🗺️</span> Volver al Mapa General
+              <span>🗺️</span> Retour à la carte générale
             </button>
           </div>
           <div class="region-plans-grid" id="region-plans-grid">
@@ -319,27 +319,27 @@
           <div class="checklist-header">
             <div>
               <div class="checklist-title-row">
-                <h3 class="checklist-title">COLECCIONABLES DE ESTA ZONA</h3>
-                <span id="checklist-age-pill" class="checklist-age-pill">🧒 ÉPOCA: LINK NIÑO</span>
+                <h3 class="checklist-title">OBJETS À COLLECTIONNER DE CETTE ZONE</h3>
+                <span id="checklist-age-pill" class="checklist-age-pill">🧒 ÉPOQUE : LINK ENFANT</span>
               </div>
-              <div class="checklist-sub">Skulltulas doradas, contenedores y cofres disponibles</div>
+              <div class="checklist-sub">Skulltulas d'or, réceptacles et coffres disponibles</div>
             </div>
-            <span id="dungeon-items-summary" class="summary-pill">0 Detectados</span>
+            <span id="dungeon-items-summary" class="summary-pill">0 détectés</span>
           </div>
 
           <!-- Age Filter Ribbon: niño vs adulto vs ambos -->
           <div class="checklist-age-bar" id="checklist-age-bar">
-            <span class="age-bar-tag">ÉPOCA TEMPORAL:</span>
+            <span class="age-bar-tag">ÉPOQUE :</span>
             <button class="age-toggle-btn active" id="btn-age-child" onclick="setAgeFilter('child')">
-              <span>🧒</span> Solo Niño
+              <span>🧒</span> Enfant seulement
             </button>
             <button class="age-toggle-btn" id="btn-age-adult" onclick="setAgeFilter('adult')">
-              <span>🗡️</span> Solo Adulto
+              <span>🗡️</span> Adulte seulement
             </button>
             <button class="age-toggle-btn" id="btn-age-all" onclick="setAgeFilter('all')">
-              <span>🌐</span> Ver Ambos
+              <span>🌐</span> Voir les deux
             </button>
-            <span class="age-auto-sync" id="age-auto-sync-tag">👑 En juego: Link Niño</span>
+            <span class="age-auto-sync" id="age-auto-sync-tag">👑 En jeu : Link enfant</span>
           </div>
 
           <div id="dungeon-items-list" class="checklist-items-grid"></div>
@@ -352,67 +352,67 @@
       <div id="overworld-view" class="map-view-container" style="display: none;">
         <!-- Region Filter Chips -->
         <div class="filter-chips-container" id="filter-chips">
-          <button class="chip active" data-filter="all" onclick="filterPlaces('all')">Todos</button>
-          <button class="chip" data-filter="discovered" onclick="filterPlaces('discovered')">Descubiertos</button>
+          <button class="chip active" data-filter="all" onclick="filterPlaces('all')">Tous</button>
+          <button class="chip" data-filter="discovered" onclick="filterPlaces('discovered')">Découverts</button>
           <button class="chip" data-filter="Zora" onclick="filterPlaces('Zora')">💧 Zora</button>
-          <button class="chip" data-filter="Montaña" onclick="filterPlaces('Montaña')">🌋 Montaña</button>
-          <button class="chip" data-filter="Bosques" onclick="filterPlaces('Bosques')">🌲 Bosques</button>
-          <button class="chip" data-filter="Centro" onclick="filterPlaces('Centro')">🌿 Centro</button>
-          <button class="chip" data-filter="Castillo" onclick="filterPlaces('Castillo')">🏰 Castillo</button>
-          <button class="chip" data-filter="Lago" onclick="filterPlaces('Lago')">⛵ Lago</button>
-          <button class="chip" data-filter="Oeste" onclick="filterPlaces('Oeste')">🏜️ Desierto</button>
+          <button class="chip" data-filter="Montaña" onclick="filterPlaces('Montaña')">🌋 Montagne</button>
+          <button class="chip" data-filter="Bosques" onclick="filterPlaces('Bosques')">🌲 Forêts</button>
+          <button class="chip" data-filter="Centro" onclick="filterPlaces('Centro')">🌿 Centre</button>
+          <button class="chip" data-filter="Castillo" onclick="filterPlaces('Castillo')">🏰 Château</button>
+          <button class="chip" data-filter="Lago" onclick="filterPlaces('Lago')">⛵ Lac</button>
+          <button class="chip" data-filter="Oeste" onclick="filterPlaces('Oeste')">🏜️ Désert</button>
         </div>
 
         <div class="map-viewport-wrapper" id="overworld-wrapper">
           <!-- Quick action overlay buttons -->
           <div class="map-quick-actions">
-            <button class="quick-act-btn" onclick="toggleTheaterMode()" title="Expandir mapa a pantalla completa en esta ventana (F)">
-              <span>⛶</span> Enfocar en Grande
+            <button class="quick-act-btn" onclick="toggleTheaterMode()" title="Agrandir la carte en plein écran dans cette fenêtre (F)">
+              <span>⛶</span> Agrandir
             </button>
-            <button class="quick-act-btn" onclick="openMapPopout()" title="Abrir en ventana flotante independiente">
-              <span>↗</span> Ventana Aparte
+            <button class="quick-act-btn" onclick="openMapPopout()" title="Ouvrir dans une fenêtre flottante indépendante">
+              <span>↗</span> Fenêtre séparée
             </button>
           </div>
 
           <!-- Theater Mode Fullscreen HUD Header (Visible only in theater mode) -->
           <div class="theater-header-bar" id="theater-overworld-header">
             <div class="theater-zone-meta">
-              <span class="theater-badge">RADAR ENFOCADO</span>
-              <strong class="theater-zone-title">REINO DE HYRULE</strong>
-              <span class="theater-floor-pill">MAPA GENERAL</span>
+              <span class="theater-badge">RADAR AGRANDI</span>
+              <strong class="theater-zone-title">ROYAUME D'HYRULE</strong>
+              <span class="theater-floor-pill">CARTE GÉNÉRALE</span>
             </div>
 
             <!-- Overworld Live Global Progress in Theater -->
             <div class="theater-telemetry-group">
-              <div class="theater-tele-pill general" title="Descubrimiento total de Hyrule">
+              <div class="theater-tele-pill general" title="Découverte totale d'Hyrule">
                 <span class="t-pill-icon">🧭</span>
                 <div class="t-pill-info">
-                  <span class="t-pill-lbl">EXPLORACIÓN</span>
+                  <span class="t-pill-lbl">EXPLORATION</span>
                   <strong class="t-pill-val" id="theater-ov-pct">0%</strong>
                 </div>
               </div>
-              <div class="theater-tele-pill gs" title="Skulltulas recolectadas en total">
+              <div class="theater-tele-pill gs" title="Skulltulas récoltées au total">
                 <span class="t-pill-icon">🕷️</span>
                 <div class="t-pill-info">
                   <span class="t-pill-lbl">SKULLTULAS</span>
                   <strong class="t-pill-val" id="theater-ov-gs">0 / 100</strong>
                 </div>
               </div>
-              <div class="theater-tele-pill heart" title="Piezas de corazón registradas">
+              <div class="theater-tele-pill heart" title="Quarts de cœur enregistrés">
                 <span class="t-pill-icon">❤️</span>
                 <div class="t-pill-info">
-                  <span class="t-pill-lbl">CORAZONES</span>
+                  <span class="t-pill-lbl">CŒURS</span>
                   <strong class="t-pill-val" id="theater-ov-hearts">0 / 36</strong>
                 </div>
               </div>
             </div>
 
             <div class="theater-actions">
-              <button class="theater-btn" onclick="openMapPopout()" title="Abrir en ventana flotante aparte">
-                <span>↗</span> Ventana Aparte
+              <button class="theater-btn" onclick="openMapPopout()" title="Ouvrir dans une fenêtre flottante séparée">
+                <span>↗</span> Fenêtre séparée
               </button>
-              <button class="theater-btn close-btn" onclick="toggleTheaterMode()" title="Salir de pantalla completa (Esc)">
-                <span>✕</span> Salir (Esc)
+              <button class="theater-btn close-btn" onclick="toggleTheaterMode()" title="Quitter le plein écran (Esc)">
+                <span>✕</span> Quitter (Esc)
               </button>
             </div>
           </div>
@@ -420,22 +420,22 @@
           <div class="map-canvas-container" id="map-canvas-container">
             <!-- Overworld Floating Zoom Controls -->
             <div class="map-zoom-controls" id="overworld-zoom-controls">
-              <button class="zoom-btn" onclick="zoomInMap()" title="Acercar mapa (+ / Rueda arriba)">
+              <button class="zoom-btn" onclick="zoomInMap()" title="Zoom avant sur la carte (+ / molette haut)">
                 <span>➕</span>
               </button>
-              <button class="zoom-btn zoom-level-btn" onclick="resetZoomMap()" title="Restablecer tamaño (100%)">
+              <button class="zoom-btn zoom-level-btn" onclick="resetZoomMap()" title="Rétablir la taille (100 %)">
                 <span id="overworld-zoom-pct">100%</span>
               </button>
-              <button class="zoom-btn" onclick="zoomOutMap()" title="Alejar mapa (- / Rueda abajo)">
+              <button class="zoom-btn" onclick="zoomOutMap()" title="Zoom arrière sur la carte (- / molette bas)">
                 <span>➖</span>
               </button>
-              <button class="zoom-btn reset-btn" onclick="resetZoomMap()" title="Restablecer encuadre original">
+              <button class="zoom-btn reset-btn" onclick="resetZoomMap()" title="Rétablir le cadrage d'origine">
                 <span>🔄</span>
               </button>
             </div>
 
             <div class="overworld-map-stage" id="overworld-map-stage">
-              <img id="hyrule-map-img" src="/static/hyrule.webp" alt="Mapa de Hyrule" class="hyrule-map-image" draggable="false">
+              <img id="hyrule-map-img" src="/static/hyrule.webp" alt="Carte d'Hyrule" class="hyrule-map-image" draggable="false">
               <div id="fog-overlay-layer" class="fog-overlay-layer"></div>
               <div id="map-markers-layer" class="map-markers-layer"></div>
 
@@ -451,8 +451,8 @@
                 </div>
                 <div class="beacon-arrow">▼</div>
                 <div class="beacon-hud-card">
-                  <span class="hero-title">👑 TÚ ESTÁS AQUÍ</span>
-                  <strong id="beacon-zone-name" class="hero-zone">Fuente Zora</strong>
+                  <span class="hero-title">👑 TU ES ICI</span>
+                  <strong id="beacon-zone-name" class="hero-zone">Fontaine Zora</strong>
                 </div>
               </div>
             </div>
@@ -460,11 +460,11 @@
 
           <div class="map-footer-hud">
             <div class="hud-col">
-              <span class="hud-label">TU POSICIÓN:</span>
-              <span id="hud-sector-text" class="hud-value">FUENTE ZORA (ZORA)</span>
+              <span class="hud-label">TA POSITION :</span>
+              <span id="hud-sector-text" class="hud-value">FONTAINE ZORA (ZORA)</span>
             </div>
             <div class="hud-col right">
-              <span class="hud-label">COORDENADAS 3D:</span>
+              <span class="hud-label">COORDONNÉES 3D :</span>
               <span id="hud-coords-text" class="hud-value">[X: 10.24, Y: 102.98, Z: -24.48]</span>
             </div>
           </div>
@@ -474,9 +474,9 @@
         <section id="region-inspector-card" class="region-info-card">
           <div class="region-card-header">
             <div>
-              <span class="region-badge" id="insp-badge">ZONA SELECCIONADA</span>
-              <h3 class="region-name" id="insp-name">Fuente Zora</h3>
-              <div class="region-sub" id="insp-sub">Región: Zora</div>
+              <span class="region-badge" id="insp-badge">ZONE SÉLECTIONNÉE</span>
+              <h3 class="region-name" id="insp-name">Fontaine Zora</h3>
+              <div class="region-sub" id="insp-sub">Région : Zora</div>
             </div>
             <div class="region-status-icon" id="insp-status-icon">💧</div>
           </div>
@@ -488,48 +488,48 @@
               <div class="insp-data-col">
                 <span class="insp-lbl">SKULLTULAS</span>
                 <strong class="insp-val" id="insp-gs-val">0 / 3</strong>
-                <small class="insp-rem" id="insp-gs-rem">Faltan 3</small>
+                <small class="insp-rem" id="insp-gs-rem">Il en manque 3</small>
               </div>
             </div>
             <div class="insp-tele-badge heart">
               <span class="insp-icon">❤️</span>
               <div class="insp-data-col">
-                <span class="insp-lbl">CORAZONES</span>
+                <span class="insp-lbl">CŒURS</span>
                 <strong class="insp-val" id="insp-heart-val">0 / 2</strong>
-                <small class="insp-rem" id="insp-heart-rem">Faltan 2</small>
+                <small class="insp-rem" id="insp-heart-rem">Il en manque 2</small>
               </div>
             </div>
             <div class="insp-tele-badge fairy">
               <span class="insp-icon">✨</span>
               <div class="insp-data-col">
-                <span class="insp-lbl">SECRETOS</span>
+                <span class="insp-lbl">SECRETS</span>
                 <strong class="insp-val" id="insp-fairy-val">0 / 1</strong>
-                <small class="insp-rem" id="insp-fairy-rem">Falta 1</small>
+                <small class="insp-rem" id="insp-fairy-rem">Il en manque 1</small>
               </div>
             </div>
           </div>
 
           <p class="region-desc" id="insp-desc">
-            Detrás del trono del Rey Zora, la Fuente Zora guarda dos piezas de corazón, tres Skulltulas doradas y la gran deidad acuática Lord Jabu-Jabu.
+            Derrière le trône du Roi Zora, la Fontaine Zora abrite deux quarts de cœur, trois Skulltulas d'or et la grande divinité aquatique Jabu-Jabu.
           </p>
 
           <div class="action-btn-row">
             <button class="open-dungeon-btn" id="btn-open-dungeon" onclick="openSelectedPlaceDungeon()">
-              🏰 Ver Plano Detallado & Coleccionables
+              🏰 Voir le plan détaillé & les objets
             </button>
           </div>
         </section>
 
-        <!-- Sheikah Kingdoms Overview Dashboard (Lo que llevas y lo que falta por Reino) -->
+        <!-- Sheikah Kingdoms Overview Dashboard (Ce que tu as et ce qu'il manque par royaume) -->
         <section class="kingdoms-overview-section" id="kingdoms-overview-section">
           <div class="kingdoms-section-header">
             <div>
-              <span class="hud-tag">EXPLORACIÓN DE HYRULE</span>
-              <h3 class="kingdoms-heading">BITÁCORA DE REINOS — PROGRESO Y FALTANTES</h3>
-              <div class="kingdoms-sub">Haz clic en cualquier reino para filtrar y enfocar en el mapa general</div>
+              <span class="hud-tag">EXPLORATION D'HYRULE</span>
+              <h3 class="kingdoms-heading">JOURNAL DES ROYAUMES — PROGRESSION ET MANQUES</h3>
+              <div class="kingdoms-sub">Clique sur un royaume pour filtrer et centrer la carte générale</div>
             </div>
             <div class="kingdoms-global-stat" id="kingdoms-global-stat">
-              <span class="global-lbl">COLECCIONABLES ENCONTRADOS:</span>
+              <span class="global-lbl">OBJETS TROUVÉS :</span>
               <strong id="global-collected-count">0 / 142</strong>
             </div>
           </div>
@@ -547,21 +547,21 @@
     <main id="tab-inventory" class="tab-panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">REGISTRO DE ALFORJA & EQUIPO</h2>
-          <div class="panel-sub">Objetos, Armas y Coleccionables Detectados</div>
+          <h2 class="panel-title">INVENTAIRE & ÉQUIPEMENT</h2>
+          <div class="panel-sub">Objets, armes et objets à collectionner détectés</div>
         </div>
-        <span id="items-count-badge" class="count-pill">0 Detectados</span>
+        <span id="items-count-badge" class="count-pill">0 détectés</span>
       </div>
 
       <div id="inventory-grid" class="inventory-grid">
-        <div class="loading-state">Leyendo registros de partida...</div>
+        <div class="loading-state">Lecture des données de la partie...</div>
       </div>
     </main>
 
     <!-- Mobile Footer Info -->
     <footer class="purah-footer">
       <span>GLADOS RIG // LAN COMPANION</span>
-      <span id="auto-refresh-timer">Sincronización: 3s</span>
+      <span id="auto-refresh-timer">Synchronisation : 3 s</span>
     </footer>
   </div>
 
@@ -571,27 +571,27 @@
   <div id="lan-modal" class="modal-overlay" style="display: none;" onclick="if(event.target===this) closeLanModal()">
     <div class="modal-card" style="max-width: 460px;">
       <div class="modal-header">
-        <h3 class="modal-title">📱 Conectar Celular / Tablet (Wi-Fi)</h3>
+        <h3 class="modal-title">📱 Connecter un mobile / une tablette (Wi-Fi)</h3>
         <button class="modal-close-btn" onclick="closeLanModal()">✕</button>
       </div>
       <div class="modal-body" style="text-align: center;">
         <p class="modal-desc" style="margin-bottom: 14px;">
-          Conecta cualquier dispositivo a la <strong>misma red Wi-Fi</strong> para usarlo como mapa o segundo monitor en vivo:
+          Connecte n'importe quel appareil au <strong>même réseau Wi-Fi</strong> pour l'utiliser comme carte ou second écran en direct :
         </p>
 
         <!-- QR Code -->
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 16px;">
           <div style="background: #ffffff; padding: 10px; border-radius: 8px; display: inline-block; box-shadow: 0 0 15px rgba(0,229,255,0.25);">
-            <img id="lan-qr-img" src="" alt="Código QR LAN" style="width: 160px; height: 160px; display: block; image-rendering: pixelated;">
+            <img id="lan-qr-img" src="" alt="Code QR LAN" style="width: 160px; height: 160px; display: block; image-rendering: pixelated;">
           </div>
-          <span style="font-size: 0.75rem; color: #88a; margin-top: 6px;">Escanea este código con la cámara de tu celular</span>
+          <span style="font-size: 0.75rem; color: #88a; margin-top: 6px;">Scanne ce code avec l'appareil photo de ton mobile</span>
         </div>
 
         <!-- Full Purah Pad URL -->
         <div style="background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.4); border-radius: 8px; padding: 12px; margin-bottom: 12px; text-align: left;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="font-size: 0.72rem; color: #00e5ff; font-weight: 700; letter-spacing: 1px;">PURAH PAD COMPLETO</span>
-            <button id="copy-lan-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem;" onclick="copyLanUrl('full')">📋 Copiar</button>
+            <span style="font-size: 0.72rem; color: #00e5ff; font-weight: 700; letter-spacing: 1px;">PURAH PAD COMPLET</span>
+            <button id="copy-lan-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem;" onclick="copyLanUrl('full')">📋 Copier</button>
           </div>
           <div id="lan-url-display" style="font-family: monospace; font-size: 1.05rem; color: #fff; font-weight: bold; word-break: break-all;">
             http://...:8080
@@ -601,8 +601,8 @@
         <!-- Popout Map URL -->
         <div style="background: rgba(255, 170, 0, 0.05); border: 1px solid rgba(255, 170, 0, 0.4); border-radius: 8px; padding: 12px; margin-bottom: 8px; text-align: left;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="font-size: 0.72rem; color: #ffaa00; font-weight: 700; letter-spacing: 1px;">SOLO RADAR / MAPA EN VIVO</span>
-            <button id="copy-popout-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem;" onclick="copyLanUrl('popout')">📋 Copiar</button>
+            <span style="font-size: 0.72rem; color: #ffaa00; font-weight: 700; letter-spacing: 1px;">RADAR / CARTE EN DIRECT SEULEMENT</span>
+            <button id="copy-popout-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem;" onclick="copyLanUrl('popout')">📋 Copier</button>
           </div>
           <div id="popout-url-display" style="font-family: monospace; font-size: 1.05rem; color: #fff; font-weight: bold; word-break: break-all;">
             http://...:8080/popout
@@ -610,7 +610,7 @@
         </div>
       </div>
       <div class="modal-footer" style="justify-content: center;">
-        <button class="modal-btn primary" onclick="closeLanModal()">Listo</button>
+        <button class="modal-btn primary" onclick="closeLanModal()">Terminé</button>
       </div>
     </div>
   </div>
@@ -619,22 +619,22 @@
   <div id="config-modal" class="modal-overlay" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">⚙️ Configuración de Partida (Guardados)</h3>
+        <h3 class="modal-title">⚙️ Configuration de la partie (sauvegardes)</h3>
         <button class="modal-close-btn" onclick="closeConfigModal()">✕</button>
       </div>
       <div class="modal-body">
         <p class="modal-desc">
-          Zelda Notes autodetecta tus partidas de <strong>NX2navi / Recomp</strong>. Si juegas en otra máquina o carpeta, ingresa la ruta:
+          Zelda Notes détecte automatiquement tes parties <strong>NX2navi / Recomp</strong>. Si tu joues sur une autre machine ou dans un autre dossier, saisis le chemin :
         </p>
         <div class="form-group">
-          <label class="form-label">Ruta de Guardado de Ocarina of Time (NX2navi):</label>
-          <input type="text" id="cfg-save-path" class="form-input" placeholder="Ej: C:\Juegos\NX2navi\game\profile\save">
-          <span class="form-hint" id="cfg-detected-hint">Detección automática activa</span>
+          <label class="form-label">Chemin de sauvegarde d'Ocarina of Time (NX2navi) :</label>
+          <input type="text" id="cfg-save-path" class="form-input" placeholder="Ex : C:\Jeux\NX2navi\game\profile\save">
+          <span class="form-hint" id="cfg-detected-hint">Détection automatique active</span>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="modal-btn secondary" onclick="resetConfigDefault()">Restablecer Automático</button>
-        <button class="modal-btn primary" onclick="saveConfigPath()">Guardar y Sincronizar</button>
+        <button class="modal-btn secondary" onclick="resetConfigDefault()">Rétablir automatique</button>
+        <button class="modal-btn primary" onclick="saveConfigPath()">Enregistrer et synchroniser</button>
       </div>
     </div>
   </div>

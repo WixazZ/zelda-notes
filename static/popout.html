@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zelda Notes — Radar & Mapa Flotante en Vivo</title>
+  <title>Zelda Notes — Radar & carte flottante en direct</title>
   <link rel="stylesheet" href="/static/style.css?v=3.8.0">
   <style>
     /* Dedicated Popout Styles */
@@ -440,9 +440,9 @@
         <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
       </svg>
       <div class="popout-title-wrap">
-        <span class="popout-app-tag">PURAH PAD // RADAR FLOTANTE</span>
+        <span class="popout-app-tag">PURAH PAD // RADAR FLOTTANT</span>
         <select id="pop-zone-select" class="popout-zone-select" onchange="changePopPlace(this.value)">
-          <option value="fuente">Fuente Zora</option>
+          <option value="fuente">Fontaine Zora</option>
         </select>
       </div>
     </div>
@@ -450,10 +450,10 @@
     <!-- Mode Selector -->
     <div class="popout-mode-group">
       <button class="pop-mode-btn active" id="pop-btn-dungeon" onclick="setPopMode('dungeon')">
-        <span>🏰</span> Mazmorra / Zona
+        <span>🏰</span> Donjon / Zone
       </button>
       <button class="pop-mode-btn" id="pop-btn-overworld" onclick="setPopMode('overworld')">
-        <span>🗺️</span> Reino de Hyrule
+        <span>🗺️</span> Royaume d'Hyrule
       </button>
     </div>
 
@@ -464,23 +464,23 @@
 
     <!-- Live Telemetry Badges -->
     <div class="popout-tele-group">
-      <div class="pop-pill age" id="pop-age-pill" title="Época activa detectada en vivo">
+      <div class="pop-pill age" id="pop-age-pill" title="Époque active détectée en direct">
         <span>🧒</span>
-        <strong id="pop-age-text">LINK NIÑO</strong>
+        <strong id="pop-age-text">LINK ENFANT</strong>
       </div>
-      <div class="pop-pill" title="Skulltulas Conseguidas / Totales en esta zona">
+      <div class="pop-pill" title="Skulltulas d'or obtenues / totales dans cette zone">
         <span>🕷️</span>
         <strong id="pop-gs-count">0 / 0</strong>
       </div>
-      <div class="pop-pill" title="Piezas de Corazón Conseguidas / Totales en esta zona">
+      <div class="pop-pill" title="Quarts de cœur obtenus / totaux dans cette zone">
         <span>❤️</span>
         <strong id="pop-hearts-count">0 / 0</strong>
       </div>
-      <div class="pop-pill" title="Grandes Hadas y Secretos en esta zona">
+      <div class="pop-pill" title="Grandes Fées et secrets dans cette zone">
         <span>✨</span>
         <strong id="pop-secrets-count">0 / 0</strong>
       </div>
-      <div class="pop-pill coords" title="Coordenadas en vivo de Link">
+      <div class="pop-pill coords" title="Coordonnées de Link en direct">
         <span>👑</span>
         <strong id="pop-coords-text">[X: 0.0, Y: 0.0, Z: 0.0]</strong>
       </div>
@@ -488,21 +488,21 @@
 
     <!-- Action Buttons -->
     <div class="popout-btn-group">
-      <button class="pop-action-btn" onclick="openLanPopoutModal()" title="Conectar celular o tablet por Wi-Fi">
-        <span>📱</span> Móvil
+      <button class="pop-action-btn" onclick="openLanPopoutModal()" title="Connecter un téléphone ou une tablette en Wi-Fi">
+        <span>📱</span> Mobile
       </button>
-      <button class="pop-action-btn refresh-btn" id="pop-refresh-btn" onclick="manualReloadPopout()" title="Recargar telemetría y mapas en vivo (R)">
-        <span class="refresh-icon">🔄</span> Recargar
+      <button class="pop-action-btn refresh-btn" id="pop-refresh-btn" onclick="manualReloadPopout()" title="Recharger la télémétrie et les cartes en direct (R)">
+        <span class="refresh-icon">🔄</span> Recharger
       </button>
-      <button class="pop-action-btn locate-hero-btn" onclick="locatePopHero()" title="Regresar inmediatamente al lugar donde se encuentra Link en el juego">
-        <span>👑</span> Regresar a Link
+      <button class="pop-action-btn locate-hero-btn" onclick="locatePopHero()" title="Retourner immédiatement à l'endroit où se trouve Link dans le jeu">
+        <span>👑</span> Retourner à Link
       </button>
       <button class="pop-action-btn" id="pop-pins-btn" onclick="togglePopPins()">
         <span id="pop-pins-icon">🙈</span>
-        <span id="pop-pins-label">Ocultar Pines</span>
+        <span id="pop-pins-label">Masquer les repères</span>
       </button>
-      <button class="pop-action-btn" onclick="togglePopFullscreen()" title="Pantalla Completa (F)">
-        <span>⛶</span> Pantalla Completa
+      <button class="pop-action-btn" onclick="togglePopFullscreen()" title="Plein écran (F)">
+        <span>⛶</span> Plein écran
       </button>
     </div>
   </header>
@@ -511,23 +511,23 @@
   <main class="popout-main-stage" id="popout-main-stage">
     <!-- Floating Zoom Controls in Popout -->
     <div class="pop-zoom-controls" id="pop-zoom-controls">
-      <button class="zoom-btn" onclick="zoomInPopMap()" title="Acercar plano (+ / Rueda arriba)">
+      <button class="zoom-btn" onclick="zoomInPopMap()" title="Zoom avant (+ / molette haut)">
         <span>➕</span>
       </button>
-      <button class="zoom-btn zoom-level-btn" onclick="resetZoomPopMap()" title="Restablecer tamaño (100%)">
+      <button class="zoom-btn zoom-level-btn" onclick="resetZoomPopMap()" title="Rétablir la taille (100 %)">
         <span id="pop-zoom-pct">100%</span>
       </button>
-      <button class="zoom-btn" onclick="zoomOutPopMap()" title="Alejar plano (- / Rueda abajo)">
+      <button class="zoom-btn" onclick="zoomOutPopMap()" title="Zoom arrière (- / molette bas)">
         <span>➖</span>
       </button>
-      <button class="zoom-btn reset-btn" onclick="resetZoomPopMap()" title="Restablecer encuadre original">
+      <button class="zoom-btn reset-btn" onclick="resetZoomPopMap()" title="Rétablir le cadrage d'origine">
         <span>🔄</span>
       </button>
     </div>
 
     <!-- Dungeon Stage -->
     <div class="popout-dungeon-wrapper" id="pop-dungeon-stage">
-      <img id="pop-dungeon-svg" src="" alt="Plano de Mazmorra" class="popout-svg-img" draggable="false">
+      <img id="pop-dungeon-svg" src="" alt="Plan de donjon" class="popout-svg-img" draggable="false">
       <div id="pop-dungeon-items" class="dungeon-items-layer"></div>
       
       <!-- Live Link Beacon in Dungeon -->
@@ -542,15 +542,15 @@
         </div>
         <div class="beacon-arrow">▼</div>
         <div class="beacon-hud-card">
-          <span class="hero-title">👑 TÚ ESTÁS AQUÍ</span>
-          <strong id="pop-beacon-label" class="hero-zone">Fuente Zora</strong>
+          <span class="hero-title">👑 TU ES ICI</span>
+          <strong id="pop-beacon-label" class="hero-zone">Fontaine Zora</strong>
         </div>
       </div>
     </div>
 
     <!-- Overworld Stage -->
     <div class="popout-overworld-wrapper" id="pop-overworld-stage" style="display: none;">
-      <img id="pop-hyrule-img" src="/static/hyrule.webp" alt="Mapa de Hyrule" class="popout-overworld-img" draggable="false">
+      <img id="pop-hyrule-img" src="/static/hyrule.webp" alt="Carte d'Hyrule" class="popout-overworld-img" draggable="false">
       <div id="pop-overworld-markers" class="map-markers-layer"></div>
       <div id="pop-overworld-beacon" class="hero-beacon" style="left: 80.3%; top: 52.2%;">
         <div class="beacon-pulse-core">
@@ -563,8 +563,8 @@
         </div>
         <div class="beacon-arrow">▼</div>
         <div class="beacon-hud-card">
-          <span class="hero-title">👑 TÚ ESTÁS AQUÍ</span>
-          <strong id="pop-overworld-beacon-label" class="hero-zone">Fuente Zora</strong>
+          <span class="hero-title">👑 TU ES ICI</span>
+          <strong id="pop-overworld-beacon-label" class="hero-zone">Fontaine Zora</strong>
         </div>
       </div>
     </div>
@@ -575,8 +575,8 @@
         <div class="plans-title-wrap">
           <span class="plans-header-icon" id="pop-region-plans-icon">💧</span>
           <div>
-            <h3 class="plans-header-title" id="pop-region-plans-title">PLANOS DE LA REGIÓN: REINO DE LOS ZORA</h3>
-            <span class="plans-header-sub">Selecciona un plano para adentrarte directamente en sus estancias</span>
+            <h3 class="plans-header-title" id="pop-region-plans-title">PLANS DE LA RÉGION : DOMAINE ZORA</h3>
+            <span class="plans-header-sub">Sélectionne un plan pour t'enfoncer directement dans ses salles</span>
           </div>
         </div>
       </div>
@@ -586,8 +586,8 @@
     </section>
 
     <!-- Floating Return to Link Button -->
-    <button class="pop-floating-locate" onclick="locatePopHero()" title="Regresar inmediatamente al lugar donde se encuentra Link en el juego">
-      <span style="font-size: 1.05rem;">👑</span> Regresar a Link
+    <button class="pop-floating-locate" onclick="locatePopHero()" title="Retourner immédiatement à l'endroit où se trouve Link dans le jeu">
+      <span style="font-size: 1.05rem;">👑</span> Retourner à Link
     </button>
   </main>
 
@@ -604,7 +604,7 @@
     <div id="tooltip-item-hint" style="margin-top: 8px; font-size: 0.85rem; color: var(--text-main); line-height: 1.4;"></div>
     <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
       <button id="tooltip-toggle-btn" class="pop-action-btn" onclick="toggleActiveItem()" style="font-size: 0.75rem; padding: 4px 10px;">
-        ✔ Marcar como Conseguido
+        ✔ Marquer comme obtenu
       </button>
     </div>
   </div>
@@ -681,14 +681,14 @@
     };
 
     const REGION_TITLES = {
-      Zora: "Región de los Zora",
-      Montaña: "Montaña de la Muerte & Goron",
-      Bosques: "Grandes Bosques Kokiri & Saria",
-      Centro: "Llanura de Hyrule & Lon Lon",
-      Castillo: "Castillo de Hyrule & Ciudadela",
-      Lago: "Lago Hylia & Cuenca Acuática",
-      Kakariko: "Pueblo Kakariko & Cementerio",
-      Oeste: "Tierras Gerudo & Gran Desierto"
+      Zora: "Domaine Zora",
+      Montaña: "Mont du Péril & Goron",
+      Bosques: "Forêt Kokiri & Saria",
+      Centro: "Plaine d'Hyrule & Ranch Lon Lon",
+      Castillo: "Château d'Hyrule & Cité d'Hyrule",
+      Lago: "Lac Hylia & bassin aquatique",
+      Kakariko: "Village Cocorico & Cimetière",
+      Oeste: "Terres Gerudo & Grand Désert"
     };
 
     function buildPopZoneCardHtml(p, isCurrentView = false) {
@@ -710,32 +710,32 @@
       const pct = totAll > 0 ? Math.round((doneAll / totAll) * 100) : 100;
       const isClean = totAll > 0 && doneAll === totAll;
 
-      const subType = maps.length > 1 ? `Mazmorra (${maps.length} Plantas)` : (maps.length === 1 ? 'Plano de Zona' : 'Zona de Tránsito');
+      const subType = maps.length > 1 ? `Donjon (${maps.length} étages)` : (maps.length === 1 ? 'Plan de zone' : 'Zone de transit');
 
       let statusPill = "";
       if (isHeroHere) {
-        statusPill = `<span class="kingdom-pill hero-here">👑 TÚ ESTÁS AQUÍ</span>`;
+        statusPill = `<span class="kingdom-pill hero-here">👑 TU ES ICI</span>`;
       } else if (isCurrentView) {
-        statusPill = `<span class="kingdom-pill viewing-pill">📍 PLANO EN PANTALLA</span>`;
+        statusPill = `<span class="kingdom-pill viewing-pill">📍 PLAN AFFICHÉ</span>`;
       } else if (isClean) {
-        statusPill = `<span class="kingdom-pill clean">✔ LIMPIO</span>`;
+        statusPill = `<span class="kingdom-pill clean">✔ COMPLET</span>`;
       } else if (totAll > 0) {
-        statusPill = `<span class="kingdom-pill">⏳ FALTAN ${totAll - doneAll}</span>`;
+        statusPill = `<span class="kingdom-pill">⏳ IL EN MANQUE ${totAll - doneAll}</span>`;
       } else {
-        statusPill = `<span class="kingdom-pill">EXPLORADA</span>`;
+        statusPill = `<span class="kingdom-pill">EXPLORÉE</span>`;
       }
 
       let buttonHtml = "";
       if (isCurrentView) {
         buttonHtml = `
           <button class="kingdom-enter-btn current-view-btn" disabled>
-            📍 Viendo Plano Actual
+            📍 Plan actuel affiché
           </button>
         `;
       } else {
         buttonHtml = `
           <button class="kingdom-enter-btn" onclick="drillDownToPlace('${p.id}')">
-            ${pIcon} Adentrarse en Planos de ${p.name} ➔
+            ${pIcon} Entrer dans les plans : ${p.name} ➔
           </button>
         `;
       }
@@ -757,21 +757,21 @@
             <div class="kingdom-prog-fill ${isClean ? 'clean' : ''}" style="width: ${pct}%;"></div>
           </div>
           <div class="kingdom-prog-label">
-            <span>Progreso: ${pct}%</span>
-            <span>${doneAll} / ${totAll} Conseguidos</span>
+            <span>Progression : ${pct} %</span>
+            <span>${doneAll} / ${totAll} obtenus</span>
           </div>
 
           <div class="kingdom-stats-grid">
-            <div class="k-stat-col" title="Skulltulas Doradas">
+            <div class="k-stat-col" title="Skulltulas d'or">
               <span class="k-lbl">🕷️ SKULLTULAS</span>
               <strong class="k-val">${doneGs} / ${totGs}</strong>
             </div>
-            <div class="k-stat-col" title="Piezas de Corazón">
-              <span class="k-lbl">❤️ CORAZONES</span>
+            <div class="k-stat-col" title="Quarts de cœur">
+              <span class="k-lbl">❤️ CŒURS</span>
               <strong class="k-val">${doneHearts} / ${totHearts}</strong>
             </div>
-            <div class="k-stat-col" title="Grandes Hadas y Secretos">
-              <span class="k-lbl">✨ SECRETOS</span>
+            <div class="k-stat-col" title="Grandes Fées et secrets">
+              <span class="k-lbl">✨ SECRETS</span>
               <strong class="k-val">${doneSecrets} / ${totSecrets || 1}</strong>
             </div>
           </div>
@@ -791,7 +791,7 @@
       const headerIcon = document.getElementById("pop-region-plans-icon");
       const headerTitle = document.getElementById("pop-region-plans-title");
       if (headerIcon) headerIcon.textContent = regIcon;
-      if (headerTitle) headerTitle.textContent = `PLANOS DE LA REGIÓN: ${regTitle.toUpperCase()}`;
+      if (headerTitle) headerTitle.textContent = `PLANS DE LA RÉGION : ${regTitle.toUpperCase()}`;
 
       const placesInReg = Object.values(dungeonDatabase).filter(p => p.region === regionKey);
       mount.innerHTML = placesInReg.map(p => buildPopZoneCardHtml(p, p.id === currentPlaceId)).join("");
@@ -799,122 +799,122 @@
 
     const PLACE_CONNECTIONS = {
       kokiri: [
-        { target: "deku", label: "Adentrarse en: Gran Árbol Deku", type: "dungeon", icon: "🌳" },
-        { target: "perdido", label: "Camino a Bosque Perdido", type: "region", icon: "🌲" },
-        { target: "llanura", label: "Salida a Llanura de Hyrule", type: "world", icon: "🌾" }
+        { target: "deku", label: "Entrer dans : Arbre Mojo", type: "dungeon", icon: "🌳" },
+        { target: "perdido", label: "Chemin vers la Forêt Perdue", type: "region", icon: "🌲" },
+        { target: "llanura", label: "Sortie vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
       ],
       deku: [
-        { target: "kokiri", label: "Salir a Bosque Kokiri", type: "exit", icon: "⬅️" }
+        { target: "kokiri", label: "Sortir vers la Forêt Kokiri", type: "exit", icon: "⬅️" }
       ],
       perdido: [
-        { target: "prado", label: "Santuario del Bosque", type: "region", icon: "🏛️" },
-        { target: "kokiri", label: "Regresar a Bosque Kokiri", type: "exit", icon: "⬅️" },
-        { target: "goron", label: "Atajo a Ciudad Goron", type: "region", icon: "🌋" },
-        { target: "dominio", label: "Atajo a Dominio Zora", type: "region", icon: "💧" }
+        { target: "prado", label: "Bois Sacré", type: "region", icon: "🏛️" },
+        { target: "kokiri", label: "Retourner à la Forêt Kokiri", type: "exit", icon: "⬅️" },
+        { target: "goron", label: "Raccourci vers la Cité Goron", type: "region", icon: "🌋" },
+        { target: "dominio", label: "Raccourci vers le Domaine Zora", type: "region", icon: "💧" }
       ],
       prado: [
-        { target: "bosque", label: "Adentrarse en: Templo del Bosque", type: "dungeon", icon: "🏰" },
-        { target: "perdido", label: "Regresar a Bosque Perdido", type: "exit", icon: "⬅️" }
+        { target: "bosque", label: "Entrer dans : Temple de la Forêt", type: "dungeon", icon: "🏰" },
+        { target: "perdido", label: "Retourner à la Forêt Perdue", type: "exit", icon: "⬅️" }
       ],
       bosque: [
-        { target: "prado", label: "Salir al Santuario del Bosque", type: "exit", icon: "⬅️" }
+        { target: "prado", label: "Sortir vers le Bois Sacré", type: "exit", icon: "⬅️" }
       ],
       rio: [
-        { target: "dominio", label: "Entrar a Región de los Zora", type: "region", icon: "💧" },
-        { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+        { target: "dominio", label: "Entrer dans le Domaine Zora", type: "region", icon: "💧" },
+        { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
       ],
       dominio: [
-        { target: "fuente", label: "Trono del Rey ➔ Fuente Zora", type: "region", icon: "🧊" },
-        { target: "rio", label: "Salir hacia Río Zora", type: "exit", icon: "⬅️" }
+        { target: "fuente", label: "Trône du Roi ➔ Fontaine Zora", type: "region", icon: "🧊" },
+        { target: "rio", label: "Sortir vers la Rivière Zora", type: "exit", icon: "⬅️" }
       ],
       fuente: [
-        { target: "jabu", label: "Adentrarse en: Tripa de Jabu-Jabu", type: "dungeon", icon: "🐋" },
-        { target: "hielo", label: "Adentrarse en: Caverna de Hielo", type: "dungeon", icon: "❄️" },
-        { target: "dominio", label: "Regresar a Región de los Zora", type: "exit", icon: "⬅️" }
+        { target: "jabu", label: "Entrer dans : Ventre de Jabu-Jabu", type: "dungeon", icon: "🐋" },
+        { target: "hielo", label: "Entrer dans : Antre de glace", type: "dungeon", icon: "❄️" },
+        { target: "dominio", label: "Retourner au Domaine Zora", type: "exit", icon: "⬅️" }
       ],
       jabu: [
-        { target: "fuente", label: "Salir a Fuente Zora", type: "exit", icon: "⬅️" }
+        { target: "fuente", label: "Sortir vers la Fontaine Zora", type: "exit", icon: "⬅️" }
       ],
       hielo: [
-        { target: "fuente", label: "Salir a Fuente Zora", type: "exit", icon: "⬅️" }
+        { target: "fuente", label: "Sortir vers la Fontaine Zora", type: "exit", icon: "⬅️" }
       ],
       sendero: [
-        { target: "goron", label: "Entrar a Ciudad Goron", type: "region", icon: "🪨" },
-        { target: "dodongos", label: "Adentrarse en: Cueva de los Dodongos", type: "dungeon", icon: "🦎" },
-        { target: "crater", label: "Subir al Cráter de la Montaña", type: "region", icon: "🌋" },
-        { target: "kakariko", label: "Bajar a Aldea Kakariko", type: "exit", icon: "⬅️" }
+        { target: "goron", label: "Entrer dans la Cité Goron", type: "region", icon: "🪨" },
+        { target: "dodongos", label: "Entrer dans : Caverne Dodongo", type: "dungeon", icon: "🦎" },
+        { target: "crater", label: "Monter au Cratère de la Montagne", type: "region", icon: "🌋" },
+        { target: "kakariko", label: "Descendre au Village Cocorico", type: "exit", icon: "⬅️" }
       ],
       goron: [
-        { target: "crater", label: "Acceso secreto al Cráter", type: "region", icon: "🌋" },
-        { target: "sendero", label: "Salir a Sendero de la Montaña", type: "exit", icon: "⬅️" }
+        { target: "crater", label: "Accès secret au Cratère", type: "region", icon: "🌋" },
+        { target: "sendero", label: "Sortir vers le Sentier de la Montagne", type: "exit", icon: "⬅️" }
       ],
       dodongos: [
-        { target: "sendero", label: "Salir al Sendero de la Montaña", type: "exit", icon: "⬅️" }
+        { target: "sendero", label: "Sortir vers le Sentier de la Montagne", type: "exit", icon: "⬅️" }
       ],
       crater: [
-        { target: "fuego", label: "Adentrarse en: Templo del Fuego", type: "dungeon", icon: "🔥" },
-        { target: "sendero", label: "Bajar a Sendero de la Montaña", type: "exit", icon: "⬅️" },
-        { target: "goron", label: "Bajar a Ciudad Goron", type: "exit", icon: "⬅️" }
+        { target: "fuego", label: "Entrer dans : Temple du Feu", type: "dungeon", icon: "🔥" },
+        { target: "sendero", label: "Descendre au Sentier de la Montagne", type: "exit", icon: "⬅️" },
+        { target: "goron", label: "Descendre à la Cité Goron", type: "exit", icon: "⬅️" }
       ],
       fuego: [
-        { target: "crater", label: "Salir al Cráter de la Montaña", type: "exit", icon: "⬅️" }
+        { target: "crater", label: "Sortir vers le Cratère de la Montagne", type: "exit", icon: "⬅️" }
       ],
       kakariko: [
-        { target: "pozo", label: "Descender a: Fondo del Pozo", type: "dungeon", icon: "🕳️" },
-        { target: "cementerio", label: "Entrar al Cementerio", type: "region", icon: "🪦" },
-        { target: "sendero", label: "Subir a Montaña de la Muerte", type: "region", icon: "🌋" },
-        { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+        { target: "pozo", label: "Descendre dans : Fond du Puits", type: "dungeon", icon: "🕳️" },
+        { target: "cementerio", label: "Entrer dans le Cimetière", type: "region", icon: "🪦" },
+        { target: "sendero", label: "Monter au Mont du Péril", type: "region", icon: "🌋" },
+        { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
       ],
       cementerio: [
-        { target: "sombra", label: "Adentrarse en: Templo de las Sombras", type: "dungeon", icon: "👁️" },
-        { target: "kakariko", label: "Regresar a Aldea Kakariko", type: "exit", icon: "⬅️" }
+        { target: "sombra", label: "Entrer dans : Temple de l'Ombre", type: "dungeon", icon: "👁️" },
+        { target: "kakariko", label: "Retourner au Village Cocorico", type: "exit", icon: "⬅️" }
       ],
       sombra: [
-        { target: "cementerio", label: "Salir al Cementerio", type: "exit", icon: "⬅️" }
+        { target: "cementerio", label: "Sortir vers le Cimetière", type: "exit", icon: "⬅️" }
       ],
       pozo: [
-        { target: "kakariko", label: "Subir a Aldea Kakariko", type: "exit", icon: "⬅️" }
+        { target: "kakariko", label: "Monter au Village Cocorico", type: "exit", icon: "⬅️" }
       ],
       lago: [
-        { target: "agua", label: "Sumergirse en: Templo del Agua", type: "dungeon", icon: "💧" },
-        { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+        { target: "agua", label: "Plonger dans : Temple de l'Eau", type: "dungeon", icon: "💧" },
+        { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
       ],
       agua: [
-        { target: "lago", label: "Emerger hacia Lago Hylia", type: "exit", icon: "⬅️" }
+        { target: "lago", label: "Remonter vers le Lac Hylia", type: "exit", icon: "⬅️" }
       ],
       ciudadela: [
-        { target: "castillo", label: "Subir al Castillo de Hyrule", type: "region", icon: "👑" },
-        { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+        { target: "castillo", label: "Monter au Château d'Hyrule", type: "region", icon: "👑" },
+        { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
       ],
       castillo: [
-        { target: "ciudadela", label: "Regresar a Ciudadela de Hyrule", type: "exit", icon: "⬅️" }
+        { target: "ciudadela", label: "Retourner à la Cité d'Hyrule", type: "exit", icon: "⬅️" }
       ],
       valle: [
-        { target: "fortaleza", label: "Cruzar hacia Fortaleza Gerudo", type: "region", icon: "🏰" },
-        { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+        { target: "fortaleza", label: "Traverser vers la Forteresse Gerudo", type: "region", icon: "🏰" },
+        { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
       ],
       fortaleza: [
-        { target: "coloso", label: "Cruzar el Desierto hacia el Coloso", type: "region", icon: "🌪️" },
-        { target: "valle", label: "Regresar a Valle Gerudo", type: "exit", icon: "⬅️" }
+        { target: "coloso", label: "Traverser le désert vers le Colosse", type: "region", icon: "🌪️" },
+        { target: "valle", label: "Retourner à la Vallée Gerudo", type: "exit", icon: "⬅️" }
       ],
       coloso: [
-        { target: "espiritu", label: "Adentrarse en: Templo del Espíritu", type: "dungeon", icon: "🏛️" },
-        { target: "fortaleza", label: "Regresar a Fortaleza Gerudo", type: "exit", icon: "⬅️" }
+        { target: "espiritu", label: "Entrer dans : Temple de l'Esprit", type: "dungeon", icon: "🏛️" },
+        { target: "fortaleza", label: "Retourner à la Forteresse Gerudo", type: "exit", icon: "⬅️" }
       ],
       espiritu: [
-        { target: "coloso", label: "Salir al Coloso del Desierto", type: "exit", icon: "⬅️" }
+        { target: "coloso", label: "Sortir vers le Colosse du désert", type: "exit", icon: "⬅️" }
       ],
       llanura: [
-        { target: "lonlon", label: "Entrar al Rancho Lon Lon", type: "region", icon: "🐴" },
-        { target: "ciudadela", label: "Hacia Ciudadela de Hyrule", type: "region", icon: "🏰" },
-        { target: "kakariko", label: "Hacia Aldea Kakariko", type: "region", icon: "🏘️" },
-        { target: "rio", label: "Hacia Río Zora", type: "region", icon: "💧" },
-        { target: "kokiri", label: "Hacia Bosque Kokiri", type: "region", icon: "🌲" },
-        { target: "lago", label: "Hacia Lago Hylia", type: "region", icon: "⛵" },
-        { target: "valle", label: "Hacia Valle Gerudo", type: "region", icon: "🏜️" }
+        { target: "lonlon", label: "Entrer au Ranch Lon Lon", type: "region", icon: "🐴" },
+        { target: "ciudadela", label: "Vers la Cité d'Hyrule", type: "region", icon: "🏰" },
+        { target: "kakariko", label: "Vers le Village Cocorico", type: "region", icon: "🏘️" },
+        { target: "rio", label: "Vers la Rivière Zora", type: "region", icon: "💧" },
+        { target: "kokiri", label: "Vers la Forêt Kokiri", type: "region", icon: "🌲" },
+        { target: "lago", label: "Vers le Lac Hylia", type: "region", icon: "⛵" },
+        { target: "valle", label: "Vers la Vallée Gerudo", type: "region", icon: "🏜️" }
       ],
       lonlon: [
-        { target: "llanura", label: "Salir a Llanura de Hyrule", type: "exit", icon: "⬅️" }
+        { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "exit", icon: "⬅️" }
       ]
     };
 
@@ -1349,7 +1349,7 @@
       const ageText = document.getElementById("pop-age-text");
       if (agePill && ageText) {
         const isAdult = (curAge === "adult");
-        ageText.textContent = isAdult ? "LINK ADULTO" : "LINK NIÑO";
+        ageText.textContent = isAdult ? "LINK ADULTE" : "LINK ENFANT";
         agePill.querySelector("span").textContent = isAdult ? "🗡️" : "🧒";
         agePill.classList.toggle("adult", isAdult);
       }
@@ -1546,7 +1546,7 @@
 
             let tagHtml = "";
             if (isClean) {
-              tagHtml = `<span class="poi-tag clean">✔ LIMPIO</span>`;
+              tagHtml = `<span class="poi-tag clean">✔ COMPLET</span>`;
             } else if (tAll > 0) {
               tagHtml = `
                 <span class="poi-tag gs ${dGs === tGs && tGs > 0 ? 'done' : ''}">🕷️ ${dGs}/${tGs}</span>
@@ -1632,7 +1632,7 @@
       const btnLabel = document.getElementById("pop-pins-label");
       const btnIcon = document.getElementById("pop-pins-icon");
       if (btnLabel && btnIcon) {
-        btnLabel.textContent = isPinsVisible ? "Ocultar Pines" : "Ver Pines";
+        btnLabel.textContent = isPinsVisible ? "Masquer les repères" : "Afficher les repères";
         btnIcon.textContent = isPinsVisible ? "🙈" : "👁️";
       }
       render();
@@ -1655,20 +1655,20 @@
       const isDone = collected.has(item.id);
 
       document.getElementById("tooltip-item-name").textContent = item.name;
-      document.getElementById("tooltip-item-cat").textContent = item.cat === "gs" ? "Skulltula Dorada" : (item.cat === "heart" ? "Fragmento de Corazón" : "Gran Hada / Secreto");
+      document.getElementById("tooltip-item-cat").textContent = item.cat === "gs" ? "Skulltula d'or" : (item.cat === "heart" ? "Quart de cœur" : "Grande Fée / Secret");
 
       const statusEl = document.getElementById("tooltip-item-status");
       if (statusEl) {
         statusEl.innerHTML = isDone 
-          ? `<span style="color: #00ffaa; font-weight: bold;">✔ Conseguido en Juego / Bitácora</span>` 
-          : `<span style="color: #ffd700;">⏳ Pendiente por conseguir</span>`;
+          ? `<span style="color: #00ffaa; font-weight: bold;">✔ Obtenu en jeu / dans le carnet</span>` 
+          : `<span style="color: #ffd700;">⏳ Reste à obtenir</span>`;
       }
 
-      document.getElementById("tooltip-item-hint").textContent = item.hint || item.desc || "Ubicación registrada en la bitácora regional de Hyrule.";
+      document.getElementById("tooltip-item-hint").textContent = item.hint || item.desc || "Emplacement enregistré dans le carnet régional d'Hyrule.";
 
       const btnToggle = document.getElementById("tooltip-toggle-btn");
       if (btnToggle) {
-        btnToggle.textContent = isDone ? "✖ Desmarcar Ítem" : "✔ Marcar como Conseguido";
+        btnToggle.textContent = isDone ? "✖ Démarquer l'objet" : "✔ Marquer comme obtenu";
       }
       tip.style.display = "block";
     }
@@ -1727,10 +1727,10 @@
       try {
         await fetchStatus();
         render();
-        showPopToast("✨ Radar y planos actualizados");
+        showPopToast("✨ Radar et plans mis à jour");
       } catch (err) {
         console.error("Error manual reloading popout:", err);
-        showPopToast("⚠️ Error al sincronizar");
+        showPopToast("⚠️ Erreur de synchronisation");
       } finally {
         setTimeout(() => {
           if (btn) btn.classList.remove("is-refreshing");
@@ -1817,7 +1817,7 @@
         await navigator.clipboard.writeText(url);
         if (btn) {
           const orig = btn.innerHTML;
-          btn.innerHTML = "✅ ¡Copiado!";
+          btn.innerHTML = "✅ Copié !";
           btn.style.color = "#00ffaa";
           setTimeout(() => {
             btn.innerHTML = orig;
@@ -1825,7 +1825,7 @@
           }, 2000);
         }
       } catch (e) {
-        prompt("Copia este enlace para tu móvil:", url);
+        prompt("Copie ce lien pour ton mobile :", url);
       }
     }
 
@@ -1837,28 +1837,28 @@
     <div class="modal-card" style="max-width: 460px; background: rgba(8, 14, 24, 0.98); border: 1px solid var(--accent-cyan); border-radius: 12px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.9), 0 0 20px rgba(0,229,255,0.3);">
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,229,255,0.3); padding-bottom: 12px; margin-bottom: 14px;">
         <h3 style="margin: 0; font-size: 1.05rem; font-family: var(--font-tech); color: #fff; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;">
-          <span>📱</span> Conectar Celular / Tablet (Wi-Fi)
+          <span>📱</span> Connecter un téléphone / une tablette (Wi-Fi)
         </h3>
         <button onclick="closeLanPopoutModal()" style="background: transparent; border: none; color: #88a; font-size: 1.2rem; cursor: pointer;">✕</button>
       </div>
       <div style="text-align: center;">
         <p style="font-size: 0.85rem; color: #a0c4d8; margin: 0 0 14px 0; line-height: 1.4;">
-          Conecta cualquier smartphone o tablet a la <strong>misma red Wi-Fi</strong> para usarlo como mini-mapa o radar portátil:
+          Connecte n'importe quel smartphone ou tablette au <strong>même réseau Wi-Fi</strong> pour l'utiliser comme mini-carte ou radar portable :
         </p>
 
         <!-- QR Code (Por defecto apunta directo al popout/radar para móvil) -->
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 16px;">
           <div style="background: #ffffff; padding: 10px; border-radius: 8px; display: inline-block; box-shadow: 0 0 15px rgba(0,229,255,0.25);">
-            <img id="pop-lan-qr-img" src="" alt="Código QR LAN" style="width: 160px; height: 160px; display: block; image-rendering: pixelated;">
+            <img id="pop-lan-qr-img" src="" alt="Code QR LAN" style="width: 160px; height: 160px; display: block; image-rendering: pixelated;">
           </div>
-          <span style="font-size: 0.75rem; color: #88a; margin-top: 6px;">Escanea este código con la cámara de tu celular</span>
+          <span style="font-size: 0.75rem; color: #88a; margin-top: 6px;">Scanne ce code avec l'appareil photo de ton téléphone</span>
         </div>
 
         <!-- Popout Map URL -->
         <div style="background: rgba(255, 170, 0, 0.08); border: 1px solid rgba(255, 170, 0, 0.4); border-radius: 8px; padding: 12px; margin-bottom: 10px; text-align: left;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="font-size: 0.72rem; color: #ffaa00; font-weight: 700; letter-spacing: 1px;">SOLO RADAR / MAPA EN VIVO</span>
-            <button id="pop-copy-popout-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem; background: rgba(255,170,0,0.2); border: 1px solid #ffaa00; color: #fff; border-radius: 4px; cursor: pointer;" onclick="copyPopoutLanUrl('popout')">📋 Copiar</button>
+            <span style="font-size: 0.72rem; color: #ffaa00; font-weight: 700; letter-spacing: 1px;">RADAR / CARTE EN DIRECT UNIQUEMENT</span>
+            <button id="pop-copy-popout-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem; background: rgba(255,170,0,0.2); border: 1px solid #ffaa00; color: #fff; border-radius: 4px; cursor: pointer;" onclick="copyPopoutLanUrl('popout')">📋 Copier</button>
           </div>
           <div id="pop-popout-url-display" style="font-family: monospace; font-size: 1.05rem; color: #fff; font-weight: bold; word-break: break-all;">
             http://...:8080/popout
@@ -1868,8 +1868,8 @@
         <!-- Full Purah Pad URL -->
         <div style="background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.4); border-radius: 8px; padding: 12px; margin-bottom: 8px; text-align: left;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="font-size: 0.72rem; color: #00e5ff; font-weight: 700; letter-spacing: 1px;">PURAH PAD COMPLETO</span>
-            <button id="pop-copy-lan-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem; background: rgba(0,229,255,0.2); border: 1px solid #00e5ff; color: #fff; border-radius: 4px; cursor: pointer;" onclick="copyPopoutLanUrl('full')">📋 Copiar</button>
+            <span style="font-size: 0.72rem; color: #00e5ff; font-weight: 700; letter-spacing: 1px;">PURAH PAD COMPLET</span>
+            <button id="pop-copy-lan-btn" class="modal-btn secondary" style="padding: 2px 10px; font-size: 0.75rem; background: rgba(0,229,255,0.2); border: 1px solid #00e5ff; color: #fff; border-radius: 4px; cursor: pointer;" onclick="copyPopoutLanUrl('full')">📋 Copier</button>
           </div>
           <div id="pop-lan-url-display" style="font-family: monospace; font-size: 1.05rem; color: #fff; font-weight: bold; word-break: break-all;">
             http://...:8080
@@ -1877,7 +1877,7 @@
         </div>
       </div>
       <div style="margin-top: 14px; text-align: center;">
-        <button class="modal-btn primary" onclick="closeLanPopoutModal()" style="background: var(--accent-cyan); color: #000; font-weight: bold; padding: 8px 24px; border: none; border-radius: 6px; cursor: pointer;">Listo</button>
+        <button class="modal-btn primary" onclick="closeLanPopoutModal()" style="background: var(--accent-cyan); color: #000; font-weight: bold; padding: 8px 24px; border: none; border-radius: 6px; cursor: pointer;">Terminé</button>
       </div>
     </div>
   </div>

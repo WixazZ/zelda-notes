@@ -1,11 +1,11 @@
 [
   {
     "id": "kokiri",
-    "name": "Bosque Kokiri",
+    "name": "Forêt Kokiri",
     "region": "Bosques",
     "x": 59.1,
     "y": 67.4,
-    "intro": "El pueblo donde empieza la aventura, el Bosque Kokiri, tiene en su mapa tres Skulltulas doradas y la tierra blanda de una judía mágica. De niño salen dos de las Skulltulas: la de detrás de la casa de los hermanos Sabelotodo, solo de noche, y la de la tierra blanda de la tienda, a cualquier hora y con bichos. Planta también una judía en esa misma parcela, porque de adulto te sube a una cornisa con rupias, y vuelve de noche con el Gancho a por la tercera Skulltula, en lo alto de la casa de las gemelas.",
+    "intro": "Le village où commence l'aventure, la Forêt Kokiri, compte sur sa carte trois Skulltulas d'or et une terre meuble pour un haricot magique. Enfant, deux des Skulltulas sont accessibles : celle derrière la maison des frères Je-sais-tout, uniquement la nuit, et celle de la terre meuble de la boutique, à toute heure et avec des insectes. Plante aussi un haricot dans cette même parcelle, car adulte, il te hissera sur une corniche avec des rubis ; reviens de nuit avec le Grappin chercher la troisième Skulltula, tout en haut de la maison des jumelles.",
     "totals": {
       "gs": 3,
       "hearts": 0,
@@ -16,11 +16,11 @@
   },
   {
     "id": "perdido",
-    "name": "Bosque Perdido",
+    "name": "Forêt Perdue",
     "region": "Bosques",
     "x": 69.5,
     "y": 63.9,
-    "intro": "Casi todo lo del Bosque Perdido se consigue de niño: dos piezas de corazón con la ocarina, tres Skulltulas doradas y dos parcelas para judías mágicas. Es el laberinto que une el Bosque Kokiri con el Santuario del bosque, y las piezas son cosa de los Skull Kid: la Canción de Saria al de la flauta, a la izquierda de la entrada, y el juego de memoria de la diana, a la derecha. Lleva bichos para las dos parcelas de tierra blanda, la del puente hacia la Llanura de Hyrule y la del claro del árbol solitario, y planta una judía en cada una: de adulto y de noche, la del claro te sube a la cornisa de la tercera Skulltula.",
+    "intro": "Presque tout dans la Forêt Perdue se récupère enfant : deux quarts de cœur avec l'ocarina, trois Skulltulas d'or et deux parcelles pour haricots magiques. C'est le labyrinthe qui relie la Forêt Kokiri au Bois Sacré, et les quarts de cœur sont l'affaire des Skull Kid : le Chant de Saria pour celui à la flûte, à gauche de l'entrée, et le jeu de mémoire de la cible, à droite. Emporte des insectes pour les deux parcelles de terre meuble, celle du pont vers la Plaine d'Hyrule et celle de la clairière de l'arbre solitaire, et plante un haricot dans chacune : adulte et de nuit, celui de la clairière te hisse sur la corniche de la troisième Skulltula.",
     "totals": {
       "gs": 3,
       "hearts": 2,
@@ -31,11 +31,11 @@
   },
   {
     "id": "prado",
-    "name": "Santuario del bosque",
+    "name": "Bois Sacré",
     "region": "Bosques",
     "x": 77.7,
     "y": 67.5,
-    "intro": "Una sola Skulltula dorada, y de adulto, es todo lo que guarda el Santuario del bosque, y el mapa marca dónde sale en el laberinto que lleva al Templo del Bosque. Aparece en la pared de la derecha a mitad del laberinto, tras esquivar a los Moblins y antes de la escalinata: derríbala con el Gancho, el mismo que necesitas para entrar en el templo.",
+    "intro": "Une seule Skulltula d'or, et adulte, voilà tout ce que cache le Bois Sacré, et la carte indique où elle apparaît dans le labyrinthe qui mène au Temple de la Forêt. Elle apparaît sur le mur de droite au milieu du labyrinthe, après avoir esquivé les Moblins et avant l'escalier : abats-la avec le Grappin, le même dont tu as besoin pour entrer dans le temple.",
     "totals": {
       "gs": 1,
       "hearts": 0,
@@ -46,11 +46,11 @@
   },
   {
     "id": "llanura",
-    "name": "Llanura de Hyrule",
+    "name": "Plaine d'Hyrule",
     "region": "Centro",
     "x": 44.8,
     "y": 62.7,
-    "intro": "El mapa de la Llanura de Hyrule marca dos piezas de corazón y dos Skulltulas doradas. Dos de ellas están bajo tierra, en grutas que se abren con una bomba o con el Martillo Megatón. En la que hay al este del puente levadizo de la Ciudadela, junto al foso, un matorral mercader te vende una pieza por 100 rupias si vas de niño y sabes la contraseña, que te cuenta de adulto el pensamiento de hada del árbol de al lado; la otra está en un cofre bajo un saliente de roca del oeste, cerca del Valle Gerudo, y hay que abrirlo de niño. De las Skulltulas, la del pino solitario del este cae rodando contra el tronco, y la de la gruta del círculo de piedras, junto al Rancho Lon Lon, pide el bumerán o el Gancho.",
+    "intro": "La carte de la Plaine d'Hyrule indique deux quarts de cœur et deux Skulltulas d'or. Deux d'entre eux sont sous terre, dans des grottes qu'on ouvre avec une bombe ou avec le Marteau Mégaton. Dans celle à l'est du pont-levis de la Cité, près des douves, un Mojo Marchand te vend un quart de cœur pour 100 rubis si tu y vas enfant et que tu connais le mot de passe, que te révèle adulte la pensée de fée de l'arbre voisin ; l'autre est dans un coffre sous un surplomb rocheux à l'ouest, près de la Vallée Gerudo, et il faut l'ouvrir enfant. Quant aux Skulltulas, celle du pin solitaire de l'est tombe en la faisant rouler contre le tronc, et celle de la grotte du cercle de pierres, près du Ranch Lon Lon, demande le Boomerang ou le Grappin.",
     "totals": {
       "gs": 3,
       "hearts": 2,
@@ -61,11 +61,11 @@
   },
   {
     "id": "lonlon",
-    "name": "Rancho Lon Lon",
+    "name": "Ranch Lon Lon",
     "region": "Centro",
     "x": 38.2,
     "y": 57.3,
-    "intro": "De niño se consigue casi todo en el Rancho Lon Lon: cuatro Skulltulas doradas, una pieza de corazón y una botella, cada una marcada en su mapa. Dos de las Skulltulas solo salen de noche y piden el bumerán, en la ventana de la casa y dentro de la torre de piedra del fondo; la tercera, en el árbol de la entrada, cae a cualquier hora rodando contra el tronco, y la cuarta sale de adulto en una caja de la gruta del sureste del rancho, si de niño has leído allí el pensamiento de hada y has derrotado a la Skulltula normal. La pieza de corazón está al fondo de la torre de piedra, tras unas cajas, y la botella es el premio del juego de los supercucos de Talon, al que antes hay que despertar en el Castillo de Hyrule con el cuco del huevo extraño.",
+    "intro": "Enfant, on obtient presque tout au Ranch Lon Lon : quatre Skulltulas d'or, un quart de cœur et une bouteille, chacun marqué sur sa carte. Deux des Skulltulas n'apparaissent que la nuit et demandent le Boomerang, à la fenêtre de la maison et dans la tour de pierre du fond ; la troisième, dans l'arbre de l'entrée, tombe à toute heure en la faisant rouler contre le tronc, et la quatrième apparaît adulte dans une caisse de la grotte au sud-est du ranch, si enfant tu y as lu la pensée de fée et vaincu la Skulltula normale. Le quart de cœur se trouve au fond de la tour de pierre, derrière des caisses, et la bouteille est la récompense du jeu des super cocottes de Talon, qu'il faut d'abord réveiller au Château d'Hyrule avec la cocotte de l'œuf étrange.",
     "totals": {
       "gs": 3,
       "hearts": 1,
@@ -76,11 +76,11 @@
   },
   {
     "id": "ciudadela",
-    "name": "Ciudadela de Hyrule",
+    "name": "Cité d'Hyrule",
     "region": "Castillo",
     "x": 43.3,
     "y": 38.5,
-    "intro": "Tres piezas de corazón, dos botellas y una Skulltula dorada: eso guarda la Ciudadela de Hyrule, con un mapa de niño y otro de adulto, porque la ciudad cambia. Casi todo es de niño: dos de las piezas salen de noche, en El Cofre del Tesoro y devolviendo a Ricardo, el perrito perdido, a su dueña, y la tercera es un premio de la Bolera Bombuchu, que no abre hasta que vences al Rey Dodongo. La Skulltula está metida en una caja de la caseta del guardia de la entrada, y las botellas son la nueva del remake, que te regala el tendero de al lado del camino al Templo del Tiempo, y la del coleccionista de poe, de adulto, por cinco grandes poe.",
+    "intro": "Trois quarts de cœur, deux bouteilles et une Skulltula d'or : voilà ce que cache la Cité d'Hyrule, avec une carte enfant et une adulte, car la ville change. Presque tout se fait enfant : deux des quarts de cœur apparaissent la nuit, au Coffre au trésor et en ramenant Richard, le petit chien perdu, à sa maîtresse, et le troisième est un prix du Bowling Bombchu, qui n'ouvre qu'après avoir vaincu le Roi Dodongo. La Skulltula est cachée dans une caisse de la guérite du garde à l'entrée, et les bouteilles sont la nouvelle du remake, que t'offre le marchand à côté du chemin menant au Temple du Temps, et celle du collectionneur de Poe, adulte, pour cinq grands Poe.",
     "totals": {
       "gs": 1,
       "hearts": 3,
@@ -91,11 +91,11 @@
   },
   {
     "id": "castillo",
-    "name": "Castillo de Hyrule",
+    "name": "Château d'Hyrule",
     "region": "Castillo",
     "x": 42.6,
     "y": 31.3,
-    "intro": "Entre los dos mapas del Castillo de Hyrule, sus terrenos de niño y el exterior del Castillo de Ganondorf de adulto, hay tres Skulltulas doradas y dos Grandes Hadas. De niño salen dos de las Skulltulas, la del árbol del jardín de setos y la de la gruta que abre la Canción de la tormenta junto al árbol del foso, y la Gran Hada del ataque circular, tras una roca al final del camino sin salida del este. De adulto quedan la Skulltula del arco en ruinas, que solo ves si te das la vuelta al cruzarlo, y la Gran Hada de la doble defensa, tapada por un pilar que levantan los Guantes de oro.",
+    "intro": "Entre les deux cartes du Château d'Hyrule, ses terrains d'enfant et l'extérieur du Château de Ganondorf adulte, il y a trois Skulltulas d'or et deux Grandes Fées. Enfant, deux des Skulltulas sont accessibles, celle de l'arbre du jardin de haies et celle de la grotte qu'ouvre le Chant des tempêtes près de l'arbre des douves, ainsi que la Grande Fée de l'attaque tournoyante, derrière un rocher au bout du chemin sans issue de l'est. Adulte, il reste la Skulltula de l'arche en ruine, que tu ne vois qu'en te retournant en la traversant, et la Grande Fée de la double défense, cachée par un pilier que soulèvent les Gantelets d'or.",
     "totals": {
       "gs": 3,
       "hearts": 0,
@@ -106,11 +106,11 @@
   },
   {
     "id": "kakariko",
-    "name": "Aldea Kakariko",
+    "name": "Village Cocorico",
     "region": "Kakariko",
     "x": 58.1,
     "y": 44.3,
-    "intro": "La Aldea Kakariko está al pie de la Montaña de la Muerte, pasado el puente de la Llanura de Hyrule, y es uno de los lugares con más coleccionables del mapa. Cinco de sus seis Skulltulas doradas salen de niño y de noche, con la espada o el tirachinas, y la sexta, en la pared de roca pegada al tejado de la casa de Impa, de adulto, de noche y con el Gancho. Las piezas de corazón se reparten entre las dos edades, la botella te la da la criadora de cucos al devolverle los siete, y en la Casa de las Skulltulas hay una pieza más esperando a que reúnas 50 símbolos.",
+    "intro": "Le Village Cocorico se trouve au pied du Mont du Péril, après le pont de la Plaine d'Hyrule, et c'est l'un des lieux les plus riches en objets à collectionner de la carte. Cinq de ses six Skulltulas d'or apparaissent enfant et la nuit, à l'épée ou au lance-pierres, et la sixième, sur la paroi rocheuse collée au toit de la maison d'Impa, adulte, la nuit et avec le Grappin. Les quarts de cœur se répartissent entre les deux âges, la bouteille t'est donnée par l'éleveuse de cocottes quand tu lui rends les sept, et à la Maison des Skulltulas, un quart de cœur de plus t'attend quand tu auras réuni 50 symboles.",
     "totals": {
       "gs": 6,
       "hearts": 4,
@@ -123,9 +123,9 @@
     "id": "cementerio",
     "name": "Cementerio",
     "region": "Kakariko",
-    "x": 74.0,
+    "x": 74,
     "y": 38.7,
-    "intro": "El Cementerio de Kakariko tiene un mapa para cada edad, y entre los dos reúnen cuatro piezas de corazón, dos Skulltulas doradas y una judía mágica. De niño y de noche, Dampé cava por 10 rupias y de vez en cuando saca una pieza, y la tumba de cerca del Panteón real esconde otra en su cripta, que a esa edad solo se abre de noche. De adulto llegan la carrera contra el fantasma de Dampé, que da la pieza en la segunda vuelta (la primera da el Gancho), y el saliente de la pared izquierda, al que sube la judía plantada de niño. Las Skulltulas salen de noche en el muro de la entrada y, con bichos, de niño y a cualquier hora, en la tierra blanda de junto a la tumba de Dampé.",
+    "intro": "Le Cimetière du Village Cocorico a une carte pour chaque âge, et à eux deux ils réunissent quatre quarts de cœur, deux Skulltulas d'or et un haricot magique. Enfant et la nuit, Igor creuse pour 10 rubis et sort de temps en temps un quart de cœur, et la tombe près du Tombeau royal en cache un autre dans sa crypte, qui à cet âge ne s'ouvre que la nuit. Adulte, il y a la course contre le fantôme d'Igor, qui donne le quart de cœur au deuxième tour (le premier donne le Grappin), et le surplomb du mur de gauche, où monte le haricot planté enfant. Les Skulltulas apparaissent la nuit sur le mur de l'entrée et, avec des insectes, enfant et à toute heure, dans la terre meuble près de la tombe d'Igor.",
     "totals": {
       "gs": 2,
       "hearts": 4,
@@ -136,11 +136,11 @@
   },
   {
     "id": "sendero",
-    "name": "Montaña de la Muerte",
+    "name": "Mont du Péril",
     "region": "Montaña",
     "x": 57.7,
     "y": 30.1,
-    "intro": "Por el sendero de la Montaña de la Muerte, de Kakariko al Cráter, el mapa marca cuatro Skulltulas doradas, una pieza de corazón, una Gran Hada y una judía mágica. De niño, quita la roca de la Cueva de los dodongos con una bomba o con la flor bomba y aprovecha la tierra blanda que queda delante: bichos para una Skulltula y una judía que de adulto sirve de atajo. La pieza de corazón está en el saliente de encima de la entrada de la cueva, y la Gran Hada de la magia y el Fuego de Din, en la cima, tras la pared agrietada de al lado de Kaepora Gaebora. De las otras tres Skulltulas, la de la pared agrietada junto a Kakariko sale a cualquier edad, y las dos de adulto y de noche están bajo rocas que hay que romper, una de ellas solo con el Martillo Megatón.",
+    "intro": "Sur le sentier du Mont du Péril, du Village Cocorico au Cratère, la carte indique quatre Skulltulas d'or, un quart de cœur, une Grande Fée et un haricot magique. Enfant, fais sauter le rocher de la Caverne Dodongo avec une bombe ou une fleur bombe et profite de la terre meuble qui apparaît devant : des insectes pour une Skulltula et un haricot qui, adulte, sert de raccourci. Le quart de cœur est sur le surplomb au-dessus de l'entrée de la caverne, et la Grande Fée de la magie et du Feu de Din, au sommet, derrière le mur fissuré à côté de Kaepora Gaebora. Des trois autres Skulltulas, celle du mur fissuré près du Village Cocorico apparaît à tout âge, et les deux d'adulte, de nuit, sont sous des rochers à briser, l'une d'elles uniquement avec le Marteau Mégaton.",
     "totals": {
       "gs": 4,
       "hearts": 1,
@@ -151,11 +151,11 @@
   },
   {
     "id": "goron",
-    "name": "Ciudad Goron",
+    "name": "Cité Goron",
     "region": "Montaña",
-    "x": 70.0,
+    "x": 70,
     "y": 30.1,
-    "intro": "Ciudad Goron, excavada en la Montaña de la Muerte, solo tiene tres coleccionables en su mapa: dos Skulltulas doradas y una pieza de corazón, repartidas entre las dos edades. De niño, la Skulltula del laberinto de rocas del piso superior se alcanza abriendo camino con bombas, y la pieza sale del gran jarrón giratorio del centro: enciende sus antorchas para que gire y cuela una bomba desde la tabla del piso de encima. De adulto queda la otra Skulltula, bajo un saliente de roca del techo, que solo alcanza el Gancho.",
+    "intro": "La Cité Goron, creusée dans le Mont du Péril, ne compte que trois objets sur sa carte : deux Skulltulas d'or et un quart de cœur, répartis entre les deux âges. Enfant, la Skulltula du labyrinthe de rochers de l'étage supérieur s'atteint en ouvrant la voie avec des bombes, et le quart de cœur sort de la grande jarre tournante du centre : allume ses torches pour qu'elle tourne et glisse-y une bombe depuis la planche de l'étage du dessus. Adulte, il reste l'autre Skulltula, sous un surplomb rocheux du plafond, que seul le Grappin atteint.",
     "totals": {
       "gs": 2,
       "hearts": 1,
@@ -166,11 +166,11 @@
   },
   {
     "id": "crater",
-    "name": "Cráter",
+    "name": "Cratère",
     "region": "Montaña",
     "x": 65.6,
     "y": 12.4,
-    "intro": "El calor manda en el Cráter de la Montaña de la Muerte, donde el mapa marca tres piezas de corazón, dos Skulltulas doradas, una Gran Hada y una judía mágica. Se entra por la cima de la montaña o desde Ciudad Goron; de niño el calor te pone una cuenta atrás, y de adulto, con el sayo goron, no hay prisa. De niño salen la Skulltula de la caja de la entrada de la cima, la pieza que vende el matorral mercader por 100 rupias y la Skulltula de la tierra blanda del Bolero del fuego, a la que se llega tocando esa canción: planta allí también la judía. De adulto, esa planta te deja en la roca en cúpula de otra pieza, la tercera, que también se coge de niño, está en un hueco de la pared bajando por las redes de la entrada, y la Gran Hada de la doble magia espera tras unas rocas que solo rompe el Martillo Megatón.",
+    "intro": "La chaleur règne sur le Cratère du Mont du Péril, où la carte indique trois quarts de cœur, deux Skulltulas d'or, une Grande Fée et un haricot magique. On y entre par le sommet de la montagne ou depuis la Cité Goron ; enfant, la chaleur t'impose un compte à rebours, et adulte, avec la tunique Goron, rien ne presse. Enfant, on trouve la Skulltula de la caisse à l'entrée du sommet, le quart de cœur que vend le Mojo Marchand pour 100 rubis et la Skulltula de la terre meuble du Boléro du feu, où l'on arrive en jouant ce chant : plante aussi le haricot là. Adulte, cette plante te dépose sur le rocher en dôme d'un autre quart de cœur ; le troisième, qu'on peut aussi prendre enfant, est dans un creux du mur en descendant par les filets de l'entrée, et la Grande Fée de la double magie attend derrière des rochers que seul le Marteau Mégaton brise.",
     "totals": {
       "gs": 2,
       "hearts": 3,
@@ -181,11 +181,11 @@
   },
   {
     "id": "rio",
-    "name": "Río Zora",
+    "name": "Fleuve Zora",
     "region": "Zora",
-    "x": 58.0,
+    "x": 58,
     "y": 52.4,
-    "intro": "En la entrada del Río Zora está el vendedor de judías mágicas, y río arriba el mapa marca cuatro piezas de corazón y cuatro Skulltulas doradas. Pasa de niño las rocas de la entrada con una bomba, cómprale todas las judías que puedas y planta una en la tierra blanda de su lado. Las cuatro piezas son de niño: dos en plataformas a las que se llega planeando con un cuco (o con el bumerán, la de la cascada) y dos de las ranas del tocón, una por tocarles sus canciones y ganar su juego y otra por la Canción de la tormenta. De las Skulltulas, dos son de niño, la de la tierra blanda del vendedor, con bichos, y, de noche, la de la pared de junto a la cascada, y dos de adulto y de noche, en lo alto de las paredes y con el Gancho.",
+    "intro": "À l'entrée du Fleuve Zora se trouve le marchand de haricots magiques, et en amont la carte indique quatre quarts de cœur et quatre Skulltulas d'or. Enfant, passe les rochers de l'entrée avec une bombe, achète-lui tous les haricots que tu peux et plante-en un dans la terre meuble à côté. Les quatre quarts de cœur sont d'enfant : deux sur des plateformes que l'on atteint en planant avec une cocotte (ou avec le Boomerang, celui de la cascade) et deux auprès des grenouilles de la souche, l'un en jouant leurs chants et en gagnant leur jeu, l'autre avec le Chant des tempêtes. Pour les Skulltulas, deux sont d'enfant, celle de la terre meuble du marchand, avec des insectes, et, la nuit, celle du mur à côté de la cascade, et deux d'adulte, la nuit, en haut des parois et avec le Grappin.",
     "totals": {
       "gs": 4,
       "hearts": 4,
@@ -196,11 +196,11 @@
   },
   {
     "id": "dominio",
-    "name": "Región de los zora",
+    "name": "Domaine Zora",
     "region": "Zora",
     "x": 68.6,
     "y": 47.5,
-    "intro": "Uno por edad: así se reparten los dos coleccionables de la Región de los zora, una pieza de corazón de niño y una Skulltula dorada de adulto, cada uno en su sitio del mapa. Para la pieza, enciende con un palo deku todas las antorchas de la planta baja, empezando por la del pie de la escalera, y aparecerá su cofre detrás de la cascada. De adulto, con la región congelada, la Skulltula sale de noche en lo alto de la cascada helada, y se baja con el Gancho o con una flecha.",
+    "intro": "Un par âge : voilà comment se répartissent les deux objets du Domaine Zora, un quart de cœur d'enfant et une Skulltula d'or d'adulte, chacun à son endroit sur la carte. Pour le quart de cœur, allume avec un bâton Mojo toutes les torches du rez-de-chaussée, en commençant par celle au pied de l'escalier, et son coffre apparaîtra derrière la cascade. Adulte, le domaine étant gelé, la Skulltula apparaît la nuit en haut de la cascade gelée, et on la descend avec le Grappin ou avec une flèche.",
     "totals": {
       "gs": 1,
       "hearts": 1,
@@ -211,11 +211,11 @@
   },
   {
     "id": "fuente",
-    "name": "Fuente Zora",
+    "name": "Fontaine Zora",
     "region": "Zora",
     "x": 80.3,
     "y": 52.2,
-    "intro": "Detrás del trono del Rey Zora, la Fuente Zora guarda dos piezas de corazón, tres Skulltulas doradas y una Gran Hada, con un mapa para cada edad. De niño es el estanque de Jabu-Jabu y de adulto, un lago helado camino de la Caverna de hielo. La Gran Hada, la del Viento de Farore, se abre a cualquier edad, tras la pared agrietada del rincón sureste, y de niño salen dos de las Skulltulas: la del pino de ese mismo rincón y, de noche y con el bumerán, la de la pared del arco hundido. De adulto, una pieza espera en el témpano más alejado y otra en el fondo, con el sayo zora y las Botas de hierro, y la tercera Skulltula sale de noche al otro lado de una cueva tapada por dos bloques con marcas zora, que levantan los Guantes de plata.",
+    "intro": "Derrière le trône du Roi Zora, la Fontaine Zora cache deux quarts de cœur, trois Skulltulas d'or et une Grande Fée, avec une carte pour chaque âge. Enfant, c'est le bassin de Jabu-Jabu, et adulte, un lac gelé sur le chemin de l'Antre de glace. La Grande Fée, celle du Vent de Farore, s'ouvre à tout âge, derrière le mur fissuré du coin sud-est, et enfant, deux des Skulltulas sont accessibles : celle du pin de ce même coin et, la nuit et avec le Boomerang, celle du mur de l'arche effondrée. Adulte, un quart de cœur attend sur le plus lointain des icebergs et un autre au fond, avec la tunique Zora et les Bottes de fer, et la troisième Skulltula apparaît la nuit de l'autre côté d'une grotte bouchée par deux blocs marqués du symbole Zora, que soulèvent les Gantelets d'argent.",
     "totals": {
       "gs": 3,
       "hearts": 2,
@@ -226,11 +226,11 @@
   },
   {
     "id": "lago",
-    "name": "Lago Hylia",
+    "name": "Lac Hylia",
     "region": "Lago",
     "x": 42.7,
     "y": 77.1,
-    "intro": "El Lago Hylia es de las zonas más llenas del mapa: cinco Skulltulas doradas, tres piezas de corazón, una botella y una judía mágica, en las dos edades. De niño, la tierra blanda pegada al laboratorio da una Skulltula con bichos y una judía que de adulto te sube al tejado, donde está una de las piezas; otra te la da el dueño del estanque de pesca por un pez de más de 50 cm, y la tercera, el investigador del laboratorio, si buceas hasta el fondo de su piscina con la Escama de oro. La botella con la carta de Ruto está en el fondo del lago, junto al túnel de la Región de los zora, y pide la Escama de plata. De las Skulltulas, tres son de niño y dos de adulto: la de la caja del fondo de la piscina, con las Botas de hierro, y la de la copa del gran árbol de la isla, de noche y con el Supergancho.",
+    "intro": "Le Lac Hylia est l'une des zones les plus chargées de la carte : cinq Skulltulas d'or, trois quarts de cœur, une bouteille et un haricot magique, aux deux âges. Enfant, la terre meuble collée au laboratoire donne une Skulltula avec des insectes et un haricot qui, adulte, te hisse sur le toit, où se trouve l'un des quarts de cœur ; un autre t'est donné par le propriétaire de l'étang de pêche pour un poisson de plus de 50 cm, et le troisième, par le chercheur du laboratoire, si tu plonges au fond de son bassin avec l'Écaille d'or. La bouteille avec la lettre de Ruto est au fond du lac, près du tunnel du Domaine Zora, et demande l'Écaille d'argent. Pour les Skulltulas, trois sont d'enfant et deux d'adulte : celle de la caisse au fond du bassin, avec les Bottes de fer, et celle de la cime du grand arbre de l'île, la nuit et avec le Super Grappin.",
     "totals": {
       "gs": 5,
       "hearts": 3,
@@ -241,11 +241,11 @@
   },
   {
     "id": "valle",
-    "name": "Valle Gerudo",
+    "name": "Vallée Gerudo",
     "region": "Oeste",
     "x": 22.3,
     "y": 56.2,
-    "intro": "Para llegar a la Fortaleza gerudo hay que cruzar el Valle Gerudo, y su mapa marca cuatro Skulltulas doradas, dos piezas de corazón y una judía mágica. Una de las piezas está detrás de la cascada grande, a la que se llega nadando, y la otra, en un cofre de un saliente del cañón, se alcanza de niño planeando con el cuco de junto al puente. En la plataforma de la vaca, al pie de la cascada, la tierra blanda da una Skulltula con bichos y una judía que de adulto también te acerca a la pieza de la cascada. Las otras tres Skulltulas salen de noche: la del chorro de la pasarela, de niño y con el bumerán, y las de la tienda de los carpinteros y el arco de roca de enfrente, de adulto y con el Gancho.",
+    "intro": "Pour atteindre la Forteresse Gerudo, il faut traverser la Vallée Gerudo, et sa carte indique quatre Skulltulas d'or, deux quarts de cœur et un haricot magique. L'un des quarts de cœur est derrière la grande cascade, qu'on atteint à la nage, et l'autre, dans un coffre sur un surplomb du canyon, s'atteint enfant en planant avec la cocotte près du pont. Sur la plateforme de la vache, au pied de la cascade, la terre meuble donne une Skulltula avec des insectes et un haricot qui, adulte, te rapproche aussi du quart de cœur de la cascade. Les trois autres Skulltulas apparaissent la nuit : celle du jet de la passerelle, enfant et avec le Boomerang, et celles de la tente des charpentiers et de l'arche rocheuse en face, adulte et avec le Grappin.",
     "totals": {
       "gs": 4,
       "hearts": 2,
@@ -256,11 +256,11 @@
   },
   {
     "id": "fortaleza",
-    "name": "Fortaleza gerudo",
+    "name": "Forteresse Gerudo",
     "region": "Oeste",
     "x": 20.7,
     "y": 40.8,
-    "intro": "Todo lo que guarda la Fortaleza gerudo es de adulto: dos piezas de corazón y dos Skulltulas doradas, que el mapa sitúa en el campo de tiro y en los tejados. Rescatar a los cuatro carpinteros te da el Pase gerudo, que abre el campo de tiro con arco a caballo: de día, llega a 1000 puntos a lomos de Epona para ganar una pieza, y vuelve de noche con el Gancho a por la Skulltula de la diana del fondo. Por la salida alta de la cocina se sube a los tejados, donde de noche está la otra Skulltula y, en la azotea más alta, el cofre de la segunda pieza, al que llegas con el Supergancho desde el saliente de roca que queda por encima.",
+    "intro": "Tout ce que garde la Forteresse Gerudo est d'adulte : deux quarts de cœur et deux Skulltulas d'or, que la carte situe au champ de tir et sur les toits. Sauver les quatre charpentiers te donne la Carte Gerudo, qui ouvre le champ de tir à l'arc à cheval : de jour, atteins 1000 points sur le dos d'Épona pour gagner un quart de cœur, et reviens la nuit avec le Grappin chercher la Skulltula de la cible du fond. Par la sortie haute de la cuisine, on monte sur les toits, où la nuit se trouve l'autre Skulltula et, sur la terrasse la plus haute, le coffre du second quart de cœur, que tu atteins avec le Super Grappin depuis le surplomb rocheux juste au-dessus.",
     "totals": {
       "gs": 2,
       "hearts": 2,
@@ -271,11 +271,11 @@
   },
   {
     "id": "desierto",
-    "name": "Desierto encantado",
+    "name": "Désert hanté",
     "region": "Oeste",
     "x": 15.5,
     "y": 34.7,
-    "intro": "El Desierto encantado solo guarda una Skulltula dorada, de adulto, en la sala de debajo del monumento de piedra del camino al Coloso del desierto. Para cruzarlo, pasa el río de arena con las Botas voladoras o el Supergancho y sigue las banderolas; en el monumento, entra por el hueco entre las columnas, baja por la escalera de mano y derriba la Skulltula con la espada desde el altar.",
+    "intro": "Le Désert hanté ne cache qu'une Skulltula d'or, d'adulte, dans la salle sous le monument de pierre du chemin vers le Colosse du désert. Pour le traverser, franchis la rivière de sable avec les Bottes des airs ou le Super Grappin et suis les banderoles ; au monument, entre par l'ouverture entre les colonnes, descends l'échelle et abats la Skulltula à l'épée depuis l'autel.",
     "totals": {
       "gs": 1,
       "hearts": 0,
@@ -286,11 +286,11 @@
   },
   {
     "id": "coloso",
-    "name": "Coloso del desierto",
+    "name": "Colosse du désert",
     "region": "Oeste",
     "x": 23.1,
     "y": 28.7,
-    "intro": "Con el Réquiem del espíritu llegas de niño al Coloso del desierto, cuyo mapa marca tres Skulltulas doradas, una pieza de corazón, una Gran Hada y una judía mágica. De adulto se llega cruzando el Desierto encantado. Ve de niño para soltar bichos en la tierra blanda de la entrada del Templo del Espíritu, que da una Skulltula, y plantar allí la judía: de adulto, su planta te lleva por la cima de la gran roca, donde de noche está otra Skulltula, hasta el arco de piedra de la pieza de corazón. La tercera Skulltula sale de noche en lo alto de la pared de roca a la derecha del Templo del Espíritu, con el Gancho, y la Gran Hada del Amor de Nayru, tras la pared agrietada del norte del oasis, se abre en las dos edades con una bomba o un bombuchu.",
+    "intro": "Avec le Requiem de l'esprit, tu accèdes enfant au Colosse du désert, dont la carte indique trois Skulltulas d'or, un quart de cœur, une Grande Fée et un haricot magique. Adulte, on y arrive en traversant le Désert hanté. Va-y enfant pour lâcher des insectes sur la terre meuble de l'entrée du Temple de l'Esprit, qui donne une Skulltula, et y planter le haricot : adulte, sa plante te porte par le sommet du grand rocher, où se trouve la nuit une autre Skulltula, jusqu'à l'arche de pierre du quart de cœur. La troisième Skulltula apparaît la nuit en haut de la paroi rocheuse à droite du Temple de l'Esprit, avec le Grappin, et la Grande Fée de l'Amour de Nayru, derrière le mur fissuré au nord de l'oasis, s'ouvre aux deux âges avec une bombe ou un Bombchu.",
     "totals": {
       "gs": 3,
       "hearts": 1,
@@ -301,11 +301,11 @@
   },
   {
     "id": "deku",
-    "name": "Gran Árbol Deku",
+    "name": "Arbre Mojo",
     "region": "Bosques",
     "x": 68.3,
     "y": 76.6,
-    "intro": "El Gran Árbol Deku es la primera mazmorra del juego y se entra de niño, nada más salir del Bosque Kokiri con la espada y el escudo. El mapa recorre sus cinco plantas, de arriba al segundo sótano. Sus cuatro Skulltulas doradas caen con la espada o con el tirachinas que encuentras dentro, y en el remake las cuatro se cogen en esta primera visita: la de la sala del fondo del sótano ya no pide bombas ni bumerán, basta con quemar la telaraña con un palo deku. La reina Gohma, en el segundo sótano, deja el contenedor de corazón: aturde su ojo con el tirachinas y golpéalo con la espada.",
+    "intro": "L'Arbre Mojo est le premier donjon du jeu et on y entre enfant, juste après avoir quitté la Forêt Kokiri avec l'épée et le bouclier. La carte parcourt ses cinq niveaux, du haut au deuxième sous-sol. Ses quatre Skulltulas d'or tombent à l'épée ou avec le lance-pierres que tu trouves à l'intérieur, et dans le remake, les quatre se prennent dès cette première visite : celle de la salle du fond du sous-sol ne demande plus ni bombes ni Boomerang, il suffit de brûler la toile avec un bâton Mojo. La reine Gohma, au deuxième sous-sol, laisse le réceptacle de cœur : étourdis son œil avec le lance-pierres et frappe-le à l'épée.",
     "totals": {
       "gs": 4,
       "hearts": 0,
@@ -316,11 +316,11 @@
   },
   {
     "id": "dodongos",
-    "name": "Cueva de los dodongos",
+    "name": "Caverne Dodongo",
     "region": "Montaña",
     "x": 52.5,
     "y": 22.1,
-    "intro": "La Cueva de los dodongos está en el camino de la Montaña de la Muerte y se abre de niño volando la roca de la entrada con una flor bomba y el Brazalete de los goron. Su mapa tiene las dos plantas de la cueva. De sus cinco Skulltulas doradas, cuatro caen en la primera visita, de niño; la del saliente del espantapájaros pide volver de adulto con el Gancho y la Canción del espantapájaros, o con el Supergancho. El Rey Dodongo deja el contenedor de corazón: una bomba en la boca y, después, la espada.",
+    "intro": "La Caverne Dodongo se trouve sur le chemin du Mont du Péril et s'ouvre enfant en faisant sauter le rocher de l'entrée avec une fleur bombe et le Bracelet Goron. Sa carte comprend les deux niveaux de la caverne. De ses cinq Skulltulas d'or, quatre tombent dès la première visite, enfant ; celle du surplomb de l'épouvantail demande de revenir adulte avec le Grappin et le Chant de l'épouvantail, ou avec le Super Grappin. Le Roi Dodongo laisse le réceptacle de cœur : une bombe dans la gueule, puis l'épée.",
     "totals": {
       "gs": 5,
       "hearts": 0,
@@ -331,11 +331,11 @@
   },
   {
     "id": "jabu",
-    "name": "Tripa de Jabu-Jabu",
+    "name": "Ventre de Jabu-Jabu",
     "region": "Zora",
     "x": 76.7,
     "y": 45.1,
-    "intro": "A la Tripa de Jabu-Jabu se entra de niño por la Fuente Zora, dejando un pez delante de la boca de Jabu-Jabu, y dentro casi todo gira en torno al bumerán que consigues al principio. En el mapa tienes sus tres plantas, sótano incluido. La primera Skulltula dorada cae con la espada en la sala del interruptor del agua; las otras tres, con el bumerán, dos de ellas juntas en el sótano de la gran sala de los agujeros, apuntando a mano porque no se pueden fijar. Barinade deja el contenedor de corazón, también a golpe de bumerán.",
+    "intro": "On entre dans le Ventre de Jabu-Jabu enfant par la Fontaine Zora, en déposant un poisson devant la bouche de Jabu-Jabu, et à l'intérieur presque tout tourne autour du Boomerang que tu obtiens au début. Sur la carte, tu as ses trois niveaux, sous-sol compris. La première Skulltula d'or tombe à l'épée dans la salle de l'interrupteur de l'eau ; les trois autres, au Boomerang, dont deux ensemble au sous-sol de la grande salle des trous, en visant à la main car on ne peut pas les verrouiller. Barinade laisse le réceptacle de cœur, lui aussi à coups de Boomerang.",
     "totals": {
       "gs": 4,
       "hearts": 0,
@@ -346,11 +346,11 @@
   },
   {
     "id": "bosque",
-    "name": "Templo del Bosque",
+    "name": "Temple de la Forêt",
     "region": "Bosques",
     "x": 86.6,
     "y": 60.4,
-    "intro": "El Templo del Bosque es la primera mazmorra de adulto: se entra desde el Santuario del bosque con el Gancho, y ese mismo Gancho es el que derriba sus cinco Skulltulas doradas y te acerca los símbolos. El mapa tiene sus cinco plantas. Conviene cogerlas según avanzas, porque cada una cae en una sala del camino: la entrada, el vestíbulo, los dos patios y la sala giratoria del sótano, justo antes del jefe. El contenedor de corazón lo deja Ganon fantasma, con el arco o el Gancho a mano.",
+    "intro": "Le Temple de la Forêt est le premier donjon d'adulte : on y entre depuis le Bois Sacré avec le Grappin, et ce même Grappin abat ses cinq Skulltulas d'or et te rapproche les symboles. La carte comprend ses cinq niveaux. Il vaut mieux les prendre en avançant, car chacune tombe dans une salle du chemin : l'entrée, le hall, les deux cours et la salle tournante du sous-sol, juste avant le boss. Le réceptacle de cœur est laissé par Fantôme de Ganon, avec l'arc ou le Grappin à portée.",
     "totals": {
       "gs": 5,
       "hearts": 0,
@@ -361,11 +361,11 @@
   },
   {
     "id": "fuego",
-    "name": "Templo del Fuego",
+    "name": "Temple du Feu",
     "region": "Montaña",
     "x": 62.5,
     "y": 19.5,
-    "intro": "Al Templo del Fuego se llega de adulto desde el Cráter de la Montaña de la Muerte, con el sayo goron puesto para aguantar el calor. Su mapa tiene cinco plantas, de la baja a la cuarta. Sus cinco Skulltulas doradas piden más que la espada: la Canción del tiempo, bombas, el Gancho y, para dos de ellas, la Canción del espantapájaros que se compone de niño y de adulto en el Lago Hylia. La de detrás de la estatua del vestíbulo y el contenedor de corazón de Volvagia esperan al Martillo Megatón, así que déjalas para el final.",
+    "intro": "On arrive au Temple du Feu adulte depuis le Cratère du Mont du Péril, avec la tunique Goron pour supporter la chaleur. Sa carte compte cinq niveaux, du rez-de-chaussée au quatrième. Ses cinq Skulltulas d'or demandent plus que l'épée : le Chant du temps, des bombes, le Grappin et, pour deux d'entre elles, le Chant de l'épouvantail qu'on compose enfant et adulte au Lac Hylia. Celle derrière la statue du hall et le réceptacle de cœur de Volvagia attendent le Marteau Mégaton, alors garde-les pour la fin.",
     "totals": {
       "gs": 5,
       "hearts": 0,
@@ -376,11 +376,11 @@
   },
   {
     "id": "agua",
-    "name": "Templo del Agua",
+    "name": "Temple de l'Eau",
     "region": "Lago",
     "x": 40.5,
-    "y": 91.0,
-    "intro": "El Templo del Agua está en el fondo del Lago Hylia y se entra de adulto con las Botas de hierro y el sayo zora, cambiando el nivel del agua con la Nana de Zelda. En su mapa están las cuatro plantas, del sótano a la segunda. De sus cinco Skulltulas doradas, dos se pueden coger antes de vencer a Link oscuro, la de junto a la reja del sótano y la de tras la pared agrietada bajo el agua; las otras tres piden el Supergancho que deja ese combate, así que lo cómodo es conseguirlo primero y hacer una pasada por el pilar central, el río de los remolinos y la cascada de las rocas. Morpha deja el contenedor de corazón al final.",
+    "y": 91,
+    "intro": "Le Temple de l'Eau est au fond du Lac Hylia et on y entre adulte avec les Bottes de fer et la tunique Zora, en changeant le niveau de l'eau avec la Berceuse de Zelda. Sa carte montre les quatre niveaux, du sous-sol au deuxième. De ses cinq Skulltulas d'or, deux peuvent être prises avant de vaincre l'Ombre de Link, celle près de la grille du sous-sol et celle derrière le mur fissuré sous l'eau ; les trois autres demandent le Super Grappin que donne ce combat, donc le plus simple est de l'obtenir d'abord et de faire un passage par le pilier central, la rivière des tourbillons et la cascade des rochers. Morpha laisse le réceptacle de cœur à la fin.",
     "totals": {
       "gs": 5,
       "hearts": 0,
@@ -391,11 +391,11 @@
   },
   {
     "id": "sombra",
-    "name": "Templo de las Sombras",
+    "name": "Temple de l'Ombre",
     "region": "Kakariko",
     "x": 80.1,
     "y": 31.8,
-    "intro": "El Templo de las Sombras, bajo el Cementerio de Kakariko, se abre de adulto con el Nocturno de la sombra y el Fuego de Din, y dentro las Gafas de la verdad y las Botas voladoras son imprescindibles desde el principio. El mapa tiene sus cuatro sótanos. Sus cinco Skulltulas doradas van saliendo en el orden del recorrido, en la sala de las guadañas invisibles, en la de los pinchos del techo, en el foso del pasillo de los ventiladores, en la cornisa de la sala del barco y dentro de las calaveras gigantes; dos caen con el Gancho, la del barco pide el Supergancho y la Canción del espantapájaros, y la de las calaveras, bombas. El contenedor de corazón lo deja Bongo Bongo, con flechas o Gancho y las Gafas activas.",
+    "intro": "Le Temple de l'Ombre, sous le Cimetière du Village Cocorico, s'ouvre adulte avec le Nocturne de l'ombre et le Feu de Din, et à l'intérieur la Lentille de vérité et les Bottes des airs sont indispensables dès le début. La carte montre ses quatre sous-sols. Ses cinq Skulltulas d'or apparaissent dans l'ordre du parcours, dans la salle des faux invisibles, celle des pointes du plafond, la fosse du couloir des ventilateurs, la corniche de la salle du bateau et à l'intérieur des crânes géants ; deux tombent avec le Grappin, celle du bateau demande le Super Grappin et le Chant de l'épouvantail, et celle des crânes, des bombes. Le réceptacle de cœur est laissé par Bongo Bongo, avec des flèches ou le Grappin et la Lentille activée.",
     "totals": {
       "gs": 5,
       "hearts": 0,
@@ -406,11 +406,11 @@
   },
   {
     "id": "espiritu",
-    "name": "Templo del Espíritu",
+    "name": "Temple de l'Esprit",
     "region": "Oeste",
     "x": 15.6,
-    "y": 24.0,
-    "intro": "El Templo del Espíritu, en el Coloso del desierto, se recorre dos veces: primero de niño, colándote por el agujero pequeño tras hablar con Nabooru, y después de adulto, apartando el gran bloque del vestíbulo con los Guantes de plata. Su mapa tiene cuatro plantas, de la baja a la tercera. Tres de sus cinco Skulltulas doradas se cogen ya en la parte de niño, dos con el bumerán o el tirachinas y una con la espada, y las otras dos, en la parte adulta, piden la Canción del tiempo y el Supergancho con la Canción del espantapájaros. Para el contenedor de corazón de Birova hace falta el Escudo espejo, que se consigue en el propio templo.",
+    "y": 24,
+    "intro": "Le Temple de l'Esprit, dans le Colosse du désert, se parcourt deux fois : d'abord enfant, en se glissant par le petit trou après avoir parlé à Nabooru, puis adulte, en écartant le grand bloc du hall avec les Gantelets d'argent. Sa carte compte quatre niveaux, du rez-de-chaussée au troisième. Trois de ses cinq Skulltulas d'or se prennent déjà dans la partie enfant, deux avec le Boomerang ou le lance-pierres et une avec l'épée, et les deux autres, dans la partie adulte, demandent le Chant du temps et le Super Grappin avec le Chant de l'épouvantail. Pour le réceptacle de cœur de Twinrova, il faut le Bouclier miroir, que l'on obtient dans le temple même.",
     "totals": {
       "gs": 5,
       "hearts": 0,
@@ -421,11 +421,11 @@
   },
   {
     "id": "pozo",
-    "name": "Fondo del pozo",
+    "name": "Fond du Puits",
     "region": "Kakariko",
     "x": 66.1,
     "y": 37.4,
-    "intro": "Al Fondo del pozo se entra de niño, cuando vacías el pozo de la Aldea Kakariko tocando la Canción de la tormenta en el molino. Dentro, su mapa de dos plantas marca tres Skulltulas doradas, y para todas hacen falta el bumerán y las Gafas de la verdad, que se ganan en el sótano. Sin las Gafas no se ven las paredes falsas, los caminos invisibles ni las trampillas; las tres Skulltulas esperan tras puertas con candado, dos en la zona central y una en la sala del Like Like.",
+    "intro": "On entre dans le Fond du Puits enfant, quand on vide le puits du Village Cocorico en jouant le Chant des tempêtes au moulin. À l'intérieur, sa carte de deux niveaux indique trois Skulltulas d'or, et pour toutes il faut le Boomerang et la Lentille de vérité, que l'on gagne au sous-sol. Sans la Lentille, on ne voit ni les faux murs, ni les chemins invisibles, ni les trappes ; les trois Skulltulas attendent derrière des portes verrouillées, deux dans la zone centrale et une dans la salle du Like Like.",
     "totals": {
       "gs": 3,
       "hearts": 0,
@@ -436,11 +436,11 @@
   },
   {
     "id": "hielo",
-    "name": "Caverna de hielo",
+    "name": "Antre de glace",
     "region": "Zora",
     "x": 86.4,
     "y": 45.4,
-    "intro": "A la Caverna de hielo se entra de adulto por la Fuente Zora helada, siguiendo los témpanos hasta la cueva del fondo, y es donde se consiguen las Botas de hierro. Su mapa marca tres Skulltulas doradas, y las tres caen con el Gancho. Una está en la sala de la cuchilla giratoria, entre las estalagmitas; para las otras dos, reúne las rupias plateadas de esa sala para abrir la sala del mapa, llena allí una botella de fuego azul y derrite con él los dos muros de hielo rojo de la sala de la cuchilla: detrás están la sala de la brújula y la del bloque de hielo deslizante.",
+    "intro": "On entre dans l'Antre de glace adulte par la Fontaine Zora gelée, en suivant les icebergs jusqu'à la grotte du fond, et c'est là qu'on obtient les Bottes de fer. Sa carte indique trois Skulltulas d'or, et les trois tombent au Grappin. L'une est dans la salle de la lame tournante, parmi les stalagmites ; pour les deux autres, réunis les rubis d'argent de cette salle pour ouvrir la salle de la carte, remplis-y une bouteille de feu bleu et fais fondre avec lui les deux murs de glace rouge de la salle de la lame : derrière se trouvent la salle de la boussole et celle du bloc de glace glissant.",
     "totals": {
       "gs": 3,
       "hearts": 0,
@@ -451,11 +451,11 @@
   },
   {
     "id": "gerudo",
-    "name": "Centro de entrenamiento gerudo",
+    "name": "Gymnase Gerudo",
     "region": "Oeste",
     "x": 26.1,
-    "y": 44.0,
-    "intro": "El Centro de entrenamiento gerudo es la mazmorra de pruebas de la Fortaleza gerudo, y se entra de adulto con el Pase gerudo. No guarda ninguna Skulltula dorada ni pieza de corazón, así que en este mapa no tiene coleccionables que marcar; su recompensa es la Flecha de hielo.",
+    "y": 44,
+    "intro": "Le Gymnase Gerudo est le donjon d'épreuves de la Forteresse Gerudo, et on y entre adulte avec la Carte Gerudo. Il ne cache aucune Skulltula d'or ni aucun quart de cœur, donc sur cette carte il n'y a aucun objet à marquer ; sa récompense est la Flèche de glace.",
     "totals": {
       "gs": 0,
       "hearts": 0,
@@ -466,11 +466,11 @@
   },
   {
     "id": "ganon",
-    "name": "Castillo de Ganondorf",
+    "name": "Château de Ganondorf",
     "region": "Castillo",
     "x": 40.9,
     "y": 23.3,
-    "intro": "El Castillo de Ganondorf se alza de adulto donde estaba el Castillo de Hyrule, y es la última mazmorra del juego. No guarda ninguna Skulltula dorada ni pieza de corazón, así que en este mapa no tiene coleccionables que marcar. Lo que sí hay fuera, junto al camino de entrada, son la Gran Hada de la doble defensa y una Skulltula dorada en un arco en ruinas: están en el mapa del Castillo de Hyrule.",
+    "intro": "Le Château de Ganondorf se dresse adulte là où se trouvait le Château d'Hyrule, et c'est le dernier donjon du jeu. Il ne cache aucune Skulltula d'or ni aucun quart de cœur, donc sur cette carte il n'y a aucun objet à marquer. Ce qu'il y a bien dehors, près du chemin d'entrée, ce sont la Grande Fée de la double défense et une Skulltula d'or dans une arche en ruine : elles sont sur la carte du Château d'Hyrule.",
     "totals": {
       "gs": 0,
       "hearts": 0,

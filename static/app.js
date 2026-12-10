@@ -104,14 +104,14 @@ const PLACE_ICONS = {
 };
 
 const REGION_TITLES = {
-  Zora: "Región de los Zora",
-  Montaña: "Montaña de la Muerte & Goron",
-  Bosques: "Grandes Bosques Kokiri & Saria",
-  Centro: "Llanura de Hyrule & Lon Lon",
-  Castillo: "Castillo de Hyrule & Ciudadela",
-  Lago: "Lago Hylia & Cuenca Acuática",
-  Kakariko: "Pueblo Kakariko & Cementerio",
-  Oeste: "Tierras Gerudo & Gran Desierto"
+  Zora: "Domaine Zora",
+  Montaña: "Mont du Péril & Goron",
+  Bosques: "Forêts Kokiri & Saria",
+  Centro: "Plaine d'Hyrule & Ranch Lon Lon",
+  Castillo: "Château d'Hyrule & Cité d'Hyrule",
+  Lago: "Lac Hylia & Bassin Aquatique",
+  Kakariko: "Village Cocorico & Cimetière",
+  Oeste: "Terres Gerudo & Grand Désert"
 };
 
 const REGION_KEYS = ["Zora", "Bosques", "Montaña", "Castillo", "Kakariko", "Lago", "Oeste", "Centro"];
@@ -129,128 +129,128 @@ const REGION_PRIMARY_PLACES = {
 
 const PLACE_CONNECTIONS = {
   kokiri: [
-    { target: "deku", label: "Adentrarse en: Gran Árbol Deku", type: "dungeon", icon: "🌳" },
+    { target: "deku", label: "Entrer dans : Arbre Mojo", type: "dungeon", icon: "🌳" },
     { target: "perdido", label: "Camino a Bosque Perdido", type: "region", icon: "🌲" },
-    { target: "llanura", label: "Salida a Llanura de Hyrule", type: "world", icon: "🌾" }
+    { target: "llanura", label: "Sortie vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
   ],
   deku: [
-    { target: "kokiri", label: "Salir a Bosque Kokiri", type: "exit", icon: "⬅️" }
+    { target: "kokiri", label: "Sortir vers la Forêt Kokiri", type: "exit", icon: "⬅️" }
   ],
   perdido: [
-    { target: "prado", label: "Santuario del Bosque", type: "region", icon: "🏛️" },
-    { target: "kokiri", label: "Regresar a Bosque Kokiri", type: "exit", icon: "⬅️" },
-    { target: "goron", label: "Atajo a Ciudad Goron", type: "region", icon: "🌋" },
-    { target: "dominio", label: "Atajo a Dominio Zora", type: "region", icon: "💧" }
+    { target: "prado", label: "Bois Sacré", type: "region", icon: "🏛️" },
+    { target: "kokiri", label: "Retourner à la Forêt Kokiri", type: "exit", icon: "⬅️" },
+    { target: "goron", label: "Raccourci vers la Cité Goron", type: "region", icon: "🌋" },
+    { target: "dominio", label: "Raccourci vers le Domaine Zora", type: "region", icon: "💧" }
   ],
   prado: [
-    { target: "bosque", label: "Adentrarse en: Templo del Bosque", type: "dungeon", icon: "🏰" },
-    { target: "perdido", label: "Regresar a Bosque Perdido", type: "exit", icon: "⬅️" }
+    { target: "bosque", label: "Entrer dans : Temple de la Forêt", type: "dungeon", icon: "🏰" },
+    { target: "perdido", label: "Retourner à la Forêt Perdue", type: "exit", icon: "⬅️" }
   ],
   bosque: [
-    { target: "prado", label: "Salir al Santuario del Bosque", type: "exit", icon: "⬅️" }
+    { target: "prado", label: "Retourner au Bois Sacré", type: "exit", icon: "⬅️" }
   ],
   rio: [
-    { target: "dominio", label: "Entrar a Región de los Zora", type: "region", icon: "💧" },
-    { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+    { target: "dominio", label: "Entrer dans le Domaine Zora", type: "region", icon: "💧" },
+    { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
   ],
   dominio: [
-    { target: "fuente", label: "Trono del Rey ➔ Fuente Zora", type: "region", icon: "🧊" },
-    { target: "rio", label: "Salir hacia Río Zora", type: "exit", icon: "⬅️" }
+    { target: "fuente", label: "Trône du Roi ➔ Fontaine Zora", type: "region", icon: "🧊" },
+    { target: "rio", label: "Retourner à la Rivière Zora", type: "exit", icon: "⬅️" }
   ],
   fuente: [
-    { target: "jabu", label: "Adentrarse en: Tripa de Jabu-Jabu", type: "dungeon", icon: "🐋" },
-    { target: "hielo", label: "Adentrarse en: Caverna de Hielo", type: "dungeon", icon: "❄️" },
-    { target: "dominio", label: "Regresar a Región de los Zora", type: "exit", icon: "⬅️" }
+    { target: "jabu", label: "Entrer dans : Ventre de Jabu-Jabu", type: "dungeon", icon: "🐋" },
+    { target: "hielo", label: "Entrer dans : Antre de glace", type: "dungeon", icon: "❄️" },
+    { target: "dominio", label: "Retourner au Domaine Zora", type: "exit", icon: "⬅️" }
   ],
   jabu: [
-    { target: "fuente", label: "Salir a Fuente Zora", type: "exit", icon: "⬅️" }
+    { target: "fuente", label: "Sortir vers la Fontaine Zora", type: "exit", icon: "⬅️" }
   ],
   hielo: [
-    { target: "fuente", label: "Salir a Fuente Zora", type: "exit", icon: "⬅️" }
+    { target: "fuente", label: "Sortir vers la Fontaine Zora", type: "exit", icon: "⬅️" }
   ],
   sendero: [
-    { target: "goron", label: "Entrar a Ciudad Goron", type: "region", icon: "🪨" },
-    { target: "dodongos", label: "Adentrarse en: Cueva de los Dodongos", type: "dungeon", icon: "🦎" },
-    { target: "crater", label: "Subir al Cráter de la Montaña", type: "region", icon: "🌋" },
-    { target: "kakariko", label: "Bajar a Aldea Kakariko", type: "exit", icon: "⬅️" }
+    { target: "goron", label: "Entrer dans la Cité Goron", type: "region", icon: "🪨" },
+    { target: "dodongos", label: "Entrer dans : Caverne Dodongo", type: "dungeon", icon: "🦎" },
+    { target: "crater", label: "Monter au Cratère du Mont du Péril", type: "region", icon: "🌋" },
+    { target: "kakariko", label: "Redescendre au Village Cocorico", type: "exit", icon: "⬅️" }
   ],
   goron: [
-    { target: "crater", label: "Acceso secreto al Cráter", type: "region", icon: "🌋" },
-    { target: "sendero", label: "Salir a Sendero de la Montaña", type: "exit", icon: "⬅️" }
+    { target: "crater", label: "Accès secret au Cratère", type: "region", icon: "🌋" },
+    { target: "sendero", label: "Sortir vers le Sentier de la Montagne", type: "exit", icon: "⬅️" }
   ],
   dodongos: [
-    { target: "sendero", label: "Salir al Sendero de la Montaña", type: "exit", icon: "⬅️" }
+    { target: "sendero", label: "Sortir vers le Sentier de la Montagne", type: "exit", icon: "⬅️" }
   ],
   crater: [
-    { target: "fuego", label: "Adentrarse en: Templo del Fuego", type: "dungeon", icon: "🔥" },
-    { target: "sendero", label: "Bajar a Sendero de la Montaña", type: "exit", icon: "⬅️" },
-    { target: "goron", label: "Bajar a Ciudad Goron", type: "exit", icon: "⬅️" }
+    { target: "fuego", label: "Entrer dans : Temple du Feu", type: "dungeon", icon: "🔥" },
+    { target: "sendero", label: "Redescendre au Sentier de la Montagne", type: "exit", icon: "⬅️" },
+    { target: "goron", label: "Redescendre à la Cité Goron", type: "exit", icon: "⬅️" }
   ],
   fuego: [
-    { target: "crater", label: "Salir al Cráter de la Montaña", type: "exit", icon: "⬅️" }
+    { target: "crater", label: "Sortir vers le Cratère du Mont du Péril", type: "exit", icon: "⬅️" }
   ],
   kakariko: [
-    { target: "pozo", label: "Descender a: Fondo del Pozo", type: "dungeon", icon: "🕳️" },
-    { target: "cementerio", label: "Entrar al Cementerio", type: "region", icon: "🪦" },
-    { target: "sendero", label: "Subir a Montaña de la Muerte", type: "region", icon: "🌋" },
-    { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+    { target: "pozo", label: "Descendre dans : Fond du Puits", type: "dungeon", icon: "🕳️" },
+    { target: "cementerio", label: "Entrer au Cimetière", type: "region", icon: "🪦" },
+    { target: "sendero", label: "Monter au Mont du Péril", type: "region", icon: "🌋" },
+    { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
   ],
   cementerio: [
-    { target: "sombra", label: "Adentrarse en: Templo de las Sombras", type: "dungeon", icon: "👁️" },
-    { target: "kakariko", label: "Regresar a Aldea Kakariko", type: "exit", icon: "⬅️" }
+    { target: "sombra", label: "Entrer dans : Temple de l'Ombre", type: "dungeon", icon: "👁️" },
+    { target: "kakariko", label: "Retourner au Village Cocorico", type: "exit", icon: "⬅️" }
   ],
   sombra: [
-    { target: "cementerio", label: "Salir al Cementerio", type: "exit", icon: "⬅️" }
+    { target: "cementerio", label: "Sortir vers le Cimetière", type: "exit", icon: "⬅️" }
   ],
   pozo: [
-    { target: "kakariko", label: "Subir a Aldea Kakariko", type: "exit", icon: "⬅️" }
+    { target: "kakariko", label: "Monter au Village Cocorico", type: "exit", icon: "⬅️" }
   ],
   lago: [
-    { target: "agua", label: "Sumergirse en: Templo del Agua", type: "dungeon", icon: "💧" },
-    { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+    { target: "agua", label: "Plonger dans : Temple de l'Eau", type: "dungeon", icon: "💧" },
+    { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
   ],
   agua: [
-    { target: "lago", label: "Emerger hacia Lago Hylia", type: "exit", icon: "⬅️" }
+    { target: "lago", label: "Émerger vers le Lac Hylia", type: "exit", icon: "⬅️" }
   ],
   ciudadela: [
-    { target: "castillo", label: "Subir al Castillo de Hyrule", type: "region", icon: "👑" },
-    { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+    { target: "castillo", label: "Monter au Château d'Hyrule", type: "region", icon: "👑" },
+    { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
   ],
   castillo: [
-    { target: "ciudadela", label: "Regresar a Ciudadela de Hyrule", type: "exit", icon: "⬅️" }
+    { target: "ciudadela", label: "Retourner à la Cité d'Hyrule", type: "exit", icon: "⬅️" }
   ],
   valle: [
-    { target: "fortaleza", label: "Cruzar hacia Fortaleza Gerudo", type: "region", icon: "🏰" },
-    { target: "llanura", label: "Salir a Llanura de Hyrule", type: "world", icon: "🌾" }
+    { target: "fortaleza", label: "Traverser vers la Forteresse Gerudo", type: "region", icon: "🏰" },
+    { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
   ],
   fortaleza: [
-    { target: "coloso", label: "Cruzar el Desierto hacia el Coloso", type: "region", icon: "🌪️" },
-    { target: "valle", label: "Regresar a Valle Gerudo", type: "exit", icon: "⬅️" }
+    { target: "coloso", label: "Traverser le désert vers le Colosse", type: "region", icon: "🌪️" },
+    { target: "valle", label: "Retourner à la Vallée Gerudo", type: "exit", icon: "⬅️" }
   ],
   coloso: [
-    { target: "espiritu", label: "Adentrarse en: Templo del Espíritu", type: "dungeon", icon: "🏛️" },
-    { target: "fortaleza", label: "Regresar a Fortaleza Gerudo", type: "exit", icon: "⬅️" }
+    { target: "espiritu", label: "Entrer dans : Temple de l'Esprit", type: "dungeon", icon: "🏛️" },
+    { target: "fortaleza", label: "Retourner à la Forteresse Gerudo", type: "exit", icon: "⬅️" }
   ],
   espiritu: [
-    { target: "coloso", label: "Salir al Coloso del Desierto", type: "exit", icon: "⬅️" }
+    { target: "coloso", label: "Sortir vers le Colosse du désert", type: "exit", icon: "⬅️" }
   ],
   llanura: [
-    { target: "lonlon", label: "Entrar al Rancho Lon Lon", type: "region", icon: "🐴" },
-    { target: "ciudadela", label: "Hacia Ciudadela de Hyrule", type: "region", icon: "🏰" },
-    { target: "kakariko", label: "Hacia Aldea Kakariko", type: "region", icon: "🏘️" },
-    { target: "rio", label: "Hacia Río Zora", type: "region", icon: "💧" },
-    { target: "kokiri", label: "Hacia Bosque Kokiri", type: "region", icon: "🌲" },
-    { target: "lago", label: "Hacia Lago Hylia", type: "region", icon: "⛵" },
-    { target: "valle", label: "Hacia Valle Gerudo", type: "region", icon: "🏜️" }
+    { target: "lonlon", label: "Entrer au Ranch Lon Lon", type: "region", icon: "🐴" },
+    { target: "ciudadela", label: "Vers la Cité d'Hyrule", type: "region", icon: "🏰" },
+    { target: "kakariko", label: "Vers le Village Cocorico", type: "region", icon: "🏘️" },
+    { target: "rio", label: "Vers la Rivière Zora", type: "region", icon: "💧" },
+    { target: "kokiri", label: "Vers la Forêt Kokiri", type: "region", icon: "🌲" },
+    { target: "lago", label: "Vers le Lac Hylia", type: "region", icon: "⛵" },
+    { target: "valle", label: "Vers la Vallée Gerudo", type: "region", icon: "🏜️" }
   ],
   lonlon: [
-    { target: "llanura", label: "Salir a Llanura de Hyrule", type: "exit", icon: "⬅️" }
+    { target: "llanura", label: "Sortir vers la Plaine d'Hyrule", type: "exit", icon: "⬅️" }
   ]
 };
 
 const FOG_ZONES = [
-  { region: "Oeste", name: "Desierto & Valle Gerudo", x: 19, y: 40, w: 32, h: 48 },
-  { region: "Lago", name: "Cuenca del Lago Hylia", x: 42, y: 82, w: 28, h: 32 }
+  { region: "Oeste", name: "Désert & Vallée Gerudo", x: 19, y: 40, w: 32, h: 48 },
+  { region: "Lago", name: "Bassin du Lac Hylia", x: 42, y: 82, w: 28, h: 32 }
 ];
 
 async function initDungeonDatabase() {
@@ -277,7 +277,7 @@ async function fetchGameStatus() {
     renderDashboard(data);
   } catch (err) {
     console.error("Sync error:", err);
-    document.getElementById("sync-text").textContent = "DESCONECTADO";
+    document.getElementById("sync-text").textContent = "DÉCONNECTÉ";
     document.querySelector(".status-pill").style.borderColor = "var(--danger)";
     document.querySelector(".pulse-dot").style.background = "var(--danger)";
   }
@@ -288,12 +288,12 @@ function renderDashboard(data) {
     currentLanInfo = data.network;
   }
   // Sync status
-  document.getElementById("sync-text").textContent = "SINCRONIZADO";
+  document.getElementById("sync-text").textContent = "SYNCHRONISÉ";
   document.querySelector(".status-pill").style.borderColor = "rgba(0, 255, 170, 0.3)";
   document.querySelector(".pulse-dot").style.background = "var(--success)";
 
   if (data.status === "NO_SAVE_FOUND") {
-    document.getElementById("current-location").textContent = "Partida no detectada";
+    document.getElementById("current-location").textContent = "Partie non détectée";
     document.getElementById("last-saved-time").textContent = "--";
     document.getElementById("inventory-grid").innerHTML = `<div class="loading-state">${data.message}</div>`;
     return;
@@ -313,13 +313,13 @@ function renderDashboard(data) {
   const ageBadge = document.getElementById("hero-age-badge");
   if (ageBadge) {
     const isAdult = (data.hero_age === "adult");
-    ageBadge.textContent = isAdult ? "🗡️ LINK ADULTO" : "🧒 LINK NIÑO";
+    ageBadge.textContent = isAdult ? "🗡️ LINK ADULTE" : "🧒 LINK ENFANT";
     ageBadge.classList.toggle("adult", isAdult);
   }
 
   const syncTag = document.getElementById("age-auto-sync-tag");
   if (syncTag && data.hero_age_label) {
-    syncTag.textContent = `👑 En juego: ${data.hero_age_label}`;
+    syncTag.textContent = `👑 En jeu : ${data.hero_age_label}`;
   }
 
   // Update Screenshot only if timestamp changed
@@ -409,7 +409,7 @@ function renderOverworldMap(mapData) {
         <div class="fog-zone-label">
           <span>🔒</span>
           <span>${fz.name}</span>
-          <span style="font-size: 0.6rem; color: #ff3366;">NIEBLA DE GUERRA</span>
+          <span style="font-size: 0.6rem; color: #ff3366;">BROUILLARD DE GUERRE</span>
         </div>
       `;
       fogLayer.appendChild(fogEl);
@@ -467,7 +467,7 @@ function renderOverworldMarkers(places) {
     // Counts tags
     let countsHtml = "";
     if (isClean) {
-      countsHtml = `<span class="poi-tag clean">✔ 100% LIMPIO</span>`;
+      countsHtml = `<span class="poi-tag clean">✔ 100% COMPLET</span>`;
     } else if (totAll > 0) {
       countsHtml = `
         <span class="poi-tag gs ${doneGs === totGs && totGs > 0 ? 'done' : ''}">🕷️ ${doneGs}/${totGs}</span>
@@ -492,8 +492,8 @@ function selectOverworldPlace(p) {
   isUserBrowsing = true;
   selectedPlaceId = p.id;
   document.getElementById("insp-name").textContent = p.name;
-  document.getElementById("insp-sub").textContent = `Región: ${p.region} // ${p.discovered ? 'DESCUBIERTA' : 'INEXPLORADA'}`;
-  document.getElementById("insp-desc").textContent = p.intro || "Zona cartografiada en el reino de Hyrule.";
+  document.getElementById("insp-sub").textContent = `Région : ${REGION_TITLES[p.region] || p.region} // ${p.discovered ? 'DÉCOUVERTE' : 'INEXPLORÉE'}`;
+  document.getElementById("insp-desc").textContent = p.intro || "Zone cartographiée du royaume d'Hyrule.";
   document.getElementById("insp-status-icon").textContent = REGION_ICONS[p.region] || "📍";
 
   // Compute what you have and what is missing in this place
@@ -517,22 +517,22 @@ function selectOverworldPlace(p) {
   const gsVal = document.getElementById("insp-gs-val");
   if (gsVal) gsVal.textContent = `${doneGs} / ${totGs}`;
   const gsRem = document.getElementById("insp-gs-rem");
-  if (gsRem) gsRem.textContent = missingGs === 0 ? "¡Todas!" : `Faltan ${missingGs}`;
+  if (gsRem) gsRem.textContent = missingGs === 0 ? "Toutes !" : `Il en manque ${missingGs}`;
 
   const heartVal = document.getElementById("insp-heart-val");
   if (heartVal) heartVal.textContent = `${doneHearts} / ${totHearts}`;
   const heartRem = document.getElementById("insp-heart-rem");
-  if (heartRem) heartRem.textContent = missingHearts === 0 ? "¡Todas!" : `Faltan ${missingHearts}`;
+  if (heartRem) heartRem.textContent = missingHearts === 0 ? "Tous !" : `Il en manque ${missingHearts}`;
 
   const fairyVal = document.getElementById("insp-fairy-val");
   if (fairyVal) fairyVal.textContent = `${doneFairies} / ${totFairies || (totFairies === 0 ? 0 : 1)}`;
   const fairyRem = document.getElementById("insp-fairy-rem");
-  if (fairyRem) fairyRem.textContent = missingFairies === 0 ? "¡Todas!" : `Faltan ${missingFairies}`;
+  if (fairyRem) fairyRem.textContent = missingFairies === 0 ? "Toutes !" : `Il en manque ${missingFairies}`;
 
   const btnOpen = document.getElementById("btn-open-dungeon");
   if (dungeonDatabase && dungeonDatabase[p.id] && dungeonDatabase[p.id].maps && dungeonDatabase[p.id].maps.length > 0) {
     btnOpen.style.display = "block";
-    btnOpen.textContent = `🏰 Ver Plano Detallado de ${p.name}`;
+    btnOpen.textContent = `🏰 Voir le plan détaillé : ${p.name}`;
   } else {
     btnOpen.style.display = "none";
   }
@@ -541,7 +541,7 @@ function selectOverworldPlace(p) {
   const isCurrent = currentMapData && currentMapData.hero_pin && currentMapData.hero_pin.place_id === p.id;
   const badgeEl = document.getElementById("insp-badge");
   if (badgeEl) {
-    badgeEl.textContent = isCurrent ? "👑 TÚ ESTÁS AQUÍ" : "ZONA SELECCIONADA";
+    badgeEl.textContent = isCurrent ? "👑 TU ES ICI" : "ZONE SÉLECTIONNÉE";
   }
 }
 
@@ -588,19 +588,19 @@ function buildZoneCardHtml(p, isCurrentView = false) {
   const pct = totAll > 0 ? Math.round((doneAll / totAll) * 100) : 100;
   const isClean = totAll > 0 && doneAll === totAll;
 
-  const subType = maps.length > 1 ? `Mazmorra (${maps.length} Plantas)` : (maps.length === 1 ? 'Plano de Zona' : 'Zona de Tránsito');
+  const subType = maps.length > 1 ? `Donjon (${maps.length} étages)` : (maps.length === 1 ? 'Plan de zone' : 'Zone de transit');
 
   let statusPill = "";
   if (isHeroHere) {
-    statusPill = `<span class="kingdom-pill hero-here">👑 TÚ ESTÁS AQUÍ</span>`;
+    statusPill = `<span class="kingdom-pill hero-here">👑 TU ES ICI</span>`;
   } else if (isCurrentView) {
-    statusPill = `<span class="kingdom-pill viewing-pill">📍 PLANO EN PANTALLA</span>`;
+    statusPill = `<span class="kingdom-pill viewing-pill">📍 PLAN AFFICHÉ</span>`;
   } else if (isClean) {
-    statusPill = `<span class="kingdom-pill clean">✔ LIMPIO</span>`;
+    statusPill = `<span class="kingdom-pill clean">✔ COMPLET</span>`;
   } else if (totAll > 0) {
-    statusPill = `<span class="kingdom-pill">⏳ FALTAN ${totAll - doneAll}</span>`;
+    statusPill = `<span class="kingdom-pill">⏳ IL EN MANQUE ${totAll - doneAll}</span>`;
   } else {
-    statusPill = `<span class="kingdom-pill">EXPLORADA</span>`;
+    statusPill = `<span class="kingdom-pill">EXPLORÉE</span>`;
   }
 
   let buttonHtml = "";
@@ -613,7 +613,7 @@ function buildZoneCardHtml(p, isCurrentView = false) {
   } else {
     buttonHtml = `
       <button class="kingdom-enter-btn" onclick="drillDownToPlace('${p.id}', event)">
-        ${pIcon} Adentrarse en Planos de ${p.name} ➔
+        ${pIcon} Explorer les plans : ${p.name} ➔
       </button>
     `;
   }
@@ -635,21 +635,21 @@ function buildZoneCardHtml(p, isCurrentView = false) {
         <div class="kingdom-prog-fill ${isClean ? 'clean' : ''}" style="width: ${pct}%;"></div>
       </div>
       <div class="kingdom-prog-label">
-        <span>Progreso: ${pct}%</span>
-        <span>${doneAll} / ${totAll} Conseguidos</span>
+        <span>Progression : ${pct}%</span>
+        <span>${doneAll} / ${totAll} Obtenus</span>
       </div>
 
       <div class="kingdom-stats-grid">
-        <div class="k-stat-col" title="Skulltulas Doradas">
+        <div class="k-stat-col" title="Skulltulas d'or">
           <span class="k-lbl">🕷️ SKULLTULAS</span>
           <strong class="k-val">${doneGs} / ${totGs}</strong>
         </div>
-        <div class="k-stat-col" title="Piezas de Corazón">
-          <span class="k-lbl">❤️ CORAZONES</span>
+        <div class="k-stat-col" title="Quarts de cœur">
+          <span class="k-lbl">❤️ CŒURS</span>
           <strong class="k-val">${doneHearts} / ${totHearts}</strong>
         </div>
-        <div class="k-stat-col" title="Grandes Hadas y Secretos">
-          <span class="k-lbl">✨ SECRETOS</span>
+        <div class="k-stat-col" title="Grandes Fées et secrets">
+          <span class="k-lbl">✨ SECRETS</span>
           <strong class="k-val">${doneSecrets} / ${totSecrets || 1}</strong>
         </div>
       </div>
@@ -669,7 +669,7 @@ function renderRegionPlansCards(regionKey, currentPlaceId) {
   const headerIcon = document.getElementById("region-plans-icon");
   const headerTitle = document.getElementById("region-plans-title");
   if (headerIcon) headerIcon.textContent = regIcon;
-  if (headerTitle) headerTitle.textContent = `PLANOS DE LA REGIÓN: ${regTitle.toUpperCase()}`;
+  if (headerTitle) headerTitle.textContent = `PLANS DE LA RÉGION : ${regTitle.toUpperCase()}`;
 
   const placesInReg = Object.values(dungeonDatabase).filter(p => p.region === regionKey);
   mount.innerHTML = placesInReg.map(p => buildZoneCardHtml(p, p.id === currentPlaceId)).join("");
@@ -693,12 +693,12 @@ function renderKingdomsGrid() {
         <div class="kingdom-focus-title">
           <span style="font-size: 1.6rem;">${regIcon}</span>
           <div>
-            <div style="font-size: 1.15rem; color: #fff;">PLANOS DE LA REGIÓN: ${regTitle.toUpperCase()}</div>
-            <div class="kingdom-focus-sub">${placesInReg.length} zonas y planos disponibles. Haz click en cualquier tarjeta para adentrarte:</div>
+            <div style="font-size: 1.15rem; color: #fff;">PLANS DE LA RÉGION : ${regTitle.toUpperCase()}</div>
+            <div class="kingdom-focus-sub">${placesInReg.length} zones et plans disponibles. Clique sur une carte pour y entrer :</div>
           </div>
         </div>
         <button class="back-to-hyrule-btn" onclick="filterPlaces('all')">
-          <span>⬅</span> Ver Todos los Reinos de Hyrule
+          <span>⬅</span> Voir tous les royaumes d'Hyrule
         </button>
       </div>
     `;
@@ -754,11 +754,11 @@ function renderKingdomsGrid() {
             <span class="kingdom-icon">${regIcon}</span>
             <div>
               <h4 class="kingdom-name">${regTitle}</h4>
-              <span class="kingdom-places-tag">${placesInReg.length} Zonas cartografiadas</span>
+              <span class="kingdom-places-tag">${placesInReg.length} zones cartographiées</span>
             </div>
           </div>
           <span class="kingdom-pill ${isClean ? 'clean' : ''}">
-            ${isClean ? '✔ LIMPIO' : `⏳ FALTAN ${regMissing}`}
+            ${isClean ? '✔ COMPLET' : `⏳ IL EN MANQUE ${regMissing}`}
           </span>
         </div>
 
@@ -766,30 +766,30 @@ function renderKingdomsGrid() {
           <div class="kingdom-prog-fill ${isClean ? 'clean' : ''}" style="width: ${regPct}%;"></div>
         </div>
         <div class="kingdom-prog-label">
-          <span>Progreso: ${regPct}%</span>
-          <span>${regDone} / ${regTotal} Descubiertos</span>
+          <span>Progression : ${regPct}%</span>
+          <span>${regDone} / ${regTotal} Découverts</span>
         </div>
 
         <div class="kingdom-stats-grid">
-          <div class="k-stat-col" title="Skulltulas Doradas">
+          <div class="k-stat-col" title="Skulltulas d'or">
             <span class="k-lbl">🕷️ SKULLTULAS</span>
             <strong class="k-val">${doneGs} / ${totGs}</strong>
-            <span class="k-sub">${totGs - doneGs > 0 ? `Faltan ${totGs - doneGs}` : '¡Todas!'}</span>
+            <span class="k-sub">${totGs - doneGs > 0 ? `Il en manque ${totGs - doneGs}` : 'Toutes !'}</span>
           </div>
-          <div class="k-stat-col" title="Piezas de Corazón">
-            <span class="k-lbl">❤️ CORAZONES</span>
+          <div class="k-stat-col" title="Quarts de cœur">
+            <span class="k-lbl">❤️ CŒURS</span>
             <strong class="k-val">${doneHearts} / ${totHearts}</strong>
-            <span class="k-sub">${totHearts - doneHearts > 0 ? `Faltan ${totHearts - doneHearts}` : '¡Todos!'}</span>
+            <span class="k-sub">${totHearts - doneHearts > 0 ? `Il en manque ${totHearts - doneHearts}` : 'Tous !'}</span>
           </div>
-          <div class="k-stat-col" title="Grandes Hadas y Secretos">
-            <span class="k-lbl">✨ SECRETOS</span>
+          <div class="k-stat-col" title="Grandes Fées et secrets">
+            <span class="k-lbl">✨ SECRETS</span>
             <strong class="k-val">${doneFairies} / ${totFairies}</strong>
-            <span class="k-sub">${totFairies - doneFairies > 0 ? `Faltan ${totFairies - doneFairies}` : (totFairies === 0 ? 'Sin registros' : '¡Todas!')}</span>
+            <span class="k-sub">${totFairies - doneFairies > 0 ? `Il en manque ${totFairies - doneFairies}` : (totFairies === 0 ? 'Aucun relevé' : 'Toutes !')}</span>
           </div>
         </div>
 
         <button class="kingdom-enter-btn" onclick="drillIntoKingdom('${regKey}', event)">
-          🏰 Ver Planos de ${regKey} (${placesInReg.length} zonas) ➔
+          🏰 Voir les plans : ${REGION_TITLES[regKey] || regKey} (${placesInReg.length} zones) ➔
         </button>
       </div>
     `;
@@ -878,7 +878,7 @@ function renderDungeonView(placeId, forcedFloor = null) {
   const regIcon = REGION_ICONS[regKey] || "📍";
 
   document.getElementById("dungeon-btn-label").textContent = place.name;
-  document.getElementById("map-header-title").textContent = `PLANO: ${place.name.toUpperCase()}`;
+  document.getElementById("map-header-title").textContent = `PLAN : ${place.name.toUpperCase()}`;
   document.getElementById("dungeon-hud-place").textContent = place.name.toUpperCase();
 
   // Determine active floor & active age
@@ -913,11 +913,11 @@ function renderDungeonView(placeId, forcedFloor = null) {
   const breadcrumbEl = document.getElementById("map-breadcrumbs");
   if (breadcrumbEl) {
     breadcrumbEl.innerHTML = `
-      <button class="crumb-btn" onclick="setMapMode('overworld')" title="Volver al mapa general de Hyrule">
+      <button class="crumb-btn" onclick="setMapMode('overworld')" title="Retour à la carte générale d'Hyrule">
         <span>🗺️</span> Hyrule
       </button>
       <span class="crumb-sep">›</span>
-      <button class="crumb-btn" onclick="drillIntoKingdom('${regKey}')" title="Ver reino ${regTitle}">
+      <button class="crumb-btn" onclick="drillIntoKingdom('${regKey}')" title="Voir le royaume : ${regTitle}">
         <span>${regIcon}</span> ${regTitle}
       </button>
       <span class="crumb-sep">›</span>
@@ -946,10 +946,10 @@ function renderDungeonView(placeId, forcedFloor = null) {
   const tabsBar = document.getElementById("floor-tabs-bar");
   if (maps.length === 0) {
     if (tabsBar) {
-      tabsBar.innerHTML = `<span style="color:var(--text-muted); font-size:0.8rem; padding:8px 14px;">Zona de nexo y tránsito sin plano interior. Selecciona un acceso arriba para adentrarte:</span>`;
+      tabsBar.innerHTML = `<span style="color:var(--text-muted); font-size:0.8rem; padding:8px 14px;">Zone de jonction et de transit sans plan intérieur. Sélectionne un accès ci-dessus pour y entrer :</span>`;
     }
     if (imgEl) imgEl.style.display = "none";
-    document.getElementById("dungeon-hud-floor").textContent = "ZONA DE TRÁNSITO";
+    document.getElementById("dungeon-hud-floor").textContent = "ZONE DE TRANSIT";
     const beacon = document.getElementById("dungeon-hero-beacon");
     if (beacon) beacon.style.display = "none";
     renderRegionPlansCards(regKey, placeId);
@@ -1080,7 +1080,7 @@ function renderDungeonChecklist(place, force = false) {
   const syncTag = document.getElementById("age-auto-sync-tag");
 
   const liveHeroAge = (currentMapData && currentMapData.hero_pin && currentMapData.hero_pin.hero_age) || "child";
-  const liveHeroLabel = (liveHeroAge === "adult") ? "Link Adulto" : "Link Niño";
+  const liveHeroLabel = (liveHeroAge === "adult") ? "Link Adulte" : "Link Enfant";
 
   if (btnChild) btnChild.classList.toggle("active", effectiveAge === "child" && userAgeOverride !== "all");
   if (btnAdult) btnAdult.classList.toggle("active", effectiveAge === "adult" && userAgeOverride !== "all");
@@ -1088,30 +1088,30 @@ function renderDungeonChecklist(place, force = false) {
 
   if (pillAge) {
     if (userAgeOverride === "all") {
-      pillAge.textContent = "🌐 AMBAS ÉPOCAS";
+      pillAge.textContent = "🌐 LES DEUX ÉPOQUES";
     } else {
-      pillAge.textContent = (effectiveAge === "adult") ? "🗡️ ÉPOCA: LINK ADULTO" : "🧒 ÉPOCA: LINK NIÑO";
+      pillAge.textContent = (effectiveAge === "adult") ? "🗡️ ÉPOQUE : LINK ADULTE" : "🧒 ÉPOQUE : LINK ENFANT";
     }
   }
 
   if (syncTag) {
-    syncTag.textContent = `👑 En juego: ${liveHeroLabel}`;
+    syncTag.textContent = `👑 En jeu : ${liveHeroLabel}`;
   }
 
   // Filter items matching effective age
   const visibleItems = (place.items || []).filter(it => isItemMatchingAge(it, effectiveAge));
   const totalCollectedInPlace = visibleItems.filter(it => collected.has(it.id)).length;
-  summaryEl.textContent = `${totalCollectedInPlace} / ${visibleItems.length} Conseguidos`;
+  summaryEl.textContent = `${totalCollectedInPlace} / ${visibleItems.length} Obtenus`;
 
   if (visibleItems.length === 0) {
-    const ageName = effectiveAge === 'child' ? 'Link Niño' : 'Link Adulto';
+    const ageName = effectiveAge === 'child' ? 'Link Enfant' : 'Link Adulte';
     const altAge = effectiveAge === 'child' ? 'adult' : 'child';
-    const altAgeName = altAge === 'adult' ? '🗡️ Link Adulto' : '🧒 Link Niño';
+    const altAgeName = altAge === 'adult' ? '🗡️ Link Adulte' : '🧒 Link Enfant';
     listEl.innerHTML = `
       <div class="loading-state" style="padding: 24px; text-align: center;">
-        No hay coleccionables alcanzables como <strong>${ageName}</strong> en esta zona.<br>
+        Aucun objet à collectionner accessible en tant que <strong>${ageName}</strong> dans cette zone.<br>
         <button class="age-toggle-btn" style="margin-top: 12px;" onclick="setAgeFilter('${altAge}')">
-          Cambiar a ${altAgeName} ➔
+          Passer à ${altAgeName} ➔
         </button>
       </div>
     `;
@@ -1143,9 +1143,9 @@ function renderDungeonChecklist(place, force = false) {
   listEl.innerHTML = visibleItems.map(it => {
     const icon = it.cat === "gs" ? "🕷️" : (it.cat === "heart" ? "❤️" : (it.cat === "fairy" ? "🧚" : "📦"));
     const isDone = collected.has(it.id);
-    const catLabel = it.cat === "gs" ? "Skulltula Dorada" : (it.cat === "heart" ? "Fragmento de Corazón" : "Secreto");
+    const catLabel = it.cat === "gs" ? "Skulltula d'or" : (it.cat === "heart" ? "Quart de cœur" : "Secret");
     const isExpanded = openedHints.has(`hint-${it.id}`);
-    const ageBadge = it.age === "child" ? "🧒 Niño" : (it.age === "adult" ? "🗡️ Adulto" : "🌐 Ambos");
+    const ageBadge = it.age === "child" ? "🧒 Enfant" : (it.age === "adult" ? "🗡️ Adulte" : "🌐 Les deux");
 
     return `
       <div class="checklist-item-card ${isDone ? 'collected' : ''}" id="card-${it.id}" onclick="jumpToItemFloor('${place.id}', '${it.map_id}', '${it.id}')">
@@ -1161,10 +1161,10 @@ function renderDungeonChecklist(place, force = false) {
           </div>
           <div class="item-sub-meta">
             <span style="font-size: 0.65rem; color: var(--text-muted);">${catLabel}</span>
-            ${it.night ? '<span style="font-size: 0.65rem; color: #a0c4ff;">🌙 Solo de noche</span>' : ''}
+            ${it.night ? '<span style="font-size: 0.65rem; color: #a0c4ff;">🌙 Uniquement la nuit</span>' : ''}
           </div>
           <button class="hint-trigger-btn ${isExpanded ? 'active' : ''}" onclick="toggleHint('hint-${it.id}', event)">
-            <span>🔮</span> ${isExpanded ? 'Ocultar Pista Sheikah' : 'Pista de la Piedra Sheikah'}
+            <span>🔮</span> ${isExpanded ? 'Masquer l\'indice Sheikah' : 'Indice de la Pierre Sheikah'}
           </button>
           <div class="collapsible-body ${isExpanded ? 'expanded' : ''}" id="hint-${it.id}">
             ${it.hint ? `<div class="item-hint-text">💡 ${it.hint}</div>` : ''}
@@ -1271,10 +1271,10 @@ function switchSection(secKey) {
 
 function renderInventory(items) {
   const gridEl = document.getElementById("inventory-grid");
-  document.getElementById("items-count-badge").textContent = `${items.length} Registros`;
+  document.getElementById("items-count-badge").textContent = `${items.length} enregistrements`;
 
   if (!items || items.length === 0) {
-    gridEl.innerHTML = `<div class="loading-state">Sin objetos clave registrados aún en este slot.</div>`;
+    gridEl.innerHTML = `<div class="loading-state">Aucun objet clé enregistré pour le moment dans cet emplacement.</div>`;
     return;
   }
 
@@ -1350,14 +1350,14 @@ function toggleHint(hintId, ev) {
     if (body) body.classList.remove("expanded");
     if (btn) {
       btn.classList.remove("active");
-      btn.innerHTML = `<span>🔮</span> Pista de la Piedra Sheikah`;
+      btn.innerHTML = `<span>🔮</span> Indice de la Pierre Sheikah`;
     }
   } else {
     openedHints.add(hintId);
     if (body) body.classList.add("expanded");
     if (btn) {
       btn.classList.add("active");
-      btn.innerHTML = `<span>🔮</span> Ocultar Pista Sheikah`;
+      btn.innerHTML = `<span>🔮</span> Masquer l'indice Sheikah`;
     }
   }
 }
@@ -1371,14 +1371,14 @@ function toggleMapPins() {
   const btnLabel = document.getElementById("toggle-pins-label");
   const btnIcon = document.getElementById("toggle-pins-icon");
   if (btnLabel && btnIcon) {
-    btnLabel.textContent = isMapPinsVisible ? "Ocultar Pines (Modo Explorador)" : "Mostrar Pines en el Plano";
+    btnLabel.textContent = isMapPinsVisible ? "Masquer les repères (mode explorateur)" : "Afficher les repères sur le plan";
     btnIcon.textContent = isMapPinsVisible ? "🙈" : "👁️";
   }
 
   // Also sync theater pins indicator if present
   const tLabel = document.getElementById("theater-pins-label");
   const tIcon = document.getElementById("theater-pins-icon");
-  if (tLabel) tLabel.textContent = isMapPinsVisible ? "Ocultar Pines" : "Ver Pines";
+  if (tLabel) tLabel.textContent = isMapPinsVisible ? "Masquer les repères" : "Voir les repères";
   if (tIcon) tIcon.textContent = isMapPinsVisible ? "🙈" : "👁️";
 }
 
@@ -1448,7 +1448,7 @@ function syncTheaterHeader() {
     const tLabel = document.getElementById("theater-pins-label");
     if (tIcon && tLabel) {
       tIcon.textContent = isMapPinsVisible ? "🙈" : "👁️";
-      tLabel.textContent = isMapPinsVisible ? "Ocultar Pines" : "Ver Pines";
+      tLabel.textContent = isMapPinsVisible ? "Masquer les repères" : "Voir les repères";
     }
   } else if (currentMapMode === "overworld") {
     // Overworld global telemetry for theater header
@@ -1535,10 +1535,10 @@ async function manualReloadData() {
         renderOverworldMap(currentMapData);
       }
     }
-    showToastNotification("✨ Telemetría y mapas actualizados");
+    showToastNotification("✨ Télémétrie et cartes mises à jour");
   } catch (err) {
     console.error("Error manual reloading:", err);
-    showToastNotification("⚠️ Error al recargar telemetría");
+    showToastNotification("⚠️ Erreur lors du rechargement de la télémétrie");
   } finally {
     setTimeout(() => {
       btns.forEach(b => b.classList.remove("is-refreshing"));
@@ -1578,7 +1578,7 @@ async function openConfigModal() {
       if (input) input.value = data.nx2navi_save_path || "";
       const hint = document.getElementById("cfg-detected-hint");
       if (hint) {
-        hint.textContent = `Detección automática: ${data.detected_default} (${data.active_exists ? 'ACTIVA' : 'NO DETECTADA'})`;
+        hint.textContent = `Détection automatique : ${data.detected_default} (${data.active_exists ? 'ACTIVE' : 'NON DÉTECTÉE'})`;
       }
     }
   } catch (err) {
@@ -1606,7 +1606,7 @@ async function saveConfigPath() {
       fetchGameStatus();
     }
   } catch (err) {
-    alert("Error guardando la ruta: " + err);
+    alert("Erreur lors de l'enregistrement du chemin : " + err);
   }
 }
 
@@ -1623,7 +1623,7 @@ async function resetConfigDefault() {
       fetchGameStatus();
     }
   } catch (err) {
-    alert("Error restableciendo: " + err);
+    alert("Erreur lors de la réinitialisation : " + err);
   }
 }
 
@@ -1684,7 +1684,7 @@ async function copyLanUrl(type) {
     await navigator.clipboard.writeText(url);
     if (btn) {
       const orig = btn.innerHTML;
-      btn.innerHTML = "✅ ¡Copiado!";
+      btn.innerHTML = "✅ Copié !";
       btn.style.color = "#00ffaa";
       setTimeout(() => {
         btn.innerHTML = orig;
@@ -1692,7 +1692,7 @@ async function copyLanUrl(type) {
       }, 2000);
     }
   } catch (e) {
-    prompt("Copia este enlace para tu móvil:", url);
+    prompt("Copie ce lien pour ton mobile :", url);
   }
 }
 
@@ -2041,7 +2041,7 @@ function dispatchTelemetry(data) {
     const cIcon = closest.cat === "gs" ? "🕷️" : (closest.cat === "heart" ? "❤️" : (closest.cat === "fairy" ? "🧚" : "✨"));
     if (targetPill) {
       targetPill.style.display = "inline-flex";
-      targetPill.innerHTML = `<span style="color:#ffcc00; font-weight:bold; margin-right:5px;">🎯 ${cIcon} CERCA:</span> <span style="color:#fff; font-weight:600;">${closest.name}</span> <span style="color:#aaa; font-size:10px; margin-left:6px;">(${closest.dist_pct}%)</span>`;
+      targetPill.innerHTML = `<span style="color:#ffcc00; font-weight:bold; margin-right:5px;">🎯 ${cIcon} À PROXIMITÉ :</span> <span style="color:#fff; font-weight:600;">${closest.name}</span> <span style="color:#aaa; font-size:10px; margin-left:6px;">(${closest.dist_pct}%)</span>`;
     }
     document.querySelectorAll(".dungeon-item-card").forEach(c => {
       c.classList.toggle("nearby-target-pulse", c.getAttribute("data-id") === closest.id);

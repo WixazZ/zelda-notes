@@ -141,6 +141,7 @@ LOCATION_MAPPING = {
 }
 # Map names as Hookshot reports them (control bridge "status".map) that the table above does not spell the same way
 LOCATION_MAPPING["lostwood"] = LOCATION_MAPPING["lostwoods"]
+LOCATION_MAPPING["dodongocavern"] = LOCATION_MAPPING["dodongoscavern"]
 LOCATION_MAPPING["zoradomain"] = LOCATION_MAPPING["zorasdomain"]
 LOCATION_MAPPING["ganoncastle"] = LOCATION_MAPPING["hyrulecastle"]
 

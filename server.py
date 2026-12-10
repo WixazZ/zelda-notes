@@ -130,6 +130,7 @@ LOCATION_MAPPING = {
     "watertemple": ("agua", "Temple de l'Eau", 40.5, 91.0, "Lago", "PB", 50.0, 50.0),
     "gerudovalley": ("valle", "Vallée Gerudo", 22.3, 56.2, "Oeste", "principal", 50.0, 50.0),
     "gerudofortress": ("fortaleza", "Forteresse Gerudo", 20.7, 40.8, "Oeste", "principal", 50.0, 50.0),
+    "hountedwasteland": ("desierto", "Désert Hanté", 15.5, 34.7, "Oeste", None, 50.0, 50.0),   # (the game's own spelling)
     "hauntedwasteland": ("desierto", "Désert Hanté", 15.5, 34.7, "Oeste", None, 50.0, 50.0),
     "colossus": ("coloso", "Colosse du désert", 23.1, 28.7, "Oeste", "principal", 50.0, 50.0),
     "spirittemple": ("espiritu", "Temple de l'Esprit", 15.6, 24.0, "Oeste", "PB", 50.0, 50.0),
@@ -138,6 +139,10 @@ LOCATION_MAPPING = {
     "shadowtemple": ("sombra", "Temple de l'Ombre", 80.1, 31.8, "Kakariko", "S1", 50.0, 50.0),
     "icecavern": ("hielo", "Antre de glace", 86.4, 45.4, "Zora", "principal", 50.0, 50.0)
 }
+# Map names as Hookshot reports them (control bridge "status".map) that the table above does not spell the same way
+LOCATION_MAPPING["lostwood"] = LOCATION_MAPPING["lostwoods"]
+LOCATION_MAPPING["zoradomain"] = LOCATION_MAPPING["zorasdomain"]
+LOCATION_MAPPING["ganoncastle"] = LOCATION_MAPPING["hyrulecastle"]
 
 PLACES_DATA_PATH = os.path.join(STATIC_DIR, "places_data.json")
 try:

@@ -1,23 +1,36 @@
 """Live tracker for Linux, on top of Hookshot's control bridge.
 
-The Windows tracker (live_tracker.py) reads ocarina.exe with ReadProcessMemory. On Linux there is no such process
-to open, so this one asks the game itself: Hookshot serves read-only reads of its guest memory over its control
-bridge (a local Unix socket, no network) when it is started with:
+The Windows tracker (live_tracker.py) reads ocarina.exe with ReadProcessMemory. Hookshot has no such process to open,
+and its guest memory is laid out differently, so this one asks the game itself: Hookshot serves read-only reads of its
+guest memory over its control bridge (a local Unix socket, no network) when it is started with
 
-    HOS_CONTROL=<socket path>  HOS_CONTROL_MEM=ro
+    HOS_CONTROL=<socket path>  HOS_CONTROL_MEM=ro        (./play-connected does exactly that)
 
-`./play-connected` does exactly that. Nothing is ever written to the game (ro: reads only). The pointer chains and
-GameData layout are the ones of live_tracker.py, so everything else (map pin, floors, time of day...) is shared.
+Nothing is ever written to the game. How Link is found (see host/hos_main.c of Hookshot, hos_oot_is_player and
+hos_oot_lift_player):
+  - the player object P has vtable 0x84b6c460 at +0 and a resource record at +16 whose +88 spells "Player";
+  - its actor is at [P + 0x1d68] (the movement component, P + 0x1d50, points back at it at +24) and has vtable 0x84b45e18;
+  - Link's position is three float32 at actor + 796.
+P lives in the guest heap and has no static pointer to it, so it is found once by scanning the heap (about a minute,
+in the background, around the last known place first) and checked on every read; a new scan starts if it moves.
+The map name and the age come from the bridge's status.
 """
 import json
 import os
-import re
 import socket
 import struct
 import threading
 import time
 
 from live_tracker import LiveTracker
+
+PLAYER_VTABLE = 0x84b6c460
+ACTOR_VTABLE = 0x84b45e18
+HEAP_BASE = 0x1000000000
+HEAP_SCAN_END = 0x1200000000
+HINT = 0x1051426e28                    # where P was seen on the machine this was written on
+CHUNK = 0x100000
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "zelda-notes", "player.json")
 
 
 def default_socket():
@@ -35,18 +48,21 @@ class BridgeError(Exception):
 class BridgeTracker(LiveTracker):
     def __init__(self):
         super().__init__()
-        self.handle = None            # (unused: there is no process handle here)
+        self.handle = None
         self.sock_path = default_socket()
         self.sock = None
         self.pending = b""
         self.next_id = 0
         self.lock = threading.RLock()
         self.last_try = 0.0
-        self.mem_ok = None            # None: not tried, True: reads work, False: bridge up but memory is off
+        self.mem_ok = None            # None: not tried, True: reads work, False: memory is off
         self.reason = "le jeu n'est pas lance avec le bridge (voir ./play-connected)"
         self.status = {}
         self.status_at = 0.0
-        self.cache = {}               # name -> (time, value)
+        self.player = self._load_cache()     # P, or 0
+        self.scanning = False
+        self.scan_info = ""
+        self.coords_cache = (0.0, None)
 
     # ---- bridge client ----------------------------------------------------------------------------------------
     def _close(self):
@@ -77,7 +93,6 @@ class BridgeTracker(LiveTracker):
         return True
 
     def _call(self, cmd, timeout=1.5, **args):
-        """One request/reply. Raises BridgeError (and drops the connection) when the game does not answer."""
         with self.lock:
             if not self.sock and not self._connect():
                 raise BridgeError(self.reason)
@@ -92,9 +107,9 @@ class BridgeTracker(LiveTracker):
                     while b"\n" not in self.pending:
                         left = deadline - time.monotonic()
                         if left <= 0:
-                            raise socket.timeout()
+                            raise socket.timeout("timeout")
                         self.sock.settimeout(left)
-                        chunk = self.sock.recv(1 << 20)
+                        chunk = self.sock.recv(1 << 21)
                         if not chunk:
                             raise OSError("closed")
                         self.pending += chunk
@@ -126,27 +141,99 @@ class BridgeTracker(LiveTracker):
         except ValueError:
             return b""
 
-    # ---- LiveTracker's primitives -----------------------------------------------------------------------------
-    def read_mem_bytes(self, addr, length):
-        return self.mem(addr, length)
-
-    def read_ptr(self, addr):
+    def u64(self, addr):
         raw = self.mem(addr, 8)
         return struct.unpack("<Q", raw)[0] if len(raw) == 8 else 0
 
-    def read_u32(self, addr):
-        raw = self.mem(addr, 4)
-        return struct.unpack("<I", raw)[0] if len(raw) == 4 else 0
+    # ---- finding and reading Link -----------------------------------------------------------------------------
+    @staticmethod
+    def _load_cache():
+        try:
+            with open(CACHE) as f:
+                return int(json.load(f).get("player", 0))
+        except (OSError, ValueError, AttributeError):
+            return 0
 
-    def read_u16(self, addr):
-        raw = self.mem(addr, 2)
-        return struct.unpack("<H", raw)[0] if len(raw) == 2 else 0
+    def _save_cache(self):
+        try:
+            os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+            with open(CACHE, "w") as f:
+                json.dump({"player": self.player}, f)
+        except OSError:
+            pass
 
+    def _is_player(self, p):
+        head = self.mem(p, 24)
+        if len(head) != 24 or struct.unpack("<Q", head[:8])[0] != PLAYER_VTABLE:
+            return False
+        res = struct.unpack("<Q", head[16:24])[0]
+        return bool(res) and self.mem(res + 88, 6) == b"Player"
+
+    def _actor_of(self, p):
+        actor = self.u64(p + 0x1d68)
+        if actor and self.u64(actor) == ACTOR_VTABLE and self.u64(p + 0x1d50 + 24) == actor:
+            return actor
+        return 0
+
+    def _scan_range(self, lo, hi):
+        sig = struct.pack("<Q", PLAYER_VTABLE)
+        a = lo
+        while a < hi:
+            if self.status.get("state") != "play":
+                return 0
+            data = self.mem(a, CHUNK)
+            if data:
+                i = data.find(sig)
+                while i != -1:
+                    if i % 8 == 0 and self._is_player(a + i) and self._actor_of(a + i):
+                        return a + i
+                    i = data.find(sig, i + 1)
+            a += CHUNK
+        return 0
+
+    def _scan(self):
+        try:
+            self.scan_info = "recherche de Link en memoire..."
+            near = self.player or HINT
+            found = self._scan_range(max(HEAP_BASE, near - 0x8000000) & ~(CHUNK - 1), near + 0x8000000)
+            if not found:
+                found = self._scan_range(HEAP_BASE, HEAP_SCAN_END)
+            if found:
+                self.player = found
+                self._save_cache()
+        finally:
+            self.scanning = False
+            self.scan_info = ""
+
+    def _start_scan(self):
+        with self.lock:
+            if self.scanning:
+                return
+            self.scanning = True
+        threading.Thread(target=self._scan, daemon=True).start()
+
+    def get_player_coords(self):
+        """(x, y, z) of Link, or None while he is being looked for."""
+        p = self.player
+        if p:
+            actor = self._actor_of(p)
+            if actor:
+                raw = self.mem(actor + 796, 12)
+                if len(raw) == 12:
+                    x, y, z = struct.unpack("<fff", raw)
+                    if not any(v != v or abs(v) > 100000.0 for v in (x, y, z)):
+                        return (x, y, z)
+            if self.mem_ok is not False and self.status.get("state") == "play" and not self._is_player(p):
+                self.player = 0
+        if self.mem_ok is not False:
+            self._start_scan()
+        return None
+
+    # ---- LiveTracker's interface ------------------------------------------------------------------------------
     def ensure_process(self):
-        """True when the game is up with its bridge and memory reads are allowed."""
         with self.lock:
             now = time.monotonic()
-            if self.sock and now - self.status_at < 1.0 and self.status:
+            if self.sock and now - self.status_at < 0.5 and self.status:
                 return self.mem_ok is not False
             try:
                 st = self._call("status", 1.5)
@@ -155,7 +242,7 @@ class BridgeTracker(LiveTracker):
                 return False
             self.status, self.status_at = st, now
             if self.mem_ok is None:
-                self.mem(0x7004E371D0, 8)    # (probe: tells whether HOS_CONTROL_MEM is on)
+                self.mem(HEAP_BASE, 8)    # (probe: tells whether HOS_CONTROL_MEM is on)
             if self.mem_ok is False:
                 return False
             self.reason = "ok"
@@ -164,113 +251,51 @@ class BridgeTracker(LiveTracker):
     def close(self):
         self._close()
 
-    def validate_actor(self, addr):
-        raw = self.mem(addr, 12)
-        if len(raw) != 12:
-            return None
-        x, y, z = struct.unpack("<fff", raw)
-        if any(v != v or abs(v) > 10000.0 for v in (x, y, z)) or (x == 0.0 and y == 0.0 and z == 0.0):
-            return None
-        return (x, y, z)
-
-    def scan_for_actor(self):
-        return None   # (the Windows version walks the process' regions: there is no such walk over the bridge)
-
-    def _cached(self, name, ttl, fn):
-        now = time.monotonic()
-        hit = self.cache.get(name)
-        if hit and now - hit[0] < ttl:
-            return hit[1]
-        val = fn()
-        self.cache[name] = (now, val)
-        return val
-
-    def read_time_from_memory(self):
-        p_root = self.read_ptr(0x7004C7E890)
-        if p_root:
-            p_stage2 = self.read_ptr(p_root)
-            if p_stage2:
-                val = self.read_u16(p_stage2 + 0x2)
-                if val:
-                    return val
-        if self.time_hash_addr:
-            raw = self.mem(self.time_hash_addr, 8)
-            if len(raw) == 8 and raw[:4] == self.time_hash_key:
-                return struct.unpack("<I", raw[4:8])[0] & 0xFFFF
-            self.time_hash_addr = None
-        return None
-
     def read_scene_name(self):
-        name = super().read_scene_name()
-        if name:
-            return name
-        return (self.status.get("map") or "") if self.status else ""
-
-    def _gamedata(self):
-        def load():
-            raw = self.mem(0x191a1f000, 0x20000)
-            return raw
-        return self._cached("gamedata", 1.0, load)
+        return self.status.get("map") or ""
 
     def read_live_inventory(self):
-        def load():
-            raw = self.mem(0x13B3F0000, 0x2000)
-            toks = set(m.group(0).decode("latin1") for m in re.finditer(rb"(?:Weapon_|Item_|Get_)[A-Za-z0-9_]+", raw))
-            alias = {"Item_DekuNut": "Item_Nut"}
-            return [{"raw": t, "id": alias.get(t, t)} for t in toks]
-        return self._cached("inventory", 1.0, load)
+        return []     # (the save files carry the inventory)
 
     def read_hero_vitals(self):
-        vitals = {"skulls": 0}
-        raw = self._gamedata()
-        for key in (0x3874fcc4, 0x7d59d22a):
-            idx = raw.find(struct.pack("<I", key))
-            if idx != -1 and idx + 8 <= len(raw):
-                vitals["skulls"] = struct.unpack("<I", raw[idx + 4:idx + 8])[0]
-                break
-        return vitals
+        return {"skulls": 0}
 
     def read_live_progress(self):
-        if not self.ensure_process():
-            return None
+        return None   # (idem: GameData comes from the save files)
 
-        def load():
-            raw = self._gamedata()
-            entries = {}
-            for i in range(0, min(len(raw) - 8, 0x20000), 8):
-                k, v = struct.unpack("<II", raw[i:i + 8])
-                if v != 0 and k != 0:
-                    entries[k] = v
-            txt = self.mem(0x1b6640000, 0x10000)
-            found = set(s.decode("latin1", "ignore") for s in re.findall(rb"[A-Za-z0-9_-]{4,}", txt))
-            return {"entries": entries, "found_keys": found,
-                    "gs_count": entries.get(0x3874fcc4, entries.get(0x7d59d22a, 0)),
-                    "total_unique_flags": len(entries)}
-        return self._cached("progress", 2.0, load)
+    def read_time_from_memory(self):
+        return None
+
+    def scan_for_actor(self):
+        return None
 
     def read_live_coords(self):
-        return self._cached("coords", 0.08, self._live_coords)
+        now = time.monotonic()
+        if now - self.coords_cache[0] < 0.08 and self.coords_cache[1] is not None:
+            return self.coords_cache[1]
+        res = self._live_coords()
+        self.coords_cache = (now, res)
+        return res
 
     def _live_coords(self):
         t0 = time.perf_counter()
         if not self.ensure_process():
             return {"online": False, "reason": self.reason}
-        if self.status.get("state") not in ("play", None) and self.status.get("state") != "play":
-            return {"online": False, "reason": "le jeu est en %s" % self.status.get("state", "?"),
-                    "scene_name": self.status.get("map") or ""}
+        state = self.status.get("state")
+        if state != "play":
+            return {"online": False, "reason": "le jeu est en %s" % state, "scene_name": self.status.get("map") or ""}
         coords = self.get_player_coords()
         dt_us = (time.perf_counter() - t0) * 1_000_000
         if not coords:
-            if self.last_coords:
+            if self.last_coords and not self.scanning:
                 coords = self.last_coords
             else:
-                return {"online": False, "reason": "coordonnees de Link introuvables (chargement ?)",
-                        "read_us": round(dt_us, 1)}
+                return {"online": False, "reason": self.scan_info or "position de Link introuvable",
+                        "scene_name": self.status.get("map") or "", "read_us": round(dt_us, 1)}
         self.last_coords = coords
         x, y, z = coords
         return {"online": True, "x": round(x, 2), "y": round(y, 2), "z": round(z, 2),
-                "scene_name": self._cached("scene", 0.5, self.read_scene_name),
-                "live_inventory": self.read_live_inventory(), "hero_vitals": self.read_hero_vitals(),
+                "scene_name": self.read_scene_name(), "live_inventory": [], "hero_vitals": {"skulls": 0},
                 "read_us": round(dt_us, 1)}
 
 

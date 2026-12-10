@@ -1,6 +1,13 @@
-> **Linux fork.** Runs on Linux against Hookshot: `./zelda-notes` then open http://127.0.0.1:8080. Saves are auto-detected in
-> `~/.local/share/hookshot/save` (override from the UI). The server listens on localhost only; set `ZN_HOST=0.0.0.0` for
-> phone/LAN access. The live RAM tracker is Windows-only, so on Linux the map follows your save files (no live position).
+> **Fork Linux + français.** Interface et textes traduits en français. Fonctionne sous Linux avec Hookshot :
+> 1. `./play-connected` lance Hookshot avec son bridge de contrôle et la lecture mémoire en lecture seule
+>    (`HOS_CONTROL` + `HOS_CONTROL_MEM=ro`) ;
+> 2. `./zelda-notes` lance l'app, puis ouvre http://127.0.0.1:8080.
+>
+> Les sauvegardes sont détectées dans `~/.local/share/hookshot/save`. Le suivi en direct (position de Link, carte,
+> lieu) passe par le bridge de Hookshot (`live_tracker_linux.py`) : rien n'est jamais écrit dans le jeu. Au premier
+> lancement il cherche Link dans la mémoire du jeu (jusqu'à ~1 min en arrière-plan), puis retient l'endroit
+> (`~/.cache/zelda-notes/player.json`). L'inventaire et la progression viennent des sauvegardes, pas de la mémoire.
+> Le serveur n'écoute qu'en local ; `ZN_HOST=0.0.0.0` ouvre l'accès au réseau (téléphone, QR code).
 
 # 🗡️ Zelda Notes — Purah Pad Companion OS
 

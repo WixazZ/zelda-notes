@@ -3193,3 +3193,7 @@ body.in-theater-mode {
   }
 }
 
+
+/* the "TU ES ICI" card and arrow added nothing: only the eye marks the position */
+.hero-beacon .beacon-hud-card,
+.hero-beacon .beacon-arrow { display: none !important; }

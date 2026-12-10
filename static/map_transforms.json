@@ -88,10 +88,10 @@
         ]
       },
       "1F": {
-        "scale_x": 0.4995,
-        "offset_x": 32.71,
-        "scale_z": 0.4874,
-        "offset_z": 56.93,
+        "scale_x": 0.5061,
+        "offset_x": 35.809,
+        "scale_z": 0.5427,
+        "offset_z": 67.398,
         "y_range": [
           -52.5,
           62.6
@@ -137,10 +137,10 @@
           -100,
           85
         ],
-        "scale_x": 1.01,
-        "offset_x": 48.3,
-        "scale_z": 1.32,
-        "offset_z": 131.2
+        "scale_x": 1.1236,
+        "offset_x": 53.383,
+        "scale_z": 1.2794,
+        "offset_z": 138.875
       }
     }
   },
@@ -453,10 +453,10 @@
     },
     "floors": {
       "S1": {
-        "scale_x": 0.9221,
-        "offset_x": 60.3,
-        "scale_z": 0.5155,
-        "offset_z": 59.06,
+        "scale_x": 0.8306,
+        "offset_x": 61.638,
+        "scale_z": 0.5552,
+        "offset_z": 63.574,
         "y_range": [
           107.1,
           187.4

@@ -279,6 +279,7 @@ async function fetchGameStatus() {
       data.collected_item_ids.forEach(id => serverCollectedIds.add(id));
     }
     renderDashboard(data);
+    autoValidateCollected(data);
   } catch (err) {
     console.error("Sync error:", err);
     document.getElementById("sync-text").textContent = "DÉCONNECTÉ";
@@ -1945,9 +1946,68 @@ function updateHeroVitalsDisplay(v) {
 }
 
 // Reactive Consumer / Dispatcher (Kafka-style listener)
+// ---- Automatic validation: a new Gold Skulltula in the save = the nearest one of the place Link was in ----
+const heroTrail = [];   // { t (s), place, floor, x, y, age } kept for the last 20 minutes
+
+function recordHeroPos(data) {
+  const ev = (data && data.events) || {};
+  const sc = ev.scene || {}, pos = ev.position || {};
+  if (!sc.place_id || pos.dungeon_x == null) return;
+  const t = Date.now() / 1000;
+  const last = heroTrail[heroTrail.length - 1];
+  if (last && t - last.t < 1) return;
+  heroTrail.push({ t, place: sc.place_id, floor: sc.floor, x: pos.dungeon_x, y: pos.dungeon_y, age: sc.hero_age });
+  while (heroTrail.length && t - heroTrail[0].t > 1200) heroTrail.shift();
+}
+
+function autoValidateCollected(data) {
+  if (!data || data.gs_token_count == null || !data.slot) return;
+  const key = "zelda_notes_gs_" + data.slot;
+  const now = Number(data.gs_token_count);
+  const prevRaw = localStorage.getItem(key);
+  localStorage.setItem(key, String(now));
+  if (prevRaw === null || now <= Number(prevRaw)) return;   // first look at this slot, or nothing new
+  let gained = now - Number(prevRaw);
+  // where Link was when the game saved (the save's time), else where he is
+  const saveT = data.last_saved_timestamp || (Date.now() / 1000);
+  let at = null;
+  for (const h of heroTrail) if (!at || Math.abs(h.t - saveT) < Math.abs(at.t - saveT)) at = h;
+  if (!at) return;
+  const done = getCollectedItems();
+  const marked = [];
+  while (gained-- > 0) {
+    const place = dungeonDatabase[at.place];
+    if (!place) break;
+    let best = null;
+    for (const it of place.items || []) {
+      if (it.cat !== "gs" || done.has(it.id)) continue;
+      if (it.age && it.age !== "both" && at.age && it.age !== at.age) continue;
+      const sameMap = !it.map_id || !at.floor || it.map_id === at.floor;
+      const d = Math.hypot((it.x || 0) - at.x, (it.y || 0) - at.y) + (sameMap ? 0 : 60);
+      if (!best || d < best.d) best = { it, d };
+    }
+    if (!best) break;
+    done.add(best.it.id);
+    marked.push(best.it);
+  }
+  if (!marked.length) return;
+  let local = [];
+  try { local = JSON.parse(localStorage.getItem("zelda_notes_collected") || "[]"); } catch (e) {}
+  let unc = [];
+  try { unc = JSON.parse(localStorage.getItem("zelda_notes_uncollected") || "[]"); } catch (e) {}
+  marked.forEach(it => { if (!local.includes(it.id)) local.push(it.id); unc = unc.filter(x => x !== it.id); });
+  localStorage.setItem("zelda_notes_collected", JSON.stringify(local));
+  localStorage.setItem("zelda_notes_uncollected", JSON.stringify(unc));
+  showToastNotification("✔ Skulltula validée : " + marked.map(it => it.name).join(", "));
+  renderDungeonView(selectedPlaceId);
+  if (currentMapData && currentMapData.places) renderOverworldMarkers(currentMapData.places);
+  renderKingdomsGrid();
+}
+
 function dispatchTelemetry(data) {
   if (!data || !data.online || !data.in_game) return;
   isLiveTracking = true;
+  recordHeroPos(data);
 
   const events = data.events || {};
 

@@ -127,10 +127,14 @@ const REGION_PRIMARY_PLACES = {
   Centro: "llanura"
 };
 
+// Floor / map ids as the data files name them (Spanish ids) -> what is shown
+const MAP_LABELS = { principal: "Principal", nino: "Enfant", adulto: "Adulte" };
+function mapLabel(id) { return id ? (MAP_LABELS[id] || id) : "Zone"; }
+
 const PLACE_CONNECTIONS = {
   kokiri: [
     { target: "deku", label: "Entrer dans : Arbre Mojo", type: "dungeon", icon: "🌳" },
-    { target: "perdido", label: "Camino a Bosque Perdido", type: "region", icon: "🌲" },
+    { target: "perdido", label: "Chemin vers la Forêt Perdue", type: "region", icon: "🌲" },
     { target: "llanura", label: "Sortie vers la Plaine d'Hyrule", type: "world", icon: "🌾" }
   ],
   deku: [
@@ -1156,7 +1160,7 @@ function renderDungeonChecklist(place, force = false) {
         <div class="item-content">
           <div class="item-name-row">
             <span class="item-name-text">${it.name}</span>
-            <span class="item-floor-badge">${it.map_id || 'Zona'}</span>
+            <span class="item-floor-badge">${mapLabel(it.map_id)}</span>
             <span class="item-floor-badge" style="color: ${it.age === 'child' ? '#00ffaa' : (it.age === 'adult' ? '#00fff2' : '#ffd700')}">${ageBadge}</span>
           </div>
           <div class="item-sub-meta">

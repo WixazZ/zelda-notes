@@ -2,11 +2,11 @@
   "deku": {
     "place_id": "deku",
     "scene_name": "InsideTheDekuTree",
-    "name": "Gran Árbol Deku",
+    "name": "Arbre Mojo",
     "bounds_3d": {
       "min_x": -83.395,
       "max_x": 44.805,
-      "min_y": 40.0,
+      "min_y": 40,
       "max_y": 139.779,
       "min_z": -20.18,
       "max_z": 90.797
@@ -48,7 +48,7 @@
         "scale_z": 1.6494,
         "offset_z": 23.89,
         "y_range": [
-          60.0,
+          60,
           79.9
         ]
       },
@@ -58,8 +58,8 @@
         "scale_z": 1.3635,
         "offset_z": 2.08,
         "y_range": [
-          -10.0,
-          60.0
+          -10,
+          60
         ]
       }
     }
@@ -67,14 +67,14 @@
   "dodongos": {
     "place_id": "dodongos",
     "scene_name": "DodongoCavern",
-    "name": "Cueva de los dodongos",
+    "name": "Caverne Dodongo",
     "bounds_3d": {
       "min_x": -61.49,
       "max_x": 123.742,
       "min_y": -2.5,
       "max_y": 127.775,
       "min_z": -112.7,
-      "max_z": 70.0
+      "max_z": 70
     },
     "floors": {
       "2F": {
@@ -102,7 +102,7 @@
   "jabu": {
     "place_id": "jabu",
     "scene_name": "InsideJabuJabuBelly",
-    "name": "Tripa de Jabu-Jabu",
+    "name": "Ventre de Jabu-Jabu",
     "bounds_3d": {
       "min_x": -41.306,
       "max_x": 58.37,
@@ -114,18 +114,18 @@
     "floors": {
       "1F": {
         "y_range": [
-          85.0,
-          98.0
+          85,
+          98
         ],
         "scale_x": 1.15,
         "offset_x": 49.1,
         "scale_z": 0.475,
-        "offset_z": 96.0
+        "offset_z": 96
       },
       "2F": {
         "y_range": [
-          98.0,
-          150.0
+          98,
+          150
         ],
         "scale_x": 0.886,
         "offset_x": 47.7,
@@ -134,8 +134,8 @@
       },
       "S1": {
         "y_range": [
-          -100.0,
-          85.0
+          -100,
+          85
         ],
         "scale_x": 1.01,
         "offset_x": 48.3,
@@ -147,7 +147,7 @@
   "bosque": {
     "place_id": "bosque",
     "scene_name": "ForestTemple",
-    "name": "Templo del Bosque",
+    "name": "Temple de la Forêt",
     "bounds_3d": {
       "min_x": -95.346,
       "max_x": 76.894,
@@ -212,12 +212,12 @@
   "fuego": {
     "place_id": "fuego",
     "scene_name": "FireTemple",
-    "name": "Templo del Fuego",
+    "name": "Temple du Feu",
     "bounds_3d": {
       "min_x": -118.909,
-      "max_x": 117.0,
-      "min_y": 90.0,
-      "max_y": 207.0,
+      "max_x": 117,
+      "min_y": 90,
+      "max_y": 207,
       "min_z": -58.12,
       "max_z": 62.573
     },
@@ -229,7 +229,7 @@
         "offset_z": 60.87,
         "y_range": [
           183.6,
-          257.0
+          257
         ]
       },
       "4F": {
@@ -268,7 +268,7 @@
         "scale_z": 0.906,
         "offset_z": 45.89,
         "y_range": [
-          40.0,
+          40,
           113.4
         ]
       }
@@ -277,14 +277,14 @@
   "agua": {
     "place_id": "agua",
     "scene_name": "WaterTemple",
-    "name": "Templo del Agua",
+    "name": "Temple de l'Eau",
     "bounds_3d": {
       "min_x": -102.182,
       "max_x": 56.98,
       "min_y": 44.7,
-      "max_y": 170.0,
+      "max_y": 170,
       "min_z": -125.68,
-      "max_z": 68.0
+      "max_z": 68
     },
     "floors": {
       "3F": {
@@ -294,7 +294,7 @@
         "offset_z": 59.93,
         "y_range": [
           138.7,
-          220.0
+          220
         ]
       },
       "2F": {
@@ -313,7 +313,7 @@
         "scale_z": 0.7612,
         "offset_z": 79.21,
         "y_range": [
-          76.0,
+          76,
           107.4
         ]
       },
@@ -324,7 +324,7 @@
         "offset_z": 61.46,
         "y_range": [
           -5.3,
-          76.0
+          76
         ]
       }
     }
@@ -332,11 +332,11 @@
   "sombra": {
     "place_id": "sombra",
     "scene_name": "ShadowTemple",
-    "name": "Templo de las Sombras",
+    "name": "Temple de l'Ombre",
     "bounds_3d": {
       "min_x": -231.327,
       "max_x": 184.883,
-      "min_y": -50.0,
+      "min_y": -50,
       "max_y": 115.336,
       "min_z": -88.1,
       "max_z": 111.48
@@ -348,7 +348,7 @@
         "scale_z": 1.5038,
         "offset_z": 40.71,
         "y_range": [
-          74.0,
+          74,
           165.3
         ]
       },
@@ -359,7 +359,7 @@
         "offset_z": 37.02,
         "y_range": [
           32.7,
-          74.0
+          74
         ]
       },
       "S3": {
@@ -378,7 +378,7 @@
         "scale_z": 0.4254,
         "offset_z": 39.48,
         "y_range": [
-          -100.0,
+          -100,
           -8.7
         ]
       }
@@ -387,11 +387,11 @@
   "espiritu": {
     "place_id": "espiritu",
     "scene_name": "SpiritTemple",
-    "name": "Templo del Espíritu",
+    "name": "Temple de l'Esprit",
     "bounds_3d": {
       "min_x": -66.91,
       "max_x": 67.82,
-      "min_y": 25.0,
+      "min_y": 25,
       "max_y": 176.295,
       "min_z": -195.877,
       "max_z": 67.93
@@ -419,7 +419,7 @@
       },
       "2F": {
         "scale_x": 1.89,
-        "offset_x": 2.0,
+        "offset_x": 2,
         "scale_z": 1.0953,
         "offset_z": 79.05,
         "y_range": [
@@ -433,7 +433,7 @@
         "scale_z": 0.3318,
         "offset_z": 66.99,
         "y_range": [
-          -25.0,
+          -25,
           62.8
         ]
       }
@@ -442,7 +442,7 @@
   "pozo": {
     "place_id": "pozo",
     "scene_name": "BottomOfTheWell",
-    "name": "Fondo del pozo",
+    "name": "Fond du Puits",
     "bounds_3d": {
       "min_x": -63.22,
       "max_x": 34.197,
@@ -477,7 +477,7 @@
   "hielo": {
     "place_id": "hielo",
     "scene_name": "IceCavern",
-    "name": "Caverna de hielo",
+    "name": "Antre de glace",
     "bounds_3d": {
       "min_x": -100.58,
       "max_x": 92.634,
@@ -512,11 +512,11 @@
   "kokiri": {
     "place_id": "kokiri",
     "scene_name": "KokiriForest",
-    "name": "Bosque Kokiri",
+    "name": "Forêt Kokiri",
     "bounds_3d": {
       "min_x": -236.794,
       "max_x": 269.677,
-      "min_y": -28.0,
+      "min_y": -28,
       "max_y": 180.664,
       "min_z": -239.848,
       "max_z": 215.744
@@ -528,7 +528,7 @@
         "scale_z": 1.3009,
         "offset_z": 65.2,
         "y_range": [
-          -78.0,
+          -78,
           230.664
         ]
       },
@@ -538,7 +538,7 @@
         "scale_z": 1.3009,
         "offset_z": 65.2,
         "y_range": [
-          -78.0,
+          -78,
           230.664
         ]
       }
@@ -547,7 +547,7 @@
   "perdido": {
     "place_id": "perdido",
     "scene_name": "LostWood",
-    "name": "Bosque Perdido",
+    "name": "Forêt Perdue",
     "bounds_3d": {
       "min_x": -132.339,
       "max_x": 340.272,
@@ -572,7 +572,7 @@
   "prado": {
     "place_id": "prado",
     "scene_name": "SacredForestMeadow",
-    "name": "Santuario del bosque",
+    "name": "Bois Sacré",
     "bounds_3d": {
       "min_x": -168.804,
       "max_x": 146.241,
@@ -607,11 +607,11 @@
   "llanura": {
     "place_id": "llanura",
     "scene_name": "HyruleField",
-    "name": "Llanura de Hyrule",
+    "name": "Plaine d'Hyrule",
     "bounds_3d": {
       "min_x": -2098.977,
       "max_x": 1723.453,
-      "min_y": -57.0,
+      "min_y": -57,
       "max_y": 552.207,
       "min_z": -1801.747,
       "max_z": 2393.806
@@ -623,7 +623,7 @@
         "scale_z": 0.0965,
         "offset_z": 35.25,
         "y_range": [
-          -107.0,
+          -107,
           602.207
         ]
       },
@@ -633,7 +633,7 @@
         "scale_z": 0.0965,
         "offset_z": 35.25,
         "y_range": [
-          -107.0,
+          -107,
           602.207
         ]
       }
@@ -642,13 +642,13 @@
   "ciudadela": {
     "place_id": "ciudadela",
     "scene_name": "Market",
-    "name": "Ciudadela de Hyrule",
+    "name": "Cité d'Hyrule",
     "bounds_3d": {
       "min_x": -134.93,
-      "max_x": 1900.0,
+      "max_x": 1900,
       "min_y": 0.104,
       "max_y": 417.741,
-      "min_z": -1200.0,
+      "min_z": -1200,
       "max_z": 159.856
     },
     "floors": {
@@ -677,7 +677,7 @@
   "castillo": {
     "place_id": "castillo",
     "scene_name": "HyruleCastle",
-    "name": "Castillo de Hyrule",
+    "name": "Château d'Hyrule",
     "bounds_3d": {
       "min_x": -4025.593,
       "max_x": 2501.942,
@@ -712,7 +712,7 @@
   "kakariko": {
     "place_id": "kakariko",
     "scene_name": "KakarikoVillage",
-    "name": "Aldea Kakariko",
+    "name": "Village Cocorico",
     "bounds_3d": {
       "min_x": -4747.696,
       "max_x": 1352.472,
@@ -747,11 +747,11 @@
   "cementerio": {
     "place_id": "cementerio",
     "scene_name": "Graveyard",
-    "name": "Cementerio",
+    "name": "Cimetière de Cocorico",
     "bounds_3d": {
       "min_x": -351.917,
       "max_x": 437.099,
-      "min_y": -10.0,
+      "min_y": -10,
       "max_y": 1021.158,
       "min_z": -853.966,
       "max_z": 135.304
@@ -773,7 +773,7 @@
         "scale_z": 0.9445,
         "offset_z": 13.52,
         "y_range": [
-          -60.0,
+          -60,
           505.6
         ]
       }
@@ -782,7 +782,7 @@
   "sendero": {
     "place_id": "sendero",
     "scene_name": "DeathMountainTrail",
-    "name": "Montaña de la Muerte",
+    "name": "Mont du Péril",
     "bounds_3d": {
       "min_x": -2582.093,
       "max_x": 2476.353,
@@ -817,11 +817,11 @@
   "goron": {
     "place_id": "goron",
     "scene_name": "GoronCity",
-    "name": "Ciudad Goron",
+    "name": "Cité Goron",
     "bounds_3d": {
       "min_x": -58.597,
       "max_x": 40.243,
-      "min_y": 50.0,
+      "min_y": 50,
       "max_y": 129.5,
       "min_z": -61.476,
       "max_z": 64.671
@@ -833,7 +833,7 @@
         "scale_z": 1.241,
         "offset_z": 53.81,
         "y_range": [
-          0.0,
+          0,
           179.5
         ]
       },
@@ -843,7 +843,7 @@
         "scale_z": 1.241,
         "offset_z": 53.81,
         "y_range": [
-          0.0,
+          0,
           179.5
         ]
       }
@@ -852,7 +852,7 @@
   "crater": {
     "place_id": "crater",
     "scene_name": "DeathMountainCrater",
-    "name": "Cráter",
+    "name": "Cratère du Mont du Péril",
     "bounds_3d": {
       "min_x": -138.168,
       "max_x": 51.232,
@@ -887,7 +887,7 @@
   "rio": {
     "place_id": "rio",
     "scene_name": "ZoraRiver",
-    "name": "Río Zora",
+    "name": "Rivière Zora",
     "bounds_3d": {
       "min_x": -577.968,
       "max_x": 212.025,
@@ -922,7 +922,7 @@
   "dominio": {
     "place_id": "dominio",
     "scene_name": "ZoraDomain",
-    "name": "Región de los zora",
+    "name": "Domaine Zora",
     "bounds_3d": {
       "min_x": -32.911,
       "max_x": 135.147,
@@ -957,7 +957,7 @@
   "fuente": {
     "place_id": "fuente",
     "scene_name": "ZoraFountain",
-    "name": "Fuente Zora",
+    "name": "Fontaine Zora",
     "bounds_3d": {
       "min_x": -2226.483,
       "max_x": 233.77,
@@ -973,8 +973,8 @@
         "scale_z": 0.8365,
         "offset_z": 55.72,
         "y_range": [
-          -331.0,
-          198.0
+          -331,
+          198
         ]
       },
       "adulto": {
@@ -983,8 +983,8 @@
         "scale_z": 0.8365,
         "offset_z": 55.72,
         "y_range": [
-          -331.0,
-          198.0
+          -331,
+          198
         ]
       },
       "default": {
@@ -993,8 +993,8 @@
         "scale_z": 0.8365,
         "offset_z": 55.72,
         "y_range": [
-          -331.0,
-          198.0
+          -331,
+          198
         ]
       }
     }
@@ -1002,7 +1002,7 @@
   "valle": {
     "place_id": "valle",
     "scene_name": "GerudoValley",
-    "name": "Valle Gerudo",
+    "name": "Vallée Gerudo",
     "bounds_3d": {
       "min_x": -427.981,
       "max_x": 358.229,
@@ -1037,11 +1037,11 @@
   "fortaleza": {
     "place_id": "fortaleza",
     "scene_name": "GerudoFortress",
-    "name": "Fortaleza gerudo",
+    "name": "Forteresse Gerudo",
     "bounds_3d": {
       "min_x": -515.28,
       "max_x": 236.836,
-      "min_y": 0.0,
+      "min_y": 0,
       "max_y": 159.32,
       "min_z": -191.557,
       "max_z": 346.759
@@ -1053,7 +1053,7 @@
         "scale_z": 0.53,
         "offset_z": 63.22,
         "y_range": [
-          -50.0,
+          -50,
           209.32
         ]
       },
@@ -1063,7 +1063,7 @@
         "scale_z": 0.53,
         "offset_z": 63.22,
         "y_range": [
-          -50.0,
+          -50,
           209.32
         ]
       }
@@ -1072,7 +1072,7 @@
   "desierto": {
     "place_id": "desierto",
     "scene_name": "HountedWasteland",
-    "name": "Desierto encantado",
+    "name": "Désert Hanté",
     "bounds_3d": {
       "min_x": -236.915,
       "max_x": 162.771,
@@ -1097,7 +1097,7 @@
   "coloso": {
     "place_id": "coloso",
     "scene_name": "DesertColossus",
-    "name": "Coloso del desierto",
+    "name": "Colosse du désert",
     "bounds_3d": {
       "min_x": -292.373,
       "max_x": 271.714,

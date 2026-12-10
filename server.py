@@ -287,6 +287,13 @@ def parse_progress(progress_path, game_key):
         strings = re.findall(b"[a-zA-Z0-9_-]{4,}", data)
         found_keys = set(s.decode("latin1", "ignore") for s in strings)
         gs_count = entries.get(0x3874fcc4, entries.get(0x7d59d22a, 0))
+        try:   # the real flag names (GameData by name): Gold Skulltula tokens held
+            from savefile_gamedata import GameData
+            real = GameData.load(progress_path).get("PouchData.Item_Token_Gold.StockNum")
+            if isinstance(real, int) and real >= 0:
+                gs_count = real
+        except Exception:
+            pass
 
     if not entries and not found_keys:
         return {"items": [], "raw_count": 0, "found_keys": set(), "collected_item_ids": [], "gs_count": 0}

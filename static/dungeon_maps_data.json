@@ -2202,31 +2202,31 @@
       "maps": [
         {
           "id": "3F",
-          "label": "P2",
+          "label": "Étage 2",
           "image": "maps/7131d6d95fc34dc1.svg",
           "aspect": 2.3183
         },
         {
           "id": "2F",
-          "label": "P1",
+          "label": "Étage 1",
           "image": "maps/96a996b80bff76a7.svg",
           "aspect": 1.8693
         },
         {
           "id": "1F",
-          "label": "PB",
+          "label": "RDC",
           "image": "maps/c684d6513a4111b0.svg",
           "aspect": 0.6824
         },
         {
           "id": "S1",
-          "label": "S1",
+          "label": "Sous-sol 1",
           "image": "maps/f997dee7cf0824c3.svg",
           "aspect": 1.3116
         },
         {
           "id": "S2",
-          "label": "S2",
+          "label": "Sous-sol 2",
           "image": "maps/70efa8003bf43468.svg",
           "aspect": 0.5458
         }
@@ -2316,13 +2316,13 @@
       "maps": [
         {
           "id": "2F",
-          "label": "P1",
+          "label": "Étage 1",
           "image": "maps/4193834d6b36cf47.svg",
           "aspect": 2.07
         },
         {
           "id": "1F",
-          "label": "PB",
+          "label": "RDC",
           "image": "maps/9df7f3e24787a2e6.svg",
           "aspect": 1.0659
         }
@@ -2425,19 +2425,19 @@
       "maps": [
         {
           "id": "2F",
-          "label": "P1",
+          "label": "Étage 1",
           "image": "maps/d7e133bbf52b3120.svg",
           "aspect": 1.2901
         },
         {
           "id": "1F",
-          "label": "PB",
+          "label": "RDC",
           "image": "maps/73fc5a3cfaf19cd9.svg",
           "aspect": 0.463
         },
         {
           "id": "S1",
-          "label": "S1",
+          "label": "Sous-sol 1",
           "image": "maps/2296f73815cc3936.svg",
           "aspect": 1.138
         }
@@ -2527,31 +2527,31 @@
       "maps": [
         {
           "id": "3F",
-          "label": "P2",
+          "label": "Étage 2",
           "image": "maps/4ae5a5642885668f.svg",
           "aspect": 1.5453
         },
         {
           "id": "2F",
-          "label": "P1",
+          "label": "Étage 1",
           "image": "maps/79bf55e5fd3ac9ba.svg",
           "aspect": 0.9515
         },
         {
           "id": "1F",
-          "label": "PB",
+          "label": "RDC",
           "image": "maps/dd87dda0d106bc26.svg",
           "aspect": 0.9559
         },
         {
           "id": "S1",
-          "label": "S1",
+          "label": "Sous-sol 1",
           "image": "maps/6cbf450c90cd3ed5.svg",
           "aspect": 1
         },
         {
           "id": "S2",
-          "label": "S2",
+          "label": "Sous-sol 2",
           "image": "maps/3f1bf57ae45da9a1.svg",
           "aspect": 0.7696
         }
@@ -2654,31 +2654,31 @@
       "maps": [
         {
           "id": "5F",
-          "label": "P4",
+          "label": "Étage 4",
           "image": "maps/1f1900c6bda81846.svg",
           "aspect": 2.4109
         },
         {
           "id": "4F",
-          "label": "P3",
+          "label": "Étage 3",
           "image": "maps/7d16228fa66665c3.svg",
           "aspect": 1.9161
         },
         {
           "id": "3F",
-          "label": "P2",
+          "label": "Étage 2",
           "image": "maps/6b4577c27123e03d.svg",
           "aspect": 1.7411
         },
         {
           "id": "2F",
-          "label": "P1",
+          "label": "Étage 1",
           "image": "maps/61e73d8ecb54aa8a.svg",
           "aspect": 2.7397
         },
         {
           "id": "1F",
-          "label": "PB",
+          "label": "RDC",
           "image": "maps/3f16cb7f3303f228.svg",
           "aspect": 1.4249
         }
@@ -2781,25 +2781,25 @@
       "maps": [
         {
           "id": "3F",
-          "label": "P2",
+          "label": "Étage 2",
           "image": "maps/091eed0c6c8fcc7e.svg",
           "aspect": 0.8058
         },
         {
           "id": "2F",
-          "label": "P1",
+          "label": "Étage 1",
           "image": "maps/2b63f4367c0d4722.svg",
           "aspect": 1.0841
         },
         {
           "id": "1F",
-          "label": "PB",
+          "label": "RDC",
           "image": "maps/07612eaffa38f40c.svg",
           "aspect": 0.8095
         },
         {
           "id": "S1",
-          "label": "S1",
+          "label": "Sous-sol 1",
           "image": "maps/748961d436e3d908.svg",
           "aspect": 1.1098
         }
@@ -2902,25 +2902,25 @@
       "maps": [
         {
           "id": "S1",
-          "label": "S1",
+          "label": "Sous-sol 1",
           "image": "maps/31084ef4a53b848a.svg",
           "aspect": 1.4048
         },
         {
           "id": "S2",
-          "label": "S2",
+          "label": "Sous-sol 2",
           "image": "maps/1706f580e2ba0f5f.svg",
           "aspect": 0.7581
         },
         {
           "id": "S3",
-          "label": "S3",
+          "label": "Sous-sol 3",
           "image": "maps/1e8a9e584a5012aa.svg",
           "aspect": 1.1437
         },
         {
           "id": "S4",
-          "label": "S4",
+          "label": "Sous-sol 4",
           "image": "maps/a551de4d49cb4a18.svg",
           "aspect": 2.3822
         }
@@ -3036,25 +3036,25 @@
       "maps": [
         {
           "id": "4F",
-          "label": "P3",
+          "label": "Étage 3",
           "image": "maps/9c0b60900300576f.svg",
           "aspect": 0.8035
         },
         {
           "id": "3F",
-          "label": "P2",
+          "label": "Étage 2",
           "image": "maps/a73b491afd39f076.svg",
           "aspect": 1.0588
         },
         {
           "id": "2F",
-          "label": "P1",
+          "label": "Étage 1",
           "image": "maps/ff599955dbdf9fe3.svg",
           "aspect": 1.8969
         },
         {
           "id": "1F",
-          "label": "PB",
+          "label": "RDC",
           "image": "maps/6d90d5af6d3d0218.svg",
           "aspect": 1.0616
         }
@@ -3157,13 +3157,13 @@
       "maps": [
         {
           "id": "S1",
-          "label": "S1",
+          "label": "Sous-sol 1",
           "image": "maps/b68501c771ee8c19.svg",
           "aspect": 0.6683
         },
         {
           "id": "S2",
-          "label": "S2",
+          "label": "Sous-sol 2",
           "image": "maps/4235409bd4f77a4b.svg",
           "aspect": 0.5913
         }

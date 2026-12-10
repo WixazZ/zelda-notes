@@ -128,7 +128,7 @@ const REGION_PRIMARY_PLACES = {
 };
 
 // Floor / map ids as the data files name them (Spanish ids) -> what is shown
-const MAP_LABELS = { principal: "Principal", nino: "Enfant", adulto: "Adulte" };
+const MAP_LABELS = { principal: "Principal", nino: "Enfant", adulto: "Adulte", "1F": "RDC", "2F": "Étage 1", "3F": "Étage 2", "4F": "Étage 3", "5F": "Étage 4", S1: "Sous-sol 1", S2: "Sous-sol 2", S3: "Sous-sol 3", S4: "Sous-sol 4" };
 function mapLabel(id) { return id ? (MAP_LABELS[id] || id) : "Zone"; }
 
 const PLACE_CONNECTIONS = {

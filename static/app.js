@@ -1961,7 +1961,7 @@ function recordHeroPos(data) {
 }
 
 function autoValidateCollected(data) {
-  if (!data || data.gs_token_count == null || !data.slot) return;
+  if (!data || data.gs_token_count == null || !data.slot || data.exact_progress) return;   // (exact: the server already knows which ones)
   const key = "zelda_notes_gs_" + data.slot;
   const now = Number(data.gs_token_count);
   const prevRaw = localStorage.getItem(key);

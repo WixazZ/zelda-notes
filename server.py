@@ -144,6 +144,13 @@ LOCATION_MAPPING["lostwood"] = LOCATION_MAPPING["lostwoods"]
 LOCATION_MAPPING["zoradomain"] = LOCATION_MAPPING["zorasdomain"]
 LOCATION_MAPPING["ganoncastle"] = LOCATION_MAPPING["hyrulecastle"]
 
+import exact_collected
+try:
+    with open(os.path.join(STATIC_DIR, "dungeon_maps_data.json"), "r", encoding="utf-8") as _f:
+        DUNGEON_PLACES = json.load(_f).get("places", {})
+except Exception:
+    DUNGEON_PLACES = {}
+
 PLACES_DATA_PATH = os.path.join(STATIC_DIR, "places_data.json")
 try:
     with open(PLACES_DATA_PATH, "r", encoding="utf-8") as f:
@@ -347,11 +354,19 @@ def parse_progress(progress_path, game_key):
     if "Item_Stone_Fire" in found_keys:
         collected_item_ids.append("dodongos-heart-01")
 
+    exact = None
+    try:   # the save's real per-collectible flags (see exact_collected.py); the guesses above are only a fallback
+        exact = exact_collected.collected_ids(progress_path, LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms())
+    except Exception as e:
+        print("exact_collected:", e)
+    if exact is not None:
+        collected_item_ids = exact
     return {
         "items": matched + other_items[:20],
         "total_unique_flags": len(found_keys),
         "found_keys": found_keys,
         "collected_item_ids": collected_item_ids,
+        "exact_progress": exact is not None,
         "gs_count": gs_count
     }
 
@@ -882,6 +897,7 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
                 "inventory": prog["items"],
                 "total_flags": prog["total_unique_flags"],
                 "collected_item_ids": prog.get("collected_item_ids", []),
+                "exact_progress": bool(prog.get("exact_progress")),
                 "gs_token_count": prog.get("gs_count", 0),
                 "hero_vitals": live.get("hero_vitals", {}) if 'live' in locals() and live else {},
                 "map": map_data,

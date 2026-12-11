@@ -1407,7 +1407,7 @@
           "map_id": "principal",
           "x": 40.9,
           "y": 32.66,
-          "age": "child",
+          "age": "both",
           "night": false,
           "hint": "Adulte, avec le haricot planté ou les Bottes des airs.",
           "desc": "Le morceau est sur une haute plateforme entourée d'eau, au centre de la Rivière Zora, et enfant on l'atteint en planant avec une poule depuis la zone boisée voisine. On accède à cette zone par des lianes, sans poule dans les bras, mais en haut, parmi les fougères de gauche, un trou mène à une grotte avec un coffre et une poule. **Sors de la grotte par la fleur avec la poule dans les bras, cours jusqu'au bord et saute pour planer jusqu'à la plateforme.**\n\nAdulte, on y arrive en montant sur la plante du haricot ou avec les Bottes des airs."
@@ -1420,7 +1420,7 @@
           "map_id": "principal",
           "x": 76.55,
           "y": 12.84,
-          "age": "child",
+          "age": "both",
           "night": false,
           "hint": "Adulte, on ne l'atteint qu'avec les Bottes des airs.",
           "desc": "Au bout de la Rivière Zora, à côté de la cascade qui cache l'entrée du Domaine Zora, il y a une plateforme isolée avec le morceau.\n\nPrends la poule qui se trouve au début de la rivière, près du marchand de haricots, et emmène-la en remontant la rivière. Arrivé près de la cascade, monte tout en haut, **saute avec elle et plane jusqu'à la plateforme**."

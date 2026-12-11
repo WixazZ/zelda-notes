@@ -130,7 +130,16 @@
         "scale_x": 0.874,
         "offset_x": 45,
         "scale_z": 0.94,
-        "offset_z": 118
+        "offset_z": 118,
+        "patches": [
+          {
+            "x_below": -12,
+            "z_below": -76,
+            "ramp": 8,
+            "dx": -4,
+            "dz": -11
+          }
+        ]
       },
       "S1": {
         "y_range": [

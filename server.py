@@ -428,8 +428,18 @@ def detect_place_by_3d(x, y, z):
 
 
 def _floor_projection(f_data, x, z):
-    return (f_data.get("scale_x", 1.0) * x + f_data.get("offset_x", 0.0),
-            f_data.get("scale_z", 1.0) * z + f_data.get("offset_z", 0.0))
+    """World X/Z -> percent of the floor's picture. A floor may carry "patches": where the picture is not a plain scaled
+    copy of the world (a room drawn elsewhere than it is), a shift (dx, dz in percent) applies fully below x_below and
+    z_below and fades out over "ramp" world units."""
+    px = f_data.get("scale_x", 1.0) * x + f_data.get("offset_x", 0.0)
+    pz = f_data.get("scale_z", 1.0) * z + f_data.get("offset_z", 0.0)
+    for p in f_data.get("patches") or []:
+        ramp = float(p.get("ramp", 8.0)) or 1.0
+        w = (min(1.0, max(0.0, (p["x_below"] + ramp - x) / ramp)) *
+             min(1.0, max(0.0, (p["z_below"] + ramp - z) / ramp)))
+        px += w * p.get("dx", 0.0)
+        pz += w * p.get("dz", 0.0)
+    return px, pz
 
 
 def _y_gap(f_data, y):
@@ -488,13 +498,9 @@ def project_dungeon_coords(place_id, x, y, z):
     if not calib:
         return 51.8, 51.5
 
-    sx = calib.get("scale_x", 1.0)
-    ox = calib.get("offset_x", 0.0)
-    sz = calib.get("scale_z", 1.0)
-    oz = calib.get("offset_z", 0.0)
-
-    dx = round(sx * x + ox, 1)
-    dy = round(sz * z + oz, 1)
+    px, pz = _floor_projection(calib, x, z)
+    dx = round(px, 1)
+    dy = round(pz, 1)
     return max(4.0, min(96.0, dx)), max(4.0, min(96.0, dy))
 
 

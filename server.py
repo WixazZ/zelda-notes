@@ -146,6 +146,7 @@ LOCATION_MAPPING["zoradomain"] = LOCATION_MAPPING["zorasdomain"]
 LOCATION_MAPPING["ganoncastle"] = LOCATION_MAPPING["hyrulecastle"]
 
 import exact_collected
+import chests
 try:
     with open(os.path.join(STATIC_DIR, "dungeon_maps_data.json"), "r", encoding="utf-8") as _f:
         DUNGEON_PLACES = json.load(_f).get("places", {})
@@ -362,6 +363,11 @@ def parse_progress(progress_path, game_key):
         print("exact_collected:", e)
     if exact is not None:
         collected_item_ids = sorted(set(exact) | {i for i in collected_item_ids if i in ("jabu-heart-01", "dodongos-heart-01")})
+        try:   # the chests the save can prove open (see chests.py)
+            _c, _opened = chests.build(LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms(), progress_path)
+            collected_item_ids = sorted(set(collected_item_ids) | _opened)
+        except Exception as e:
+            print("chests:", e)
     return {
         "items": matched + other_items[:20],
         "total_unique_flags": len(found_keys),
@@ -712,6 +718,25 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+    def serve_dungeon_data(self):
+        """The places' data with the chests (chests.py) added to each place's items."""
+        with open(os.path.join(STATIC_DIR, "dungeon_maps_data.json"), "rb") as f:
+            raw = f.read()
+        try:
+            data = json.loads(raw)
+            found, _opened = chests.build(LOCATION_MAPPING, data.get("places", {}), get_map_transforms())
+            for pid, its in found.items():
+                data["places"][pid].setdefault("items", []).extend(its)
+            raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        except Exception as e:
+            print("chests:", e)
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
@@ -721,6 +746,8 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
             self.serve_file(os.path.join(STATIC_DIR, "index.html"), "text/html; charset=utf-8")
         elif path == "/popout" or path == "/map":
             self.serve_file(os.path.join(STATIC_DIR, "popout.html"), "text/html; charset=utf-8")
+        elif path == "/static/dungeon_maps_data.json":
+            self.serve_dungeon_data()
         elif path.startswith("/static/"):
             rel = path[len("/static/"):]
             target = os.path.join(STATIC_DIR, rel)

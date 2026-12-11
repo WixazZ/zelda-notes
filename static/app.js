@@ -1014,7 +1014,8 @@ function renderDungeonView(placeId, forcedFloor = null) {
   floorItems.forEach(it => {
     const pinEl = document.createElement("div");
     const isDone = collected.has(it.id);
-    pinEl.className = `dungeon-item-pin ${isDone ? 'collected' : ''}`;
+    pinEl.className = `dungeon-item-pin ${isDone ? 'collected' : ''} ${it.known === false ? 'state-unknown' : ''}`;
+    if (it.cat === "chest") pinEl.title = it.name + (isDone ? " (ouvert)" : (it.known === false ? " (état inconnu)" : " (fermé)"));
     pinEl.style.left = `${it.x}%`;
     pinEl.style.top = `${it.y}%`;
 
@@ -1148,7 +1149,7 @@ function renderDungeonChecklist(place, force = false) {
   listEl.innerHTML = visibleItems.map(it => {
     const icon = it.cat === "gs" ? "🕷️" : (it.cat === "heart" ? "❤️" : (it.cat === "fairy" ? "🧚" : "📦"));
     const isDone = collected.has(it.id);
-    const catLabel = it.cat === "gs" ? "Skulltula d'or" : (it.cat === "heart" ? "Quart de cœur" : "Secret");
+    const catLabel = it.cat === "gs" ? "Skulltula d'or" : (it.cat === "heart" ? "Quart de cœur" : (it.cat === "chest" ? (isDone ? "Coffre ouvert" : (it.known === false ? "Coffre · état inconnu" : "Coffre fermé")) : "Secret"));
     const isExpanded = openedHints.has(`hint-${it.id}`);
     const ageBadge = it.age === "child" ? "🧒 Enfant" : (it.age === "adult" ? "🗡️ Adulte" : "🌐 Les deux");
 

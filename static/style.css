@@ -3197,3 +3197,6 @@ body.in-theater-mode {
 /* the "TU ES ICI" card and arrow added nothing: only the eye marks the position */
 .hero-beacon .beacon-hud-card,
 .hero-beacon .beacon-arrow { display: none !important; }
+
+/* chests whose open/closed state the save cannot tell */
+.dungeon-item-pin.state-unknown { opacity: 0.6; filter: grayscale(0.7); }

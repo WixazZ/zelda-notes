@@ -449,13 +449,15 @@ def _y_gap(f_data, y):
     return 0.0 if yr[0] <= y <= yr[1] else min(abs(y - yr[0]), abs(y - yr[1]))
 
 
-def detect_floor_id(place_id, y, x=None, z=None):
+def detect_floor_id(place_id, y, x=None, z=None, age=None):
     """The floor Link is on: by height first; when his position then falls off that floor's picture (a floor's height
     range is only a guess near the stairs and ramps), the nearest floor in height whose picture holds him."""
     mt = get_map_transforms()
     if not mt or place_id not in mt:
         return None
     floors = mt[place_id].get("floors", {})
+    if age and "nino" in floors and "adulto" in floors:   # the child and the adult have their own picture
+        return "adulto" if age == "adult" else "nino"
     by_height = None
     for f_id, f_data in floors.items():
         yr = f_data.get("y_range")
@@ -481,7 +483,7 @@ def detect_floor_id(place_id, y, x=None, z=None):
     return list(floors.keys())[0] if floors else None
 
 
-def project_dungeon_coords(place_id, x, y, z):
+def project_dungeon_coords(place_id, x, y, z, age=None):
     mt = get_map_transforms()
     if not mt or place_id not in mt:
         if place_id == "fuente":
@@ -493,7 +495,7 @@ def project_dungeon_coords(place_id, x, y, z):
     pl_data = mt[place_id]
     floors = pl_data.get("floors", {})
 
-    calib = floors.get(detect_floor_id(place_id, y, x, z))
+    calib = floors.get(detect_floor_id(place_id, y, x, z, age))
 
     if not calib:
         return 51.8, 51.5
@@ -918,10 +920,12 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
                     hp["coords_3d"] = {"x": lx, "y": ly, "z": lz}
                     p_id = resolve_active_place(lx, ly, lz, scene_name=sc_name, cap_place=cap.get("place_id", ""))
                     hp["place_id"] = p_id
-                    det_fl = detect_floor_id(p_id, ly, lx, lz)
+                    _sl = sc_name.lower()
+                    _age = "adult" if "adult" in _sl else ("child" if "child" in _sl else None)
+                    det_fl = detect_floor_id(p_id, ly, lx, lz, _age)
                     if det_fl:
                         hp["dungeon_floor"] = det_fl
-                    dx, dy = project_dungeon_coords(p_id, lx, ly, lz)
+                    dx, dy = project_dungeon_coords(p_id, lx, ly, lz, _age)
                     hp["dungeon_x"] = dx
                     hp["dungeon_y"] = dy
                     hp["coords_display"] = f"[X: {lx:.2f}, Y: {ly:.2f}, Z: {lz:.2f}]"
@@ -976,12 +980,11 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
         sc_name = res.get("scene_name", "")
         
         active_place = resolve_active_place(x, y, z, scene_name=sc_name, client_place=client_place)
-        detected_floor = detect_floor_id(active_place, y, x, z)
-        dx, dy = project_dungeon_coords(active_place, x, y, z)
-
         # 1. Canonical Live Age Detection
         sc_lower = sc_name.lower()
         live_age = "adult" if ("_adult" in sc_lower or "adult" in sc_lower) else ("child" if ("_child" in sc_lower or "child" in sc_lower) else None)
+        detected_floor = detect_floor_id(active_place, y, x, z, live_age)
+        dx, dy = project_dungeon_coords(active_place, x, y, z, live_age)
 
         # 2. Canonical Proximity Detection for Collectibles
         nearby_items = []

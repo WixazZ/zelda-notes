@@ -627,20 +627,20 @@
     },
     "floors": {
       "principal": {
-        "scale_x": 0.0837,
-        "offset_x": 26.76,
-        "scale_z": 0.0965,
-        "offset_z": 35.25,
+        "scale_x": 0.153,
+        "offset_x": 57.7,
+        "scale_z": 0.1967,
+        "offset_z": 9.13,
         "y_range": [
           -107,
           602.207
         ]
       },
       "default": {
-        "scale_x": 0.0837,
-        "offset_x": 26.76,
-        "scale_z": 0.0965,
-        "offset_z": 35.25,
+        "scale_x": 0.153,
+        "offset_x": 57.7,
+        "scale_z": 0.1967,
+        "offset_z": 9.13,
         "y_range": [
           -107,
           602.207

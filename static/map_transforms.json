@@ -127,10 +127,10 @@
           98,
           150
         ],
-        "scale_x": 0.661,
-        "offset_x": 55.5,
-        "scale_z": 0.853,
-        "offset_z": 114.5
+        "scale_x": 0.874,
+        "offset_x": 45,
+        "scale_z": 0.94,
+        "offset_z": 118
       },
       "S1": {
         "y_range": [

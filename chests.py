@@ -82,6 +82,8 @@ def build(location_mapping, places, transforms, progress_path=None):
                     it["age"] = "both"
                 continue
             content = mk.get("content")
+            if content == "Quart de cœur":    # the guide already lists these as heart pieces; a chest would double them
+                continue
             flag = mk.get("flag")
             it = {"id": cid, "name": "Coffre : " + content if content and content != "?" else "Coffre",
                   "cat": "chest", "place": pid, "map_id": map_id, "x": round(x, 2), "y": round(y, 2),

@@ -454,7 +454,7 @@ def detect_floor_id(place_id, y, x=None, z=None):
             break
     if by_height and x is not None and z is not None:
         px, pz = _floor_projection(floors[by_height], x, z)
-        if not (-1.0 <= px <= 101.0 and -1.0 <= pz <= 101.0):
+        if not (-8.0 <= px <= 108.0 and -8.0 <= pz <= 108.0):   # a margin: at the picture's edge the floor must not flip-flop
             inside = []
             for f_id, f_data in floors.items():
                 qx, qz = _floor_projection(f_data, x, z)

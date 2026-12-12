@@ -147,6 +147,7 @@ LOCATION_MAPPING["ganoncastle"] = LOCATION_MAPPING["hyrulecastle"]
 
 import exact_collected
 import chests
+import inventory
 try:
     with open(os.path.join(STATIC_DIR, "dungeon_maps_data.json"), "r", encoding="utf-8") as _f:
         DUNGEON_PLACES = json.load(_f).get("places", {})
@@ -368,8 +369,15 @@ def parse_progress(progress_path, game_key):
             collected_item_ids = sorted(set(collected_item_ids) | _opened)
         except Exception as e:
             print("chests:", e)
+    exact_inv = None
+    try:   # what the player really has, from the save's named flags (inventory.py); the string scan above is the fallback
+        exact_inv = inventory.build(progress_path) if progress_path else None
+    except Exception as e:
+        print("inventory:", e)
     return {
-        "items": matched + other_items[:20],
+        "items": exact_inv["items"] if exact_inv and exact_inv["items"] else matched + other_items[:20],
+        "stats": exact_inv["stats"] if exact_inv else None,
+        "dungeons": exact_inv["dungeons"] if exact_inv else None,
         "total_unique_flags": len(found_keys),
         "found_keys": found_keys,
         "collected_item_ids": collected_item_ids,
@@ -946,6 +954,8 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
                 "has_thumbnail": cap["has_thumb"],
                 "thumbnail_url": f"/api/thumbnail?game={game}&t={int(save_info['mtime'])}",
                 "inventory": prog["items"],
+                "stats": prog.get("stats"),
+                "dungeons": prog.get("dungeons"),
                 "total_flags": prog["total_unique_flags"],
                 "collected_item_ids": prog.get("collected_item_ids", []),
                 "exact_progress": bool(prog.get("exact_progress")),

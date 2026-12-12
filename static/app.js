@@ -371,6 +371,7 @@ function renderDashboard(data) {
 
   // Render Inventory
   renderInventory(data.inventory);
+  renderPlayerStats(data.stats, data.dungeons);
 }
 
 // ==========================================
@@ -1275,6 +1276,28 @@ function switchSection(secKey) {
   document.getElementById("tab-inventory").classList.toggle("active", secKey === "inventory");
 }
 
+const CAT_LABELS = {weapon: "Arme", shield: "Bouclier", armor: "Tenue", boots: "Bottes", mask: "Masque", bow: "Arc", ammo: "Munitions",
+  tool: "Outil", magic: "Magie", bottle: "Bouteille", trade: "Échange", bag: "Sac / bourse", key: "Objet clé", collectible: "Collection",
+  stone: "Pierre spirituelle", medallion: "Médaillon", song: "Chanson", item: "Objet", other: "Autre"};
+
+// the player's numbers and the dungeon progress, read from the save
+function renderPlayerStats(stats, dungeons) {
+  let box = document.getElementById("player-stats");
+  const grid = document.getElementById("inventory-grid");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "player-stats";
+    grid.parentNode.insertBefore(box, grid);
+  }
+  if (!stats && !(dungeons && dungeons.length)) { box.innerHTML = ""; return; }
+  const chip = (icon, label, v) => v == null ? "" : `<span class="stat-chip"><b>${icon}</b> ${label} <strong>${v}</strong></span>`;
+  const mark = v => v ? "✅" : "▫️";
+  const rows = (dungeons || []).map(d => `<tr><td>${d.name}</td><td>${mark(d.map)}</td><td>${mark(d.compass)}</td><td>${mark(d.boss_key)}</td><td>${d.small_keys == null ? "–" : d.small_keys}</td></tr>`).join("");
+  box.innerHTML = `
+    <div class="stat-chips">${chip("❤️", "Cœurs", stats && stats.hearts)}${chip("💎", "Rubis", stats && stats.rupees)}${chip("🕷️", "Skulltulas d'or", stats && stats.skulltulas)}</div>
+    ${rows ? `<table class="dungeon-table"><thead><tr><th>Donjon</th><th>Carte</th><th>Boussole</th><th>Clé du boss</th><th>Petites clés</th></tr></thead><tbody>${rows}</tbody></table>` : ""}`;
+}
+
 function renderInventory(items) {
   const gridEl = document.getElementById("inventory-grid");
   document.getElementById("items-count-badge").textContent = `${items.length} enregistrements`;
@@ -1292,8 +1315,8 @@ function renderInventory(items) {
     return `
       <div class="item-card ${cat}" data-id="${item.id}">
         <div class="item-icon-wrapper">${icon}</div>
-        <div class="item-title">${name}</div>
-        <div class="item-badge">${cat}</div>
+        <div class="item-title">${name}${item.count > 1 ? ` <span class="item-count">×${item.count}</span>` : ""}</div>
+        <div class="item-badge">${CAT_LABELS[cat] || cat}</div>
       </div>
     `;
   }).join("");

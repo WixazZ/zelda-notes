@@ -3200,3 +3200,13 @@ body.in-theater-mode {
 
 /* chests whose open/closed state the save cannot tell */
 .dungeon-item-pin.state-unknown { opacity: 0.6; filter: grayscale(0.7); }
+
+/* player's numbers and dungeon progress (from the save) */
+#player-stats { margin: 0 0 18px; }
+.stat-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.stat-chip { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
+.stat-chip strong { margin-left: 4px; }
+.dungeon-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.dungeon-table th, .dungeon-table td { padding: 5px 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.08); }
+.dungeon-table th:first-child, .dungeon-table td:first-child { text-align: left; }
+.item-count { opacity: .8; font-weight: 600; margin-left: 4px; }

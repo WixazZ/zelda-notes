@@ -3,6 +3,38 @@
 Fork de [LFR-SnowBall/zelda-notes](https://github.com/LFR-SnowBall/zelda-notes) (licence MIT) pour jouer à *Ocarina of Time*
 (portage PC « Hookshot ») **sous Linux, en français, avec une position exacte sur la carte**.
 
+## Démarrage rapide (Linux)
+
+**Il te faut** : Linux, le jeu **Hookshot** déjà installé, et `python3` (aucun autre paquet à installer).
+
+```sh
+git clone https://github.com/WixazZ/zelda-notes.git
+cd zelda-notes
+./play
+```
+
+C'est tout. `./play` :
+1. démarre l'application et ouvre la page **http://127.0.0.1:8080** dans ton navigateur ;
+2. lance **Hookshot** avec le bridge qui permet de suivre Link en direct ;
+3. arrête l'application quand tu quittes le jeu.
+
+**Bon à savoir**
+- **Lance toujours le jeu avec `./play`**, pas depuis ton raccourci habituel : sinon la carte et les objets marchent, mais le pin de Link en direct ne bouge pas.
+- Le dossier du jeu est trouvé tout seul (`~/Games/Hookshot`, `~/Hookshot`…). Sinon, donne-le une fois : `./play /chemin/vers/Hookshot` (il est retenu ensuite).
+- **N'utilise pas `sudo`** : l'app ne retrouverait ni tes sauvegardes ni le bridge (le script refuse de tourner en root).
+- Les objets se cochent **quand tu sauvegardes dans le jeu** : l'app lit tes sauvegardes, pas le jeu en cours.
+- Pas de navigateur qui s'ouvre ? Ouvre http://127.0.0.1:8080 à la main, ou lance `ZN_NO_BROWSER=1 ./play` pour désactiver l'ouverture automatique.
+
+**Un souci ?**
+
+| Message / symptôme | Solution |
+|---|---|
+| « Hookshot tourne déjà » | Sauvegarde, ferme le jeu, relance `./play` (un jeu déjà ouvert n'a pas le bridge) |
+| « le port 8080 est pris » | Ferme le programme qui l'utilise (ou un ancien Zelda Notes), puis relance |
+| « dossier du jeu introuvable » | `./play /chemin/vers/Hookshot` (le dossier qui contient `bin/hookshot`) |
+| Pas de pin de Link | Le jeu n'a pas été lancé par `./play` ; ferme-le et relance |
+| L'app ne démarre pas | Regarde `~/.cache/zelda-notes/server.log` |
+
 ## Pourquoi ce fork ?
 
 | | Version d'origine | Ce fork |

@@ -1,0 +1,78 @@
+#!/bin/sh
+# One command for everything: starts Zelda Notes, opens it in the browser, then starts Hookshot with its control bridge
+# (what lets the app follow Link live). When the game quits, the app this script started is stopped too.
+#
+#   ./play [game folder]
+#
+# The game folder is, in order: the argument, $ZN_GAME, the one remembered from last time, then ~/Games/Hookshot,
+# ~/Hookshot, ./Hookshot. Other settings: ZN_NO_BROWSER=1 (do not open the page), ZN_PORT is fixed at 8080.
+# No root / sudo is needed (and it is refused: the app would then not find your saves nor the bridge).
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+CONF_DIR=${XDG_CONFIG_HOME:-$HOME/.config}/zelda-notes
+CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/zelda-notes
+URL=http://127.0.0.1:8080
+
+say() { printf '%s\n' "$*"; }
+die() { printf 'Erreur : %s\n' "$*" >&2; exit 1; }
+
+[ "$(id -u)" -ne 0 ] || die "ne lance pas ce script avec sudo/root : l'app ne retrouverait ni tes sauvegardes ni le bridge."
+command -v python3 >/dev/null 2>&1 || die "python3 est introuvable (à installer : sudo dnf install python3 / sudo apt install python3)."
+
+# --- the game folder
+is_game() { [ -x "$1/bin/hookshot" ]; }
+GAME=${1:-${ZN_GAME:-}}
+if [ -z "$GAME" ] && [ -r "$CONF_DIR/game_dir" ]; then GAME=$(cat "$CONF_DIR/game_dir"); fi
+if [ -z "$GAME" ] || ! is_game "$GAME"; then
+  GAME=
+  for d in "$HOME/Games/Hookshot" "$HOME/Hookshot" "$HERE/Hookshot" "$HERE/../Hookshot" "$HOME/.local/share/Hookshot"; do
+    if is_game "$d"; then GAME=$d; break; fi
+  done
+fi
+[ -n "$GAME" ] || die "dossier du jeu Hookshot introuvable (il doit contenir bin/hookshot).
+  Indique-le une fois : ./play /chemin/vers/Hookshot   (il sera retenu ensuite)"
+GAME=$(cd "$GAME" && pwd)
+mkdir -p "$CONF_DIR" "$CACHE_DIR" && printf '%s\n' "$GAME" > "$CONF_DIR/game_dir"
+
+# --- the game must be started by us, otherwise it has no bridge
+if pgrep -f "$GAME/bin/hookshot" >/dev/null 2>&1; then
+  die "Hookshot tourne déjà (lancé sans le bridge). Sauvegarde, ferme le jeu, puis relance ./play."
+fi
+
+# --- the app
+up() { python3 -I -c "import urllib.request,sys
+try: urllib.request.urlopen('$URL/api/status', timeout=2); sys.exit(0)
+except Exception: sys.exit(1)" 2>/dev/null; }
+SERVER_PID=
+if up; then
+  say "Zelda Notes tourne déjà sur $URL : je le réutilise."
+else
+  python3 -I -c "import socket,sys
+s=socket.socket()
+try: s.bind(('127.0.0.1',8080)); sys.exit(0)
+except OSError: sys.exit(1)" 2>/dev/null || die "le port 8080 est pris par un autre programme (ce n'est pas Zelda Notes). Ferme-le puis relance."
+  ( cd "$HERE" && exec python3 server.py ) >"$CACHE_DIR/server.log" 2>&1 &
+  SERVER_PID=$!
+  i=0
+  until up; do
+    i=$((i+1)); [ $i -le 40 ] || { kill "$SERVER_PID" 2>/dev/null; die "l'app ne démarre pas, voir $CACHE_DIR/server.log"; }
+    kill -0 "$SERVER_PID" 2>/dev/null || die "l'app s'est arrêtée au démarrage, voir $CACHE_DIR/server.log"
+    sleep 0.5
+  done
+  say "Zelda Notes démarré : $URL"
+fi
+cleanup() { [ -z "$SERVER_PID" ] || kill "$SERVER_PID" 2>/dev/null; }
+trap 'cleanup; exit 130' INT TERM
+if [ -z "${ZN_NO_BROWSER:-}" ] && command -v xdg-open >/dev/null 2>&1 && { [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; }; then
+  xdg-open "$URL" >/dev/null 2>&1 &
+fi
+
+# --- the game, with the control bridge and read-only memory (nothing is ever written to the game)
+SOCK=${ZN_SOCKET:-${XDG_RUNTIME_DIR:-/tmp/zelda-notes-$(id -u)}/zelda-notes/control.sock}
+mkdir -p "$(dirname "$SOCK")" && chmod 700 "$(dirname "$SOCK")"
+if [ -n "${ZN_DRY:-}" ]; then say "[dry run] jeu : $GAME/bin/hookshot  bridge : $SOCK"; cleanup; exit 0; fi
+say "Lancement de Hookshot ($GAME)..."
+( cd "$GAME" && HOS_CONTROL="$SOCK" HOS_CONTROL_MEM=ro ./bin/hookshot )
+RC=$?
+cleanup
+exit $RC

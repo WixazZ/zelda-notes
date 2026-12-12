@@ -16,8 +16,11 @@ Fork de [LFR-SnowBall/zelda-notes](https://github.com/LFR-SnowBall/zelda-notes) 
 
 ### Lancer
 
-1. `./play-connected` lance Hookshot avec son bridge de contrôle (`HOS_CONTROL` + `HOS_CONTROL_MEM=ro`) ;
-2. `./zelda-notes` lance l'app, puis ouvre http://127.0.0.1:8080.
+**Une seule commande : `./play`** — elle démarre l'app, ouvre http://127.0.0.1:8080, puis lance Hookshot avec son bridge de
+contrôle (`HOS_CONTROL` + `HOS_CONTROL_MEM=ro`, lecture seule). Quand tu quittes le jeu, l'app qu'elle a lancée s'arrête.
+Le dossier du jeu est cherché automatiquement (`~/Games/Hookshot`, `~/Hookshot`…) ou donné une fois : `./play /chemin/Hookshot`
+(il est retenu). Pas de `sudo` : lancé en root, le script refuse. Le jeu doit être lancé **par ce script** pour avoir le suivi
+en direct ; lancé autrement, l'app marche mais sans position en direct. (`./play-connected` et `./zelda-notes` font chacun la moitié.)
 
 Les sauvegardes sont détectées dans `~/.local/share/hookshot/save`. Au premier lancement, l'app cherche Link dans la mémoire
 du jeu (jusqu'à ~1 min en arrière-plan) puis retient l'endroit (`~/.cache/zelda-notes/player.json`). L'inventaire et la

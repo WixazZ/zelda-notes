@@ -139,6 +139,33 @@ class GameData:
             out.add(k)
         return out
 
+    @classmethod
+    def of(cls, src):
+        """src itself when it is already a GameData (a live one, say), else the save file at that path."""
+        return src if isinstance(src, GameData) else cls.load(src)
+
     def enum_is(self, name: str, value_name: str) -> bool:
         """Enum flags hold the hash of the value's name."""
         return self.get(name) == flag_hash(value_name)
+
+
+class LiveGameData(GameData):
+    """A save as the game holds it now: the save file the game loaded, with the named flags the game changed since (the
+    control bridge's "changed" feed: flag hash -> new value) and the Bool64bitKey flags read in the game's memory."""
+
+    _SCALARS = ("Bool", "Int", "UInt", "Enum", "Float")
+
+    def __init__(self, base: GameData, changed: dict, keys: set):
+        self.data, self.version = base.data, base.version
+        self.entries = dict(base.entries)
+        for h, v in changed.items():
+            kind = self.entries.get(h, ("Int", 0))[0]
+            if kind not in self._SCALARS:
+                continue
+            if isinstance(v, float) or kind == "Float":
+                v = struct.unpack("<I", struct.pack("<f", float(v)))[0]
+            self.entries[h] = (kind, int(v) & 0xffffffff)
+        self._keys = set(keys)
+
+    def keys64(self) -> set:
+        return set(self._keys)

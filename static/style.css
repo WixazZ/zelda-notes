@@ -3198,8 +3198,37 @@ body.in-theater-mode {
 .hero-beacon .beacon-hud-card,
 .hero-beacon .beacon-arrow { display: none !important; }
 
-/* chests whose open/closed state the save cannot tell */
-.dungeon-item-pin.state-unknown { opacity: 0.6; filter: grayscale(0.7); }
+/* chests whose open/closed state the game does not tell yet: dashed and dimmed */
+.dungeon-item-pin.state-unknown { opacity: 0.75; filter: saturate(0.7); }
+.dungeon-item-pin.state-unknown .pin-icon { border-style: dashed; }
+
+/* each kind of item has its own shape and colour on the plans:
+   round = collectibles, square = chests, diamond = events (fairy thoughts), rounded square = the rest */
+.pin-icon > span { display: inline-block; line-height: 1; }
+.pin-icon.container { border-color: #ff6fa5; box-shadow: 0 0 12px #ff6fa5; }
+.pin-icon.chest {
+  border-radius: 5px;
+  border-color: #e0a040;
+  background: linear-gradient(180deg, #3a2410 0%, #1c1208 100%);
+  box-shadow: 0 0 10px rgba(224, 160, 64, 0.7);
+}
+.pin-icon.thought {
+  border-radius: 4px;
+  transform: rotate(45deg) scale(0.86);
+  border-color: #b48cff;
+  background: rgba(30, 16, 52, 0.95);
+  box-shadow: 0 0 12px rgba(180, 140, 255, 0.75);
+}
+.pin-icon.thought > span { transform: rotate(-45deg); }
+.pin-icon.fairy { border-color: #ff9ee8; box-shadow: 0 0 12px rgba(255, 158, 232, 0.7); }
+.pin-icon.bean { border-color: #7ddc5a; box-shadow: 0 0 10px rgba(125, 220, 90, 0.7); border-radius: 40%; }
+.pin-icon.bottle { border-color: #8fd3ff; box-shadow: 0 0 10px rgba(143, 211, 255, 0.7); border-radius: 40%; }
+/* a collected event keeps its diamond: the tick is turned back upright */
+.dungeon-item-pin.collected .pin-icon.thought::after { transform: rotate(-45deg); }
+
+/* the same colours on the list's icons */
+.item-cat-icon.kind-chest { filter: drop-shadow(0 0 4px rgba(224, 160, 64, 0.8)); }
+.item-cat-icon.kind-thought { filter: drop-shadow(0 0 4px rgba(180, 140, 255, 0.9)); }
 
 /* player's numbers and dungeon progress (from the save) */
 #player-stats { margin: 0 0 18px; }
@@ -3210,3 +3239,13 @@ body.in-theater-mode {
 .dungeon-table th, .dungeon-table td { padding: 5px 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.08); }
 .dungeon-table th:first-child, .dungeon-table td:first-child { text-align: left; }
 .item-count { opacity: .8; font-weight: 600; margin-left: 4px; }
+
+/* an item whose game position is beside the picture's drawing: listed, not pinned */
+.offmap-badge {
+  font-size: 0.62rem;
+  color: #c9b38a;
+  border: 1px dashed rgba(224, 160, 64, 0.6);
+  border-radius: 3px;
+  padding: 0 5px;
+  margin-left: 6px;
+}

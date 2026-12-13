@@ -1,12 +1,18 @@
-"""Every treasure chest of the game, placed on this app's maps, with whether it is open when the save can tell.
+"""Every treasure chest of the game, placed on this app's maps, with whether it is open.
 
 The chests (map, position, content) come from the marker index that zelda-notes-pc builds from the user's own copy of the
-game (see exact_collected.py). The save has no flag per chest that is known yet; a chest is known to be open only when
-its content leaves a trace in the save (a dungeon map or compass, a boss key, a weapon or tool that is given once). The
-other chests are shown with an unknown state ("known": false). Without the index, there are no chests."""
+game (see exact_collected.py). A chest's actor is "AlwaysRespawn": the game keeps no actor flag for it. Its AI asks a named
+Bool instead, IsTreasureBoxOpen.<the chest's instance hash, in decimal> (found by opening the Hyrule Field Heart Piece
+chest: that flag went 0 -> 1; and checked on the saves: every chest whose content leaves a trace of its own - a dungeon map
+or compass, a boss key, a weapon or tool given once - agrees with it). Without the index, there are no chests."""
 import math
 
 import exact_collected
+
+
+def is_open(save, chest_hash):
+    """Whether the game has this chest open (save: a GameData, live or not)."""
+    return bool(save.get("IsTreasureBoxOpen.%s" % chest_hash, False))
 
 
 def _place_of(location_mapping, map_id):
@@ -32,6 +38,10 @@ def _floor_map_id(entry, mk, place_map_ids, tr_floors):
                 return fid
         return None
     mid = entry["id"]
+    if mid == "HyruleCastle" and "nino" in place_map_ids:     # (the castle grounds a child sees; Ganon's Castle is the adult's)
+        return "nino"
+    if mid == "GanonCastle" and "adulto" in place_map_ids:
+        return "adulto"
     if mid.endswith("_Child") and "nino" in place_map_ids:
         return "nino"
     if mid.endswith("_Adult") and "adulto" in place_map_ids:
@@ -49,7 +59,7 @@ def build(location_mapping, places, transforms, progress_path=None):
     save = None
     if progress_path:
         try:
-            save = exact_collected.GameData.load(progress_path)
+            save = exact_collected.GameData.of(progress_path)
         except Exception:
             save = None
     out, opened, seen = {}, set(), {}
@@ -84,17 +94,16 @@ def build(location_mapping, places, transforms, progress_path=None):
             content = mk.get("content")
             if content == "Quart de cœur":    # the guide already lists these as heart pieces; a chest would double them
                 continue
-            flag = mk.get("flag")
             it = {"id": cid, "name": "Coffre : " + content if content and content != "?" else "Coffre",
                   "cat": "chest", "place": pid, "map_id": map_id, "x": round(x, 2), "y": round(y, 2),
                   "age": age if map_id in ("nino", "adulto") or age != "both" else "both", "night": False,
-                  "hint": "", "desc": "", "known": bool(flag)}
+                  "hint": "", "desc": "", "known": True}
             if map_id == "nino":
                 it["age"] = "child"
             elif map_id == "adulto":
                 it["age"] = "adult"
             seen[key] = it
             out.setdefault(pid, []).append(it)
-            if flag and save is not None and save.get(flag, False):
+            if save is not None and is_open(save, mk["id"]):
                 opened.add(cid)
     return out, opened

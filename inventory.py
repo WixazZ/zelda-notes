@@ -111,7 +111,7 @@ def _stock(save, base):
 def build(progress_path):
     """{"items": [...], "stats": {...}, "dungeons": [...]}, or None when the save cannot be read"""
     try:
-        save = GameData.load(progress_path)
+        save = GameData.of(progress_path)
     except Exception:
         return None
     items = []

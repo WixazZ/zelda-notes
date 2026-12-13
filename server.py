@@ -148,6 +148,102 @@ LOCATION_MAPPING["ganoncastle"] = LOCATION_MAPPING["hyrulecastle"]
 import exact_collected
 import chests
 import inventory
+import markers
+import map_masks
+from savefile_gamedata import GameData, LiveGameData
+
+_SAVES = {"key": None, "saves": {}, "hints": []}
+
+
+def _slot_saves(profile_dir):
+    """{slot dir: GameData} of a profile's saves, re-read when one changes; and a few actor hashes they all have."""
+    slots = []
+    try:
+        for s_ in sorted(os.listdir(profile_dir)):
+            p = os.path.join(profile_dir, s_, "progress.sav")
+            if s_.startswith("slot_") and os.path.exists(p):
+                slots.append((os.path.join(profile_dir, s_), os.path.getmtime(p)))
+    except OSError:
+        return {}, []
+    key = tuple(slots)
+    if _SAVES["key"] != key:
+        saves = {}
+        for sd, _m in slots:
+            try:
+                saves[sd] = GameData.load(os.path.join(sd, "progress.sav"))
+            except Exception:
+                pass
+        common = None
+        for g in saves.values():
+            k = g.keys64()
+            common = k if common is None else common & k
+        common = sorted(common or [])
+        _SAVES.update(key=key, saves=saves, hints=common[len(common) // 3:len(common) // 3 + 8])
+    return _SAVES["saves"], _SAVES["hints"]
+
+
+def live_source(save_info):
+    """(LiveGameData, slot dir) of the game running now, or (None, None). The slot is the one whose saved actors are all
+    still set in the game and that misses the fewest of the game's: the save that was loaded."""
+    if not save_info:
+        return None, None
+    try:
+        tracker = get_tracker()
+        snap_fn = getattr(tracker, "live_snapshot", None)
+        if not snap_fn:
+            return None, None
+        saves, hints = _slot_saves(save_info["profile_dir"])
+        snap = snap_fn(hints)
+    except Exception as e:
+        print("live:", e)
+        return None, None
+    if not snap or snap.get("keys") is None or not saves:
+        return None, None
+    keys = snap["keys"]
+    temp = snap.get("temp") or set()
+    # the autosaves of one playthrough differ by a few flags, two playthroughs by dozens: among the saves close to what
+    # the game has, the newest; else the closest
+    best = None
+    for sd, g in saves.items():
+        k = g.keys64() - temp
+        diff = len(k ^ keys)
+        try:
+            mt = os.path.getmtime(os.path.join(sd, "progress.sav"))
+        except OSError:
+            mt = 0
+        score = (0 if diff <= 8 else 1, -mt if diff <= 8 else diff)
+        if best is None or score < best[0]:
+            best = (score, sd, g)
+    # the loaded save's lasting flags stay true: a collectible is never given back
+    live = LiveGameData(best[2], snap["changed"], keys | (best[2].keys64() - temp))
+    live.game = snap.get("game") or {}
+    live.version = snap.get("version", 0)
+    return live, best[1]
+
+
+_PROG = {"key": None, "value": None}
+
+
+def current_progress(game_key="nx2navi"):
+    """(save_info, progress) with the game's live flags when it runs (the slot it loaded), else the newest save's."""
+    save_info = find_latest_save(game_key)
+    if not save_info:
+        return None, None
+    live, slot_dir = live_source(save_info)
+    if live is not None and slot_dir != save_info["slot_path"]:
+        cap = os.path.join(slot_dir, "caption.sav")
+        mt = os.path.getmtime(cap) if os.path.exists(cap) else save_info["mtime"]
+        save_info = dict(save_info, slot_path=slot_dir, slot_name=os.path.basename(slot_dir), mtime=mt,
+                         formatted_time=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(mt)))
+    path = os.path.join(save_info["slot_path"], "progress.sav")
+    try:
+        pm = os.path.getmtime(path)
+    except OSError:
+        pm = None
+    key = (path, pm, None if live is None else (live.version, len(live.keys64()), hash(frozenset(live.keys64()))))
+    if _PROG["key"] != key:
+        _PROG.update(key=key, value=parse_progress(path, game_key, live=live))
+    return save_info, _PROG["value"]
 try:
     with open(os.path.join(STATIC_DIR, "dungeon_maps_data.json"), "r", encoding="utf-8") as _f:
         DUNGEON_PLACES = json.load(_f).get("places", {})
@@ -267,7 +363,7 @@ def get_all_visited_locations_in_profile(profile_dir):
     return visited
 
 
-def parse_progress(progress_path, game_key):
+def parse_progress(progress_path, game_key, live=None):
     entries = {}
     found_keys = set()
     gs_count = 0
@@ -359,19 +455,30 @@ def parse_progress(progress_path, game_key):
 
     exact = None
     try:   # the save's real per-collectible flags (see exact_collected.py); the guesses above are only a fallback
-        exact = exact_collected.collected_ids(progress_path, LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms())
+        exact = exact_collected.collected_ids(live or progress_path, LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms())
     except Exception as e:
         print("exact_collected:", e)
     if exact is not None:
         collected_item_ids = sorted(set(exact) | {i for i in collected_item_ids if i in ("jabu-heart-01", "dodongos-heart-01")})
         try:   # the chests the save can prove open (see chests.py)
-            _c, _opened = chests.build(LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms(), progress_path)
+            _c, _opened = chests.build(LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms(), live or progress_path)
             collected_item_ids = sorted(set(collected_item_ids) | _opened)
         except Exception as e:
             print("chests:", e)
+    if live is not None:
+        g_ = live.get("PouchData.Item_Token_Gold.StockNum")
+        if isinstance(g_, int) and g_ >= 0:
+            gs_count = g_
     exact_inv = None
     try:   # what the player really has, from the save's named flags (inventory.py); the string scan above is the fallback
-        exact_inv = inventory.build(progress_path) if progress_path else None
+        exact_inv = inventory.build(live or progress_path) if (live or progress_path) else None
+        g = getattr(live, "game", None) or {}
+        if exact_inv and g:      # the bridge's own numbers, live
+            st = exact_inv["stats"]
+            if isinstance(g.get("max_life"), int):
+                st["hearts"] = g["max_life"] // 4
+            if isinstance(g.get("rupees"), int):
+                st["rupees"] = g["rupees"]
     except Exception as e:
         print("inventory:", e)
     return {
@@ -382,6 +489,7 @@ def parse_progress(progress_path, game_key):
         "found_keys": found_keys,
         "collected_item_ids": collected_item_ids,
         "exact_progress": exact is not None,
+        "live": live is not None,
         "gs_count": gs_count
     }
 
@@ -740,9 +848,27 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
             raw = f.read()
         try:
             data = json.loads(raw)
+            exact_pos = markers.build(LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms())
+
+            def image_of(place, map_id):
+                return next((m.get("image") for m in place.get("maps", []) if m.get("id") == map_id), None)
+
+            for p in data.get("places", {}).values():
+                for it in p.get("items", []):
+                    m = exact_pos.get(it.get("id"))
+                    # the game's own position, unless far off (then the floor guessed for the marker is likely wrong)
+                    # or beside the drawing (a room the picture does not show: the guide's spot stays)
+                    if m and m["moved"] <= 12 and (not it.get("map_id") or it["map_id"] == m["map_id"]) \
+                            and map_masks.on_drawing(image_of(p, m["map_id"]), m["x"], m["y"]) is not False:
+                        it["x"], it["y"], it["exact"] = m["x"], m["y"], True
             found, _opened = chests.build(LOCATION_MAPPING, data.get("places", {}), get_map_transforms())
             for pid, its in found.items():
-                data["places"][pid].setdefault("items", []).extend(its)
+                place = data["places"][pid]
+                for it in its:
+                    # a chest beside the drawing (an underground room): listed, not pinned in the void
+                    if map_masks.on_drawing(image_of(place, it["map_id"]), it["x"], it["y"]) is False:
+                        it["offmap"] = True
+                place.setdefault("items", []).extend(its)
             raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
         except Exception as e:
             print("chests:", e)
@@ -902,7 +1028,7 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
             "popout_url": f"http://{lan_ip}:8080/popout"
         }
 
-        save_info = find_latest_save(game)
+        save_info, prog = current_progress(game)
         if not save_info:
             resp = {
                 "active_game": game,
@@ -914,7 +1040,6 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
         else:
             slot_dir = save_info["slot_path"]
             cap = parse_caption(os.path.join(slot_dir, "caption.sav"))
-            prog = parse_progress(os.path.join(slot_dir, "progress.sav"), game)
             map_data = calculate_map_state(game, save_info, cap, prog)
             
             # If live RAM tracker is online, overlay live coordinates on hero_pin
@@ -1046,9 +1171,11 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
         hero_vitals = res.get("hero_vitals", {})
 
         # Live Progress & Collectibles telemetry
-        prog = parse_progress("", "nx2navi")
+        _si, prog = current_progress("nx2navi")
+        prog = prog or {}
         live_collected = prog.get("collected_item_ids", [])
         gs_token_count = prog.get("gs_count", hero_vitals.get("skulls", 0))
+        stats = prog.get("stats")
 
         return {
             "topic": "TELEMETRY_FRAME",
@@ -1071,7 +1198,9 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
                 "nearby": nearby_items,
                 "vitals": hero_vitals,
                 "collected": live_collected,
-                "gs_count": gs_token_count
+                "gs_count": gs_token_count,
+                "stats": stats,
+                "live_progress": bool(prog.get("live"))
             },
             # Backwards compatibility flat fields
             "coords_3d": {"x": x, "y": y, "z": z},
@@ -1167,4 +1296,4 @@ def run(port=8080):
 
 
 if __name__ == "__main__":
-    run()
+    run(int(os.environ.get("ZN_PORT") or 8080))

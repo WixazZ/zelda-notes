@@ -276,8 +276,9 @@ async function fetchGameStatus() {
     if (!res.ok) throw new Error("Status fetch failed");
     const data = await res.json();
     if (Array.isArray(data.collected_item_ids)) {
-      data.collected_item_ids.forEach(id => serverCollectedIds.add(id));
+      applyGameCollected(data.collected_item_ids);
     }
+    collectedBaselineLoaded = true;
     renderDashboard(data);
     autoValidateCollected(data);
   } catch (err) {
@@ -1011,18 +1012,17 @@ function renderDungeonView(placeId, forcedFloor = null) {
   if (hudSec) hudSec.textContent = `${doneSecrets} / ${totSecrets || 1}`;
 
   // Floor pins filtered by current floor AND active age
-  const floorItems = allItems.filter(it => it.map_id === activeFloorId || maps.length === 1);
+  const floorItems = allItems.filter(it => (it.map_id === activeFloorId || maps.length === 1) && !it.offmap);   // (offmap: a room the picture does not show, listed only)
   floorItems.forEach(it => {
     const pinEl = document.createElement("div");
     const isDone = collected.has(it.id);
     pinEl.className = `dungeon-item-pin ${isDone ? 'collected' : ''} ${it.known === false ? 'state-unknown' : ''}`;
-    if (it.cat === "chest") pinEl.title = it.name + (isDone ? " (ouvert)" : (it.known === false ? " (état inconnu)" : " (fermé)"));
+    pinEl.title = it.name + " · " + itemKindLabel(it, isDone);
     pinEl.style.left = `${it.x}%`;
     pinEl.style.top = `${it.y}%`;
 
-    const icon = it.cat === "gs" ? "🕷️" : (it.cat === "heart" ? "❤️" : (it.cat === "fairy" ? "🧚" : "📦"));
     pinEl.innerHTML = `
-      <div class="pin-icon ${it.cat}">${icon}</div>
+      <div class="pin-icon ${it.cat}"><span>${itemKind(it).icon}</span></div>
       <div class="pin-label">${it.name}</div>
     `;
 
@@ -1148,9 +1148,9 @@ function renderDungeonChecklist(place, force = false) {
   lastRenderedAgeFilter = effectiveAge;
 
   listEl.innerHTML = visibleItems.map(it => {
-    const icon = it.cat === "gs" ? "🕷️" : (it.cat === "heart" ? "❤️" : (it.cat === "fairy" ? "🧚" : "📦"));
+    const icon = itemKind(it).icon;
     const isDone = collected.has(it.id);
-    const catLabel = it.cat === "gs" ? "Skulltula d'or" : (it.cat === "heart" ? "Quart de cœur" : (it.cat === "chest" ? (isDone ? "Coffre ouvert" : (it.known === false ? "Coffre · état inconnu" : "Coffre fermé")) : "Secret"));
+    const catLabel = itemKindLabel(it, isDone);
     const isExpanded = openedHints.has(`hint-${it.id}`);
     const ageBadge = it.age === "child" ? "🧒 Enfant" : (it.age === "adult" ? "🗡️ Adulte" : "🌐 Les deux");
 
@@ -1159,7 +1159,7 @@ function renderDungeonChecklist(place, force = false) {
         <div class="collect-checkbox-col" onclick="event.stopPropagation()">
           <input type="checkbox" class="collect-checkbox" ${isDone ? 'checked' : ''} onchange="toggleItemCollected('${it.id}', event)">
         </div>
-        <div class="item-cat-icon">${icon}</div>
+        <div class="item-cat-icon kind-${it.cat}">${icon}</div>
         <div class="item-content">
           <div class="item-name-row">
             <span class="item-name-text">${it.name}</span>
@@ -1169,6 +1169,7 @@ function renderDungeonChecklist(place, force = false) {
           <div class="item-sub-meta">
             <span style="font-size: 0.65rem; color: var(--text-muted);">${catLabel}</span>
             ${it.night ? '<span style="font-size: 0.65rem; color: #a0c4ff;">🌙 Uniquement la nuit</span>' : ''}
+            ${it.offmap ? '<span class="offmap-badge" title="Sa position dans le jeu tombe hors du dessin de ce plan">🕳️ Souterrain · hors plan</span>' : ''}
           </div>
           <button class="hint-trigger-btn ${isExpanded ? 'active' : ''}" onclick="toggleHint('hint-${it.id}', event)">
             <span>🔮</span> ${isExpanded ? 'Masquer l\'indice Sheikah' : 'Indice de la Pierre Sheikah'}
@@ -1322,6 +1323,23 @@ function renderInventory(items) {
   }).join("");
 }
 
+
+// What each kind of item looks like: its icon and its name (the pin's shape and colour are in style.css, .pin-icon.<cat>)
+const ITEM_KINDS = {
+  gs: { icon: "🕷️", label: "Skulltula d'or" },
+  heart: { icon: "❤️", label: "Quart de cœur" },
+  container: { icon: "💖", label: "Réceptacle de cœur" },
+  chest: { icon: "📦", label: "Coffre" },
+  thought: { icon: "💭", label: "Événement · pensée de fée" },
+  fairy: { icon: "🧚", label: "Grande Fée" },
+  bean: { icon: "🌱", label: "Haricot magique" },
+  bottle: { icon: "🍶", label: "Bouteille" },
+};
+function itemKind(it) { return ITEM_KINDS[it.cat] || { icon: "✨", label: "Secret" }; }
+function itemKindLabel(it, isDone) {
+  if (it.cat === "chest") return isDone ? "Coffre ouvert" : (it.known === false ? "Coffre · état inconnu" : "Coffre fermé");
+  return itemKind(it).label;
+}
 
 // ==========================================
 // ANTI-SPOILERS & COLLECTIBLE TRACKING
@@ -2139,24 +2157,43 @@ function dispatchTelemetry(data) {
     document.querySelectorAll(".dungeon-item-card.nearby-target-pulse").forEach(c => c.classList.remove("nearby-target-pulse"));
   }
 
-  // TOPIC 6: COLLECTED ITEMS / TOKENS EVENT
+  // TOPIC 6: COLLECTED ITEMS / TOKENS EVENT (live: the game's own flags, as soon as an item is taken)
   const collectedIds = data.collected_item_ids || events.collected;
   if (Array.isArray(collectedIds) && collectedIds.length > 0) {
-    let hasNew = false;
-    collectedIds.forEach(id => {
-      if (!serverCollectedIds.has(id)) {
-        serverCollectedIds.add(id);
-        hasNew = true;
-      }
-    });
-    if (hasNew) {
-      if (currentMapMode === "dungeon" && selectedPlaceId) {
-        renderDungeonView(selectedPlaceId, activeFloorId);
-      } else if (currentMapMode === "world") {
-        renderPlacesList();
-      }
-    }
+    applyGameCollected(collectedIds);
   }
+}
+
+let collectedBaselineLoaded = false;
+
+function findItemById(id) {
+  for (const place of Object.values(dungeonDatabase || {})) {
+    const it = (place.items || []).find(i => i.id === id);
+    if (it) return { place, it };
+  }
+  return null;
+}
+
+// What the game says is collected: added to the set, and it wins over an old manual "not collected" for those items.
+// The map, the lists and the counters are drawn again at once; a toast names what was just taken.
+function applyGameCollected(ids) {
+  const fresh = ids.filter(id => !serverCollectedIds.has(id));
+  if (!fresh.length) return;
+  fresh.forEach(id => serverCollectedIds.add(id));
+  let unc = [];
+  try { unc = JSON.parse(localStorage.getItem("zelda_notes_uncollected") || "[]"); } catch (e) {}
+  const kept = unc.filter(id => !fresh.includes(id));
+  if (kept.length !== unc.length) localStorage.setItem("zelda_notes_uncollected", JSON.stringify(kept));
+  if (collectedBaselineLoaded && fresh.length <= 5) {
+    const names = fresh.map(id => { const f = findItemById(id); return f ? f.it.name + " (" + f.place.name + ")" : null; })
+      .filter(Boolean);
+    if (names.length) showToastNotification("✔ Validé en direct : " + names.join(", "));
+  }
+  try {
+    if (currentMapMode === "dungeon" && selectedPlaceId) renderDungeonView(selectedPlaceId, activeFloorId);
+    if (currentMapData && currentMapData.places) renderOverworldMarkers(currentMapData.places);
+    renderKingdomsGrid();
+  } catch (e) { console.warn("redraw after live collect:", e); }
 }
 
 // SSE Subscriber Stream

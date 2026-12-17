@@ -2,6 +2,7 @@ import os
 import sys
 import glob
 import json
+import threading
 import time
 import re
 import struct
@@ -244,6 +245,39 @@ def current_progress(game_key="nx2navi"):
     if _PROG["key"] != key:
         _PROG.update(key=key, value=parse_progress(path, game_key, live=live))
     return save_info, _PROG["value"]
+def full_scan(game_key="nx2navi"):
+    """A full look at the save (the game's live flags when it runs): every collectible the save can tell, done or not,
+    per place. Read afresh, not from the cache."""
+    _PROG["key"] = None
+    save_info, prog = current_progress(game_key)
+    if not save_info or not prog:
+        return {"ok": False, "reason": "Aucune sauvegarde trouvée"}
+    collected = set(prog.get("collected_item_ids", []))
+    known = set(prog.get("known_item_ids", []))
+    try:
+        found, _o = chests.build(LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms())
+    except Exception:
+        found = {}
+    places, tot = [], {"total": 0, "known": 0, "done": 0, "todo": 0, "manual": 0, "manual_done": 0}
+    for pid, place in DUNGEON_PLACES.items():
+        ids = [it["id"] for it in place.get("items", []) if it.get("id")] + [it["id"] for it in found.get(pid, [])]
+        if not ids:
+            continue
+        k = [i for i in ids if i in known]
+        row = {"id": pid, "name": place.get("name", pid), "total": len(ids), "known": len(k),
+               "done": sum(1 for i in k if i in collected), "manual": len(ids) - len(k),
+               "manual_ids": [i for i in ids if i not in known]}
+        row["todo"] = row["known"] - row["done"]
+        places.append(row)
+        for f in ("total", "known", "done", "todo", "manual"):
+            tot[f] += row[f]
+    places.sort(key=lambda r: (-r["todo"], r["name"]))
+    return {"ok": True, "slot": save_info.get("slot_name"), "saved": save_info.get("formatted_time"),
+            "live": bool(prog.get("live")), "exact": bool(prog.get("exact_progress")),
+            "collected_item_ids": sorted(collected), "known_item_ids": sorted(known),
+            "totals": tot, "places": places, "at": time.strftime("%H:%M:%S")}
+
+
 try:
     with open(os.path.join(STATIC_DIR, "dungeon_maps_data.json"), "r", encoding="utf-8") as _f:
         DUNGEON_PLACES = json.load(_f).get("places", {})
@@ -458,13 +492,17 @@ def parse_progress(progress_path, game_key, live=None):
         exact = exact_collected.collected_ids(live or progress_path, LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms())
     except Exception as e:
         print("exact_collected:", e)
+    known_item_ids = []
     if exact is not None:
         collected_item_ids = sorted(set(exact) | {i for i in collected_item_ids if i in ("jabu-heart-01", "dodongos-heart-01")})
-        try:   # the chests the save can prove open (see chests.py)
+        known = set(exact_collected.known_ids(LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms()) or ())
+        try:   # the chests: every one has its own flag (see chests.py)
             _c, _opened = chests.build(LOCATION_MAPPING, DUNGEON_PLACES, get_map_transforms(), live or progress_path)
             collected_item_ids = sorted(set(collected_item_ids) | _opened)
+            known |= {it["id"] for its in _c.values() for it in its}
         except Exception as e:
             print("chests:", e)
+        known_item_ids = sorted(known)
     if live is not None:
         g_ = live.get("PouchData.Item_Token_Gold.StockNum")
         if isinstance(g_, int) and g_ >= 0:
@@ -488,6 +526,7 @@ def parse_progress(progress_path, game_key, live=None):
         "total_unique_flags": len(found_keys),
         "found_keys": found_keys,
         "collected_item_ids": collected_item_ids,
+        "known_item_ids": known_item_ids,
         "exact_progress": exact is not None,
         "live": live is not None,
         "gs_count": gs_count
@@ -905,6 +944,19 @@ class ZeldaNotesHandler(BaseHTTPRequestHandler):
             self.serve_file(target, mime)
         elif path == "/api/status":
             self.handle_api_status(query)
+        elif path == "/api/scan":
+            game = query.get("game", ["nx2navi"])[0]
+            try:
+                resp = full_scan(game if game in BASE_PATHS else "nx2navi")
+            except Exception as e:
+                resp = {"ok": False, "reason": str(e)}
+            body = json.dumps(resp, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
         elif path == "/api/lan_info":
             self.handle_api_lan_info()
         elif path == "/api/stream":
@@ -1292,6 +1344,20 @@ def run(port=8080):
     print(f"   PC Local Access:   http://localhost:{port}")
     print(f"   Mobile / S24 LAN:  http://{local_ip}:{port}")
     print(f"============================================================")
+
+    def startup_scan():   # the save looked at once at launch: what is done, what is left (the page shows it in full)
+        try:
+            r = full_scan()
+            if r.get("ok"):
+                t = r["totals"]
+                print(f"🔍 Scan de la sauvegarde ({r['slot']}, {'en direct' if r['live'] else r['saved']}) : "
+                      f"{t['done']} faits, {t['todo']} restants sur {t['known']} vérifiables ; {t['manual']} à cocher à la main",
+                      flush=True)
+            else:
+                print("🔍 Scan de la sauvegarde :", r.get("reason"), flush=True)
+        except Exception as e:
+            print("🔍 Scan de la sauvegarde impossible :", e, flush=True)
+    threading.Thread(target=startup_scan, daemon=True).start()
     httpd.serve_forever()
 
 

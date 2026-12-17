@@ -18,6 +18,7 @@ import exact_collected
 # this app's category -> the marker types that can stand for it
 KINDS = {"gs": ("skulltula",), "container": ("heart_container",), "heart": ("heart_piece", "chest", "scrub")}
 MAX_DIST = 25.0          # (map %) farther than this, the item is not the same thing as the marker
+OFF_DIST = 60.0          # (map %) the same, for an actor beside the map's drawing (a room set apart from the map)
 _cache = {"key": None, "value": None}
 
 
@@ -39,6 +40,19 @@ def _fits(item, mk):
     return True
 
 
+def _same_map(item, g):
+    return not item.get("map_id") or g["map_id"] == item["map_id"] or \
+        {item["map_id"], g["map_id"]} <= {"nino", "adulto", "principal"}
+
+
+def _beside_drawing(place, g):
+    import map_masks
+    if not (0 <= g["x"] < 100 and 0 <= g["y"] < 100):
+        return True
+    img = next((m.get("image") for m in place.get("maps", []) if m.get("id") == g["map_id"]), None)
+    return map_masks.on_drawing(img, g["x"], g["y"]) is False
+
+
 def build(location_mapping, places, transforms):
     """{item id: {"hashes": [int], "map_id": str, "x": float, "y": float, "marker": type}} for the items matched."""
     import chests
@@ -56,22 +70,14 @@ def build(location_mapping, places, transforms):
     for entry in ix["maps"]:
         if entry.get("kind") not in ("dungeon", "field"):
             continue
-        pid = chests._place_of(location_mapping, entry["id"])
-        place = places.get(pid) if pid else None
-        tr = ((transforms or {}).get(pid) or {}).get("floors") or {}
-        if not place or not tr:
-            continue
-        map_ids = {m["id"] for m in place.get("maps", [])}
         for mk in entry["markers"]:
             kind = _marker_kind(mk)
             if not kind:
                 continue
-            map_id = chests._floor_map_id(entry, mk, map_ids, tr)
-            f = tr.get(map_id) if map_id else None
-            if not f:
+            loc = chests.locate(entry, mk, location_mapping, places, transforms)
+            if not loc:
                 continue
-            x = f["scale_x"] * mk["x"] + f["offset_x"]
-            y = f["scale_z"] * mk["z"] + f["offset_z"]
+            pid, map_id, x, y = loc
             # the child and adult maps of a field are two app maps; a marker on both is still one actor per map
             g = groups.setdefault((pid, kind, map_id, round(mk["x"], 0), round(mk["z"], 0)),
                                   {"place": pid, "kind": kind, "map_id": map_id, "x": x, "y": y, "hashes": set(),
@@ -90,8 +96,7 @@ def build(location_mapping, places, transforms):
             for ii, it in enumerate(items):
                 if not _fits(it, g["mk"]):
                     continue
-                if it.get("map_id") and g["map_id"] != it["map_id"] and not (
-                        {it["map_id"], g["map_id"]} <= {"nino", "adulto", "principal"}):
+                if not _same_map(it, g):
                     continue
                 d = math.hypot(it["x"] - g["x"], it["y"] - g["y"])
                 if d <= MAX_DIST:
@@ -113,6 +118,40 @@ def build(location_mapping, places, transforms):
             item_pos[ii] = (g["gx"], g["gz"])
             out[it["id"]] = {"hashes": set(g["hashes"]), "map_id": g["map_id"], "x": round(g["x"], 2),
                              "y": round(g["y"], 2), "marker": g["mk"]["type"], "moved": round(d, 1)}
+
+        # What is left: rooms the game builds away from the place's map (a grave, a boss room) land beside the drawing.
+        # A dungeon's one boss Heart Container left on each side is the same; an actor beside the drawing goes to the
+        # closest item left of its kind, a little farther (OFF_DIST) than on the map.
+        rest = [ii for ii in range(len(items)) if ii not in item_pos]
+        actors = {}
+        for gi, g in enumerate(gs):
+            if gi not in used_g:
+                actors.setdefault((round(g["gx"]), round(g["gz"])), []).append(gi)
+        late = []
+        if kind == "container" and len(rest) == 1 and len(actors) == 1:
+            late.append((0.0, next(iter(actors.values())), rest[0]))
+        else:
+            for gis in actors.values():
+                g = gs[gis[0]]
+                if not _beside_drawing(places[pid], g):
+                    continue
+                for ii in rest:
+                    it = items[ii]
+                    if not _fits(it, g["mk"]) or not _same_map(it, g):
+                        continue
+                    d = math.hypot(it["x"] - g["x"], it["y"] - g["y"])
+                    if d <= OFF_DIST:
+                        late.append((d, gis, ii))
+        taken = set()
+        for d, gis, ii in sorted(late, key=lambda p: p[0]):
+            if ii in taken or any(gi in used_g for gi in gis):
+                continue
+            taken.add(ii)
+            used_g.update(gis)
+            g, it = gs[gis[0]], items[ii]
+            out[it["id"]] = {"hashes": set().union(*(gs[gi]["hashes"] for gi in gis)), "map_id": g["map_id"],
+                             "x": round(g["x"], 2), "y": round(g["y"], 2), "marker": g["mk"]["type"],
+                             "moved": round(math.hypot(it["x"] - g["x"], it["y"] - g["y"]), 1)}
     for v in out.values():
         v["hashes"] = sorted(v["hashes"])
     _cache.update(key=key, value=out)

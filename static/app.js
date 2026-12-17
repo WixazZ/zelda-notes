@@ -279,6 +279,11 @@ async function fetchGameStatus() {
       applyGameCollected(data.collected_item_ids);
     }
     collectedBaselineLoaded = true;
+    if (lastScan && data.slot && data.slot !== lastScan.slot && !scanRunning) {   // another save loaded (the game launched): scan it
+      runSaveScan(false).then(r => {
+        if (r) showToastNotification(`🔍 Scan de ${r.slot} : ${r.totals.done} faits, ${r.totals.todo} restants`);
+      });
+    }
     renderDashboard(data);
     autoValidateCollected(data);
   } catch (err) {
@@ -1605,6 +1610,10 @@ document.addEventListener("keydown", (e) => {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
     e.preventDefault();
     manualReloadData();
+  } else if ((e.key === "s" || e.key === "S") && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) {
+    runSaveScan(true);
+  } else if (e.key === "Escape" && document.getElementById("scan-modal")?.style.display === "flex") {
+    closeScanModal();
   } else if (e.key === "Escape" && isTheaterActive) {
     toggleTheaterMode();
   }
@@ -2196,6 +2205,120 @@ function applyGameCollected(ids) {
   } catch (e) { console.warn("redraw after live collect:", e); }
 }
 
+// ==========================================
+// FULL SAVE SCAN (at load, at a new save, on demand): every item the save can tell is set done or not done
+// ==========================================
+let lastScan = null;
+let scanRunning = null;
+
+function _lsList(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
+}
+
+// The save decides for every item it can tell: the game's set replaces the old one, and the manual marks on those items
+// are dropped (counted when they said the opposite). Items the save cannot tell keep their manual mark.
+function applySaveScan(r) {
+  const known = new Set(r.known_item_ids || []);
+  const done = new Set(r.collected_item_ids || []);
+  let corrected = 0;
+  for (const key of ["zelda_notes_collected", "zelda_notes_uncollected"]) {
+    const list = _lsList(key);
+    const kept = list.filter(id => !known.has(id));
+    corrected += list.filter(id => known.has(id) && (key === "zelda_notes_collected" ? !done.has(id) : done.has(id))).length;
+    if (kept.length !== list.length) localStorage.setItem(key, JSON.stringify(kept));
+  }
+  serverCollectedIds = new Set(done);
+  collectedBaselineLoaded = true;
+  r.corrected = corrected;
+  try {
+    if (currentMapMode === "dungeon" && selectedPlaceId) renderDungeonView(selectedPlaceId, activeFloorId);
+    if (currentMapData && currentMapData.places) renderOverworldMarkers(currentMapData.places);
+    renderKingdomsGrid();
+  } catch (e) { console.warn("redraw after scan:", e); }
+}
+
+async function runSaveScan(show = true) {
+  if (scanRunning) return scanRunning;
+  const btn = document.getElementById("scan-btn");
+  if (btn) btn.classList.add("is-refreshing");
+  if (show) {
+    const body = document.getElementById("scan-body");
+    if (body && !lastScan) body.innerHTML = '<p class="modal-desc">Lecture de la sauvegarde…</p>';
+    const modal = document.getElementById("scan-modal");
+    if (modal) modal.style.display = "flex";
+  }
+  scanRunning = (async () => {
+    try {
+      const res = await fetch(`/api/scan?game=${currentActiveGame}`, { cache: "no-store" });
+      const r = await res.json();
+      if (!r.ok) {
+        if (show) document.getElementById("scan-body").innerHTML = `<p class="modal-desc">⚠️ ${r.reason || "Scan impossible"}</p>`;
+        else showToastNotification("⚠️ Scan : " + (r.reason || "impossible"));
+        return null;
+      }
+      applySaveScan(r);
+      lastScan = r;
+      if (show) renderScanModal(r);
+      return r;
+    } catch (e) {
+      console.error("scan:", e);
+      if (show) document.getElementById("scan-body").innerHTML = '<p class="modal-desc">⚠️ Le serveur ne répond pas.</p>';
+      return null;
+    } finally {
+      if (btn) setTimeout(() => btn.classList.remove("is-refreshing"), 400);
+      scanRunning = null;
+    }
+  })();
+  return scanRunning;
+}
+
+function renderScanModal(r) {
+  const body = document.getElementById("scan-body");
+  if (!body) return;
+  const t = r.totals;
+  const mine = getCollectedItems();
+  let manualDone = 0;
+  const rows = r.places.map(p => {
+    const md = (p.manual_ids || []).filter(id => mine.has(id)).length;
+    manualDone += md;
+    const pct = p.known ? Math.round(100 * p.done / p.known) : 0;
+    const full = p.known && p.todo === 0;
+    return `<div class="scan-row${full ? " full" : ""}" onclick="openScannedPlace('${p.id}')" title="Ouvrir ${p.name.replace(/"/g, "&quot;")}">
+      <span class="scan-row-name">${full ? "✔ " : ""}${p.name}</span>
+      <span class="scan-bar"><span style="width:${pct}%"></span></span>
+      <span class="scan-row-count">${p.known ? p.done + " / " + p.known : "—"}</span>
+      <span class="scan-row-manual">${p.manual ? "✋ " + md + "/" + p.manual : ""}</span>
+    </div>`;
+  }).join("");
+  const pct = t.known ? Math.round(100 * t.done / t.known) : 0;
+  const src = r.live ? "lu en direct dans le jeu" : "sauvegarde du " + (r.saved || "?");
+  body.innerHTML = `
+    <p class="modal-desc">${r.slot || ""} · ${src} · scanné à ${r.at}</p>
+    <div class="scan-totals">
+      <div class="scan-stat done"><b>${t.done}</b><span>faits</span></div>
+      <div class="scan-stat todo"><b>${t.todo}</b><span>restants</span></div>
+      <div class="scan-stat manual"><b>${manualDone}/${t.manual}</b><span>à la main</span></div>
+    </div>
+    <div class="scan-bar big"><span style="width:${pct}%"></span></div>
+    <p class="modal-desc scan-note">${pct} % des ${t.known} objets que la sauvegarde sait vérifier (Skulltulas, quarts et réceptacles de cœur, coffres, fées).
+      Les ${t.manual} autres (récompenses de PNJ, mini-jeux, lieux non couverts) restent à cocher à la main.
+      ${r.corrected ? `<br><b>${r.corrected} coche${r.corrected > 1 ? "s" : ""} manuelle${r.corrected > 1 ? "s" : ""} corrigée${r.corrected > 1 ? "s" : ""} d'après la sauvegarde.</b>` : ""}</p>
+    <div class="scan-list">${rows}</div>`;
+}
+
+function openScannedPlace(pid) {
+  closeScanModal();
+  if (!dungeonDatabase[pid]) return;
+  isUserBrowsing = true;
+  selectedPlaceId = pid;
+  openSelectedPlaceDungeon();
+}
+
+function closeScanModal() {
+  const modal = document.getElementById("scan-modal");
+  if (modal) modal.style.display = "none";
+}
+
 // SSE Subscriber Stream
 function subscribeTelemetry() {
   if (telemetryEventSource) {
@@ -2254,6 +2377,7 @@ async function initCanonicalDatabase() {
 document.addEventListener("DOMContentLoaded", async () => {
   await Promise.all([initDungeonDatabase(), initCanonicalDatabase()]);
   initZoomControllers();
+  await runSaveScan(true);      // the full scan of the save, at every launch of the page
   fetchGameStatus();
   subscribeTelemetry();
   refreshInterval = setInterval(fetchGameStatus, 3000);

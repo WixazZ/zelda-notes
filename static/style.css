@@ -3249,3 +3249,25 @@ body.in-theater-mode {
   padding: 0 5px;
   margin-left: 6px;
 }
+
+/* full save scan */
+.scan-card { max-width: 620px; max-height: 86vh; }
+.scan-card .modal-body { overflow: hidden; min-height: 0; }
+.scan-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.scan-stat { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 8px; text-align: center; background: rgba(0,0,0,0.25); }
+.scan-stat b { display: block; font-family: var(--font-display); font-size: 1.5rem; }
+.scan-stat span { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.scan-stat.done b { color: #3ee08f; }
+.scan-stat.todo b { color: #ffb347; }
+.scan-stat.manual b { color: #a0c4ff; }
+.scan-bar { display: inline-block; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.scan-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #00e5ff, #3ee08f); }
+.scan-bar.big { display: block; height: 9px; }
+.scan-note { font-size: 0.74rem; }
+.scan-list { overflow-y: auto; max-height: 42vh; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
+.scan-row { display: grid; grid-template-columns: 1fr 110px 62px 62px; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+.scan-row:hover { background: rgba(0, 229, 255, 0.08); }
+.scan-row .scan-bar { width: 100%; }
+.scan-row.full .scan-row-name { color: #3ee08f; }
+.scan-row-count { text-align: right; font-variant-numeric: tabular-nums; }
+.scan-row-manual { text-align: right; color: #a0c4ff; font-size: 0.72rem; }

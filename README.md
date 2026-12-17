@@ -23,6 +23,7 @@ C'est tout. `./play` :
 - Le dossier du jeu est trouvé tout seul (`~/Games/Hookshot`, `~/Hookshot`…). Sinon, donne-le une fois : `./play /chemin/vers/Hookshot` (il est retenu ensuite).
 - **N'utilise pas `sudo`** : l'app ne retrouverait ni tes sauvegardes ni le bridge (le script refuse de tourner en root).
 - Les objets se cochent **en direct, dès que tu les prends** (pas besoin de sauvegarder) quand le jeu est lancé par `./play` ; sinon, à chaque sauvegarde.
+- À chaque ouverture de l'app, un **scan complet de la sauvegarde** coche ce qui est fait et décoche ce qui ne l'est pas, puis affiche le bilan lieu par lieu (bouton **🔍 Scan** ou touche **S** pour le relancer ; il se relance seul quand une autre sauvegarde est chargée). Les objets que la sauvegarde ne sait pas vérifier gardent ta coche manuelle.
 - Pas de navigateur qui s'ouvre ? Ouvre http://127.0.0.1:8080 à la main, ou lance `ZN_NO_BROWSER=1 ./play` pour désactiver l'ouverture automatique.
 
 **Un souci ?**
@@ -42,7 +43,7 @@ C'est tout. `./play` :
 | **Plateforme** | Windows (`.exe`) | **Linux / GNOME** : suivi en direct via le *control bridge* de Hookshot (`live_tracker_linux.py`), lecture mémoire **en lecture seule**, rien n'est jamais écrit dans le jeu ni dans les sauvegardes |
 | **Langue** | Anglais / espagnol | **Interface et textes traduits en français** (étages : RDC, Étage 1…, Sous-sol 1…) |
 | **Position de Link** | Calibrée à la main, souvent décalée | **Cartes calées sur les propres caméras de capture du jeu** (`Game/MapCaptureInfo`) : la texture du jeu suit `tex = 1000 + (x-cx)·1920/H`, et chaque dessin du guide est recalé automatiquement dessus. 48 étages/cartes recalculés ; sur les marqueurs de contrôle l'écart médian passe de 10–40 % à 1–2 % de la carte |
-| **Validation des objets** | Manuelle | **Automatique, exacte et en direct** : lue dans la mémoire du jeu (lecture seule) dès que l'objet est pris, sans sauvegarder. Chaque Skulltula d'or, quart de cœur et réceptacle est relié à son propre acteur du jeu (pas de devinette par position ou par compteur) ; aussi les Grandes Fées et les coffres à objet identifiable (cartes, boussoles, clés du boss, équipements). Le pin de ces objets est placé à la position exacte du jeu. Le slot réellement chargé est reconnu tout seul |
+| **Validation des objets** | Manuelle | **Automatique, exacte et en direct** : lue dans la mémoire du jeu (lecture seule) dès que l'objet est pris, sans sauvegarder. Chaque Skulltula d'or, quart de cœur et réceptacle est relié à son propre acteur du jeu (pas de devinette par position ou par compteur) ; aussi les Grandes Fées et tous les coffres (ouverts ou fermés). Scan complet de la sauvegarde à chaque ouverture de l'app. Le pin de ces objets est placé à la position exacte du jeu. Le slot réellement chargé est reconnu tout seul |
 | **Coffres** | Absents | **~137 coffres placés** à partir de l'index du jeu, avec leur contenu ; ouvert/fermé quand le jeu l'expose, « état inconnu » sinon |
 | **Maps enfant / adulte** | Une seule carte | La carte enfant ou adulte est choisie d'après la scène en cours |
 
@@ -60,7 +61,7 @@ progression viennent des sauvegardes, pas de la mémoire. Le serveur n'écoute q
 
 ### Limites connues (à lire honnêtement)
 
-- En direct seulement si le jeu est lancé par `./play` (sinon : à la sauvegarde). Les objets donnés par un personnage ou un mini-jeu (grenouilles, Dampé, pêche…) et ceux des lieux absents de l'index du jeu (Lac Hylia, Ranch Lon Lon) n'ont pas d'acteur à suivre : ils restent à cocher à la main.
+- En direct seulement si le jeu est lancé par `./play` (sinon : à la sauvegarde). Les récompenses de personnages et de mini-jeux (Skull Kid, chien perdu, jarre Goron, Dampé, grenouilles, pêche, tir à cheval, bowling…) sont lues dans les drapeaux nommés du jeu ; le Ranch Lon Lon, qui fait partie de la scène de la Plaine, et les salles à l'écart de la carte (tombes, salles des boss) sont aussi suivis. Restent à cocher à la main : le Lac Hylia (absent de l'index du jeu), le coffre au trésor du marché, la plongée du laboratoire, la récompense des 50 Skulltulas et quelques Skulltulas (Forêt Perdue, Lac, Désert).
 - L'état ouvert/fermé de la plupart des coffres n'est pas encore lisible dans la sauvegarde (état « inconnu »).
 - Quelques cartes gardent un calage manuel (Jabu-Jabu, Dodongo 1F, Puits S1, Temple de l'Ombre S1/S3, Château de Ganon adulte) ;
   le Gerudo Training Ground n'a pas de carte et le Château de Ganon n'est pas découpé par étage.

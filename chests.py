@@ -10,6 +10,36 @@ import math
 import exact_collected
 
 
+# A place of this app that the game builds inside another scene: Lon Lon Ranch is part of the Hyrule Field scene. Its
+# map's transform was fitted on the ranch's Heart Piece and three Skulltulas against the guide's spots (all within 1 %;
+# the scales' ratio is the picture's own aspect, 1.09).
+SUBPLACES = {"HyruleField": ("lonlon", {"principal": {"scale_x": 0.6137, "offset_x": 103.819,
+                                                      "scale_z": 0.6764, "offset_z": -110.979}})}
+
+
+def locate(entry, mk, location_mapping, places, transforms):
+    """(place id, this app's map id, x %, y %) of a marker of the index, or None when no map of the app shows it."""
+    import map_masks
+    sub = SUBPLACES.get(entry["id"].split("_")[0])
+    if sub and sub[0] in places:
+        f = sub[1]["principal"]
+        x = f["scale_x"] * mk["x"] + f["offset_x"]
+        y = f["scale_z"] * mk["z"] + f["offset_z"]
+        img = next((m.get("image") for m in places[sub[0]].get("maps", []) if m.get("id") == "principal"), None)
+        if 0 <= x <= 100 and 0 <= y <= 100 and map_masks.on_drawing(img, x, y) is not False:
+            return sub[0], "principal", x, y
+    pid = _place_of(location_mapping, entry["id"])
+    place = places.get(pid) if pid else None
+    tr = ((transforms or {}).get(pid) or {}).get("floors") or {}
+    if not place or not tr:
+        return None
+    map_id = _floor_map_id(entry, mk, {m["id"] for m in place.get("maps", [])}, tr)
+    f = tr.get(map_id) if map_id else None
+    if not f:
+        return None
+    return pid, map_id, f["scale_x"] * mk["x"] + f["offset_x"], f["scale_z"] * mk["z"] + f["offset_z"]
+
+
 def is_open(save, chest_hash):
     """Whether the game has this chest open (save: a GameData, live or not)."""
     return bool(save.get("IsTreasureBoxOpen.%s" % chest_hash, False))
@@ -66,22 +96,14 @@ def build(location_mapping, places, transforms, progress_path=None):
     for entry in ix["maps"]:
         if entry.get("kind") not in ("dungeon", "field"):
             continue
-        pid = _place_of(location_mapping, entry["id"])
-        place = places.get(pid) if pid else None
-        tr = ((transforms or {}).get(pid) or {}).get("floors") or {}
-        if not place or not tr:
-            continue
-        map_ids = {m["id"] for m in place.get("maps", [])}
         age = "child" if entry["id"].endswith("_Child") else ("adult" if entry["id"].endswith("_Adult") else "both")
         for mk in entry["markers"]:
             if mk["type"] != "chest":
                 continue
-            map_id = _floor_map_id(entry, mk, map_ids, tr)
-            f = tr.get(map_id) or (tr.get("principal") if map_id == "principal" else None)
-            if not map_id or not f:
+            loc = locate(entry, mk, location_mapping, places, transforms)
+            if not loc:
                 continue
-            x = f["scale_x"] * mk["x"] + f["offset_x"]
-            y = f["scale_z"] * mk["z"] + f["offset_z"]
+            pid, map_id, x, y = loc
             if not (-3 <= x <= 103 and -3 <= y <= 103):
                 continue
             cid = "chest-%s" % mk["id"]

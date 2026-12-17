@@ -28,6 +28,9 @@
         <button class="header-refresh-btn" id="manual-refresh-btn" onclick="manualReloadData()" title="Recharger la télémétrie et la carte en direct (R)">
           <span class="refresh-icon">🔄</span> Recharger
         </button>
+        <button class="header-refresh-btn" id="scan-btn" onclick="runSaveScan(true)" title="Scanner toute la sauvegarde : ce qui est fait ou non (S)">
+          <span class="refresh-icon">🔍</span> Scan
+        </button>
         <button class="header-config-btn" onclick="openConfigModal()" title="Configuration de la sauvegarde">
           <span>⚙️</span> Partie
         </button>
@@ -565,9 +568,23 @@
     </footer>
   </div>
 
-  <script src="/static/app.js?v=3.9.0"></script>
+  <script src="/static/app.js?v=3.10.0"></script>
 
   <!-- LAN / Mobile Access Modal -->
+  <div id="scan-modal" class="modal-overlay" style="display: none;" onclick="if(event.target===this) closeScanModal()">
+    <div class="modal-card scan-card">
+      <div class="modal-header">
+        <h3 class="modal-title">🔍 Scan de la sauvegarde</h3>
+        <button class="modal-close-btn" onclick="closeScanModal()">✕</button>
+      </div>
+      <div class="modal-body" id="scan-body"></div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="modal-btn secondary" onclick="runSaveScan(true)">🔄 Relancer le scan</button>
+        <button class="modal-btn" onclick="closeScanModal()">OK</button>
+      </div>
+    </div>
+  </div>
+
   <div id="lan-modal" class="modal-overlay" style="display: none;" onclick="if(event.target===this) closeLanModal()">
     <div class="modal-card" style="max-width: 460px;">
       <div class="modal-header">
